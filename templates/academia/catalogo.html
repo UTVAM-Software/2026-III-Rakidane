@@ -1,0 +1,821 @@
+{% extends 'base_publico.html' %}
+{% load static %}
+
+{% block title %}Catálogo de Programas & Marketplace IA | RakidanelA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/catalogo.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================================
+     SECCIÓN 1: HERO CATÁLOGO + BUSCADOR INTELIGENTE CON SUGERENCIAS IA
+========================================================================== -->
+<section class="rk-cat-hero py-5 position-relative border-bottom border-rk">
+    <div class="rk-cat-glow"></div>
+
+    <div class="container py-lg-4 position-relative z-1">
+        <div class="text-center mx-auto mb-4" style="max-width: 780px;">
+            <div class="rk-pill-badge mb-3">
+                <i class="bi bi-sparkles text-amber"></i>
+                <span>IA • EXPLORA TU FUTURO ACADÉMICO</span>
+            </div>
+
+            <h1 class="display-4 fw-extrabold text-white lh-sm mb-3">
+                Encuentra programas, grados y certificaciones <span class="text-gradient-amber">validadas por IA</span>
+            </h1>
+
+            <p class="text-muted-blue mb-0">
+                Filtra por competencias reales, tasa de empleabilidad y nivel de personalización asistida.
+            </p>
+        </div>
+
+        <!-- Caja de Búsqueda + Desplegable de Sugerencias Inteligentes -->
+        <div class="rk-search-wrapper mx-auto position-relative" style="max-width: 760px;">
+            <div class="rk-search-bar d-flex align-items-center p-2 rounded-4">
+                <i class="bi bi-search text-amber ms-3 me-2 fs-5"></i>
+                <input 
+                    type="text" 
+                    id="catalogSearchInput" 
+                    class="form-control border-0 bg-transparent text-white shadow-none py-2" 
+                    placeholder="Busca: Medicina Clínica, Derecho Corporativo, Física Aplicada, Arquitectura, IA..."
+                    autocomplete="off"
+                    aria-label="Buscar programas académicos">
+                <button type="button" id="clearSearchBtn" class="btn btn-link text-muted-blue text-decoration-none d-none" title="Limpiar">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+                <button type="button" id="catalogSearchBtn" class="btn btn-rk-amber px-4 py-2 fw-bold text-nowrap rounded-3">
+                    <i class="bi bi-stars me-1"></i> Buscar con IA
+                </button>
+            </div>
+
+            <!-- Panel Desplegable de Sugerencias IA -->
+            <div class="rk-ai-suggestions rounded-4 p-3 mt-2 shadow-lg d-none" id="aiSuggestionsBox">
+                <div class="d-flex justify-content-between align-items-center px-2 pb-2 mb-2 border-bottom border-rk">
+                    <span class="x-small fw-bold text-amber text-uppercase letter-spacing-1">
+                        <i class="bi bi-lightning-charge-fill me-1"></i> Sugerencias Inteligentes Multidisciplinarias
+                    </span>
+                    <span class="x-small text-muted-blue">Presiona Enter o selecciona una ruta</span>
+                </div>
+
+                <div class="d-flex flex-column gap-1" id="suggestionsList">
+                    <button type="button" class="rk-suggestion-item" data-query="Medicina">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-search text-muted-blue"></i>
+                            <div class="text-start">
+                                <div class="small text-white fw-semibold">Diagnóstico Clínico Asistido y Bioética</div>
+                                <div class="x-small text-muted-blue">UNAM • Ciencias de la Salud • Híbrido</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-amber text-dark fw-bold">Popular</span>
+                    </button>
+
+                    <button type="button" class="rk-suggestion-item" data-query="Derecho">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-search text-muted-blue"></i>
+                            <div class="text-start">
+                                <div class="small text-white fw-semibold">Derecho Corporativo y Regulación Digital</div>
+                                <div class="x-small text-muted-blue">ITAM • Ciencias Sociales y Económicas • Online</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25">IA Verificado</span>
+                    </button>
+
+                    <button type="button" class="rk-suggestion-item" data-query="Física">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-search text-muted-blue"></i>
+                            <div class="text-start">
+                                <div class="small text-white fw-semibold">Modelado Matemático y Física Computacional</div>
+                                <div class="x-small text-muted-blue">IPN • Ciencias Naturales y Exactas • Híbrido</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-dark text-muted-blue border border-rk">Beca Disponible</span>
+                    </button>
+
+                    <button type="button" class="rk-suggestion-item" data-query="Arquitectura">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-search text-muted-blue"></i>
+                            <div class="text-start">
+                                <div class="small text-white fw-semibold">Diseño Arquitectónico Sostenible y Patrimonio</div>
+                                <div class="x-small text-muted-blue">UAM • Humanidades y Artes • Presencial</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-dark text-muted-blue border border-rk">Nuevo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Etiquetas de Búsquedas Tendencia -->
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3">
+                <span class="x-small text-muted-blue">Tendencias:</span>
+                <button type="button" class="rk-trend-chip" data-trend="Salud">Salud & Bioética</button>
+                <button type="button" class="rk-trend-chip" data-trend="Derecho">Derecho & Economía</button>
+                <button type="button" class="rk-trend-chip" data-trend="Matemáticas">Ciencias Exactas</button>
+                <button type="button" class="rk-trend-chip" data-trend="Arte">Artes & Diseño</button>
+                <button type="button" class="rk-trend-chip" data-trend="Ingeniería">Ingeniería & IA</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 2: EXPLORADOR PRINCIPAL (SIDEBAR DE FILTROS + GRID DE RESULTADOS)
+========================================================================== -->
+<section class="rk-catalog-main py-5">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            
+            <!-- ===============================================================
+                 COLUMNA IZQUIERDA: SIDEBAR "FILTRAR POR COMPETENCIAS"
+            ================================================================ -->
+            <aside class="col-lg-3">
+                <!-- Botón colapsable solo visible en móviles -->
+                <button class="btn btn-rk-outline w-100 d-lg-none mb-3 d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#filtersCollapse">
+                    <span><i class="bi bi-sliders me-2 text-amber"></i> Filtrar por Competencias</span>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+
+                <div class="collapse d-lg-block" id="filtersCollapse">
+                    <div class="rk-sidebar-panel p-4 rounded-4">
+                        <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom border-rk">
+                            <h6 class="text-white fw-bold mb-0 d-flex align-items-center gap-2">
+                                <i class="bi bi-sliders text-amber"></i>
+                                <span>Filtrar por Competencias</span>
+                            </h6>
+                            <button type="button" id="resetFiltersBtn" class="btn btn-link p-0 x-small text-amber text-decoration-none">
+                                Limpiar
+                            </button>
+                        </div>
+
+                        <!-- Grupo 1: Área de Estudio (5 Grandes Áreas del Conocimiento) -->
+                        <div class="mb-4">
+                            <div class="x-small fw-bold text-uppercase text-blue-soft mb-2 letter-spacing-1">Área de Estudio</div>
+                            <div class="d-flex flex-column gap-2">
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="area" value="exactas">
+                                    <span>Ciencias Naturales y Exactas</span>
+                                    <span class="rk-count-tag">215</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="area" value="sociales">
+                                    <span>Ciencias Sociales y Económicas</span>
+                                    <span class="rk-count-tag">310</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="area" value="humanidades">
+                                    <span>Humanidades y Artes</span>
+                                    <span class="rk-count-tag">184</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="area" value="ingenieria">
+                                    <span>Ingeniería, Tecnología y Computación</span>
+                                    <span class="rk-count-tag">345</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="area" value="salud">
+                                    <span>Ciencias de la Salud</span>
+                                    <span class="rk-count-tag">188</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Grupo 2: Tipo de Programa -->
+                        <div class="mb-4 pt-3 border-top border-rk">
+                            <div class="x-small fw-bold text-uppercase text-blue-soft mb-2 letter-spacing-1">Tipo de Programa</div>
+                            <div class="d-flex flex-column gap-2">
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="tipo" value="carrera">
+                                    <span>Carrera Completa</span>
+                                    <span class="rk-count-tag">120</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="tipo" value="diplomado">
+                                    <span>Diplomado</span>
+                                    <span class="rk-count-tag">285</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="tipo" value="curso">
+                                    <span>Curso Corto</span>
+                                    <span class="rk-count-tag">510</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="checkbox" class="form-check-input rk-filter-check" data-filter-type="tipo" value="certificacion">
+                                    <span>Certificación</span>
+                                    <span class="rk-count-tag">327</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Grupo 3: Modalidad (Radio buttons) -->
+                        <div class="mb-4 pt-3 border-top border-rk">
+                            <div class="x-small fw-bold text-uppercase text-blue-soft mb-2 letter-spacing-1">Modalidad</div>
+                            <div class="d-flex flex-column gap-2">
+                                <label class="rk-check-row">
+                                    <input type="radio" name="modalidadFilter" class="form-check-input rk-filter-radio" value="all" checked>
+                                    <span>Todas las modalidades</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="radio" name="modalidadFilter" class="form-check-input rk-filter-radio" value="online">
+                                    <span>100% Online</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="radio" name="modalidadFilter" class="form-check-input rk-filter-radio" value="hibrido">
+                                    <span>Híbrido / Semipresencial</span>
+                                </label>
+                                <label class="rk-check-row">
+                                    <input type="radio" name="modalidadFilter" class="form-check-input rk-filter-radio" value="presencial">
+                                    <span>Presencial en Campus</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Grupo 4: Rango de Precio Interactivo -->
+                        <div class="mb-4 pt-3 border-top border-rk">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="x-small fw-bold text-uppercase text-blue-soft letter-spacing-1">Inversión Máxima</span>
+                                <span class="x-small fw-bold text-amber" id="priceRangeValue">$12,000 MXN</span>
+                            </div>
+                            <input type="range" class="form-range rk-range-slider" id="priceRangeSlider" min="1500" max="12000" step="500" value="12000">
+                            <div class="d-flex justify-content-between x-small text-muted-blue">
+                                <span>$1,500</span>
+                                <span>$12,000+</span>
+                            </div>
+                        </div>
+
+                        <!-- Caja Destacada Inferior: Switch "IA Verificado" (Igual al wireframe) -->
+                        <div class="rk-verified-box p-3 rounded-3">
+                            <div class="form-check form-switch d-flex align-items-center justify-content-between ps-0 mb-1">
+                                <label class="form-check-label fw-bold text-amber small d-flex align-items-center gap-1" for="iaVerifiedSwitch">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                    <span>IA Verificado</span>
+                                </label>
+                                <input class="form-check-input rk-amber-switch ms-2" type="checkbox" role="switch" id="iaVerifiedSwitch">
+                            </div>
+                            <p class="x-small text-muted-blue mb-0 lh-sm">
+                                Mostrar solo programas con rúbricas y métricas de retención auditadas por IA.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ===============================================================
+                 COLUMNA DERECHA: BARRA SUPERIOR + GRID DE 6 TARJETAS
+            ================================================================ -->
+            <div class="col-lg-9">
+                
+                <!-- Barra Superior: Contador de Resultados y Ordenamiento -->
+                <div class="rk-results-topbar p-3 rounded-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="text-white fw-semibold small">Resultados encontrados</span>
+                        <span class="badge bg-amber text-dark fw-extrabold px-2 py-1 rounded-pill" id="resultsCountBadge">6</span>
+                        <span class="x-small text-muted-blue d-none d-sm-inline">(de 1,242 programas indexados)</span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="sortCatalogSelect" class="x-small text-muted-blue text-nowrap">Ordenar por:</label>
+                        <select id="sortCatalogSelect" class="form-select form-select-sm rk-sort-select">
+                            <option value="relevancia" selected>Relevancia IA</option>
+                            <option value="precio-asc">Menor inversión</option>
+                            <option value="precio-desc">Mayor inversión</option>
+                            <option value="rating">Mejor calificación</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Grid de Tarjetas de Programas Multidisciplinarios -->
+                <div class="row g-4" id="catalogCardsGrid">
+                    
+                    <!-- TARJETA 1: Ingeniería, Tecnología y Ciencias de la Computación -->
+                    <div class="col-md-6 col-xl-4 rk-catalog-item" 
+                         data-title="ingenieria en sistemas inteligentes y computacion unam" 
+                         data-area="ingenieria" 
+                         data-tipo="carrera" 
+                         data-modalidad="hibrido" 
+                         data-price="8400" 
+                         data-rating="4.9" 
+                         data-verified="true">
+                        <article class="rk-course-card h-100 d-flex flex-column">
+                            <div class="rk-course-media position-relative">
+                                <img src="" alt="Ingeniería en Sistemas Inteligentes" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                                <div class="rk-course-placeholder">
+                                    <i class="bi bi-cpu fs-1 text-info"></i>
+                                    <span class="x-small text-muted-blue mt-1">URL Portada Ingeniería</span>
+                                </div>
+                                <span class="rk-inst-pill"><i class="bi bi-bank2 me-1 text-amber"></i> UNAM</span>
+                                <span class="rk-rating-pill"><i class="bi bi-star-fill text-amber me-1"></i> 4.9</span>
+                            </div>
+
+                            <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                                <div>
+                                    <div class="x-small fw-bold text-amber text-uppercase mb-1">INGENIERÍA Y COMPUTACIÓN</div>
+                                    <h5 class="h6 fw-bold text-white mb-2">Ingeniería en Sistemas Inteligentes</h5>
+                                    <div class="d-flex flex-wrap gap-2 x-small text-muted-blue mb-3">
+                                        <span><i class="bi bi-clock me-1"></i> 4 años</span>
+                                        <span>•</span>
+                                        <span><i class="bi bi-laptop me-1"></i> Híbrido</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-baseline pt-3 mb-3 border-top border-rk">
+                                        <div>
+                                            <span class="fs-5 fw-extrabold text-white">$8,400</span>
+                                            <span class="x-small text-muted-blue">/sem</span>
+                                        </div>
+                                        <span class="rk-tag-soft">Beca Disponible</span>
+                                    </div>
+                                    <a href="#" class="btn btn-rk-amber w-100 fw-bold btn-sm py-2">
+                                        Ver Detalle & Métricas
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- TARJETA 2: Ciencias de la Salud (DESTACADA CON BORDE ÁMBAR) -->
+                    <div class="col-md-6 col-xl-4 rk-catalog-item" 
+                         data-title="diagnostico clinico asistido y bioetica medicina salud unam" 
+                         data-area="salud" 
+                         data-tipo="diplomado" 
+                         data-modalidad="hibrido" 
+                         data-price="6500" 
+                         data-rating="5.0" 
+                         data-verified="true">
+                        <article class="rk-course-card rk-course-featured h-100 d-flex flex-column">
+                            <div class="rk-course-media position-relative">
+                                <img src="" alt="Diagnóstico Clínico y Bioética" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                                <div class="rk-course-placeholder">
+                                    <i class="bi bi-heart-pulse fs-1 text-amber"></i>
+                                    <span class="x-small text-muted-blue mt-1">URL Portada Salud</span>
+                                </div>
+                                <span class="rk-inst-pill"><i class="bi bi-hospital me-1 text-amber"></i> UNAM • Salud</span>
+                                <span class="rk-rating-pill"><i class="bi bi-star-fill text-amber me-1"></i> 5.0</span>
+                            </div>
+
+                            <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                                <div>
+                                    <div class="x-small fw-bold text-amber text-uppercase mb-1">CIENCIAS DE LA SALUD</div>
+                                    <h5 class="h6 fw-bold text-white mb-2">Diagnóstico Clínico Asistido y Bioética</h5>
+                                    <div class="d-flex flex-wrap gap-2 x-small text-muted-blue mb-3">
+                                        <span><i class="bi bi-clock me-1"></i> 6 meses</span>
+                                        <span>•</span>
+                                        <span><i class="bi bi-laptop me-1"></i> Híbrido</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-baseline pt-3 mb-3 border-top border-rk">
+                                        <div>
+                                            <span class="fs-5 fw-extrabold text-white">$6,500</span>
+                                            <span class="x-small text-muted-blue">MXN</span>
+                                        </div>
+                                        <span class="rk-tag-amber">Más solicitado</span>
+                                    </div>
+                                    <a href="#" class="btn btn-rk-amber w-100 fw-bold btn-sm py-2">
+                                        Ver Detalle & Métricas
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- TARJETA 3: Ciencias Sociales y Económicas -->
+                    <div class="col-md-6 col-xl-4 rk-catalog-item" 
+                         data-title="derecho corporativo economia digital y regulacion itam" 
+                         data-area="sociales" 
+                         data-tipo="diplomado" 
+                         data-modalidad="online" 
+                         data-price="5800" 
+                         data-rating="4.8" 
+                         data-verified="true">
+                        <article class="rk-course-card h-100 d-flex flex-column">
+                            <div class="rk-course-media position-relative">
+                                <img src="" alt="Derecho Corporativo y Economía Digital" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                                <div class="rk-course-placeholder">
+                                    <i class="bi bi-bank fs-1 text-info"></i>
+                                    <span class="x-small text-muted-blue mt-1">URL Portada Sociales</span>
+                                </div>
+                                <span class="rk-inst-pill"><i class="bi bi-building me-1 text-info"></i> ITAM</span>
+                                <span class="rk-rating-pill"><i class="bi bi-star-fill text-amber me-1"></i> 4.8</span>
+                            </div>
+
+                            <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                                <div>
+                                    <div class="x-small fw-bold text-info text-uppercase mb-1">SOCIALES Y ECONÓMICAS</div>
+                                    <h5 class="h6 fw-bold text-white mb-2">Derecho Corporativo y Economía Digital</h5>
+                                    <div class="d-flex flex-wrap gap-2 x-small text-muted-blue mb-3">
+                                        <span><i class="bi bi-clock me-1"></i> 16 sem</span>
+                                        <span>•</span>
+                                        <span><i class="bi bi-wifi me-1"></i> 100% Online</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-baseline pt-3 mb-3 border-top border-rk">
+                                        <div>
+                                            <span class="fs-5 fw-extrabold text-white">$5,800</span>
+                                            <span class="x-small text-muted-blue">MXN</span>
+                                        </div>
+                                        <span class="rk-tag-soft">Financiamiento</span>
+                                    </div>
+                                    <a href="#" class="btn btn-rk-amber w-100 fw-bold btn-sm py-2">
+                                        Ver Detalle & Métricas
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- TARJETA 4: Humanidades y Artes -->
+                    <div class="col-md-6 col-xl-4 rk-catalog-item" 
+                         data-title="diseno arquitectonico sostenible historia del arte y patrimonio uam" 
+                         data-area="humanidades" 
+                         data-tipo="certificacion" 
+                         data-modalidad="presencial" 
+                         data-price="3900" 
+                         data-rating="4.9" 
+                         data-verified="true">
+                        <article class="rk-course-card h-100 d-flex flex-column">
+                            <div class="rk-course-media position-relative">
+                                <img src="" alt="Diseño Arquitectónico y Patrimonio" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                                <div class="rk-course-placeholder">
+                                    <i class="bi bi-palette2 fs-1 text-amber"></i>
+                                    <span class="x-small text-muted-blue mt-1">URL Portada Artes</span>
+                                </div>
+                                <span class="rk-inst-pill"><i class="bi bi-award me-1 text-amber"></i> UAM</span>
+                                <span class="rk-rating-pill"><i class="bi bi-star-fill text-amber me-1"></i> 4.9</span>
+                            </div>
+
+                            <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                                <div>
+                                    <div class="x-small fw-bold text-info text-uppercase mb-1">HUMANIDADES Y ARTES</div>
+                                    <h5 class="h6 fw-bold text-white mb-2">Diseño Arquitectónico y Patrimonio Cultural</h5>
+                                    <div class="d-flex flex-wrap gap-2 x-small text-muted-blue mb-3">
+                                        <span><i class="bi bi-clock me-1"></i> 12 sem</span>
+                                        <span>•</span>
+                                        <span><i class="bi bi-geo-alt me-1"></i> Presencial</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-baseline pt-3 mb-3 border-top border-rk">
+                                        <div>
+                                            <span class="fs-5 fw-extrabold text-white">$3,900</span>
+                                            <span class="x-small text-muted-blue">MXN</span>
+                                        </div>
+                                        <span class="rk-tag-soft">Taller Práctico</span>
+                                    </div>
+                                    <a href="#" class="btn btn-rk-amber w-100 fw-bold btn-sm py-2">
+                                        Ver Detalle & Métricas
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- TARJETA 5: Ciencias Naturales y Exactas -->
+                    <div class="col-md-6 col-xl-4 rk-catalog-item" 
+                         data-title="modelado matematico fisica computacional y biotecnologia ipn" 
+                         data-area="exactas" 
+                         data-tipo="curso" 
+                         data-modalidad="online" 
+                         data-price="3200" 
+                         data-rating="4.9" 
+                         data-verified="true">
+                        <article class="rk-course-card h-100 d-flex flex-column">
+                            <div class="rk-course-media position-relative">
+                                <img src="" alt="Modelado Matemático y Física" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                                <div class="rk-course-placeholder">
+                                    <i class="bi bi-atom fs-1 text-info"></i>
+                                    <span class="x-small text-muted-blue mt-1">URL Portada Exactas</span>
+                                </div>
+                                <span class="rk-inst-pill"><i class="bi bi-bank2 me-1 text-info"></i> IPN</span>
+                                <span class="rk-rating-pill"><i class="bi bi-star-fill text-amber me-1"></i> 4.9</span>
+                            </div>
+
+                            <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                                <div>
+                                    <div class="x-small fw-bold text-info text-uppercase mb-1">NATURALES Y EXACTAS</div>
+                                    <h5 class="h6 fw-bold text-white mb-2">Modelado Matemático y Física Aplicada</h5>
+                                    <div class="d-flex flex-wrap gap-2 x-small text-muted-blue mb-3">
+                                        <span><i class="bi bi-clock me-1"></i> 10 sem</span>
+                                        <span>•</span>
+                                        <span><i class="bi bi-wifi me-1"></i> 100% Online</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-baseline pt-3 mb-3 border-top border-rk">
+                                        <div>
+                                            <span class="fs-5 fw-extrabold text-white">$3,200</span>
+                                            <span class="x-small text-muted-blue">MXN</span>
+                                        </div>
+                                        <span class="rk-tag-soft">Laboratorio Virtual</span>
+                                    </div>
+                                    <a href="#" class="btn btn-rk-amber w-100 fw-bold btn-sm py-2">
+                                        Ver Detalle & Métricas
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- TARJETA 6: Humanidades y Artes (Pedagogía y Evaluación) -->
+                    <div class="col-md-6 col-xl-4 rk-catalog-item" 
+                         data-title="didactica contemporanea y evaluacion formativa con ia pedagogia" 
+                         data-area="humanidades" 
+                         data-tipo="curso" 
+                         data-modalidad="online" 
+                         data-price="2499" 
+                         data-rating="4.8" 
+                         data-verified="false">
+                        <article class="rk-course-card h-100 d-flex flex-column">
+                            <div class="rk-course-media position-relative">
+                                <img src="" alt="Didáctica y Evaluación Formativa" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                                <div class="rk-course-placeholder">
+                                    <i class="bi bi-journal-bookmark-fill fs-1 text-amber"></i>
+                                    <span class="x-small text-muted-blue mt-1">URL Portada Educación</span>
+                                </div>
+                                <span class="rk-inst-pill"><i class="bi bi-person-workspace me-1 text-amber"></i> Red Docente</span>
+                                <span class="rk-rating-pill"><i class="bi bi-star-fill text-amber me-1"></i> 4.8</span>
+                            </div>
+
+                            <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                                <div>
+                                    <div class="x-small fw-bold text-amber text-uppercase mb-1">HUMANIDADES • PEDAGOGÍA</div>
+                                    <h5 class="h6 fw-bold text-white mb-2">Didáctica Contemporánea y Evaluación con IA</h5>
+                                    <div class="d-flex flex-wrap gap-2 x-small text-muted-blue mb-3">
+                                        <span><i class="bi bi-clock me-1"></i> 8 sem</span>
+                                        <span>•</span>
+                                        <span><i class="bi bi-wifi me-1"></i> 100% Online</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-baseline pt-3 mb-3 border-top border-rk">
+                                        <div>
+                                            <span class="fs-5 fw-extrabold text-white">$2,499</span>
+                                            <span class="x-small text-muted-blue">MXN</span>
+                                        </div>
+                                        <span class="rk-tag-soft">Certificado QR</span>
+                                    </div>
+                                    <a href="#" class="btn btn-rk-amber w-100 fw-bold btn-sm py-2">
+                                        Ver Detalle & Métricas
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+
+                <!-- Estado Vacío (Cuando ningún filtro coincide) -->
+                <div id="emptyCatalogState" class="text-center py-5 px-3 rounded-4 rk-sidebar-panel mt-3 d-none">
+                    <i class="bi bi-search fs-1 text-amber mb-2 d-block"></i>
+                    <h5 class="text-white fw-bold">No encontramos programas con esa combinación exacta</h5>
+                    <p class="small text-muted-blue mb-3">Intenta ampliar el rango de precio o desactivar alguno de los filtros laterales.</p>
+                    <button type="button" id="emptyResetBtn" class="btn btn-rk-amber btn-sm px-4 fw-bold">Restablecer todos los filtros</button>
+                </div>
+
+                <!-- Botón inferior "Cargar más programas" -->
+                <div class="text-center mt-5">
+                    <button type="button" class="btn btn-rk-outline px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2" id="loadMoreProgramsBtn">
+                        <span>Cargar más programas</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AQUÍ AGREGAREMOS LAS SECCIONES 3 Y 4 EN LA SIGUIENTE ENTREGA -->
+
+<!-- =========================================================================
+     SECCIÓN 3: PROGRAMAS CON MAYOR RETENCIÓN Y RENDIMIENTO MEDIDO POR IA
+========================================================================== -->
+<section class="rk-retention-section py-5 border-top border-rk position-relative" id="destacados-ia">
+    <div class="container py-lg-4">
+        
+        <!-- Cabecera con controles de navegación del carrusel -->
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <div class="d-inline-flex align-items-center gap-2 text-amber x-small fw-bold text-uppercase letter-spacing-1 mb-2">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>DESTACADOS POR IA</span>
+                </div>
+                <h2 class="h3 fw-bold text-white mb-0">
+                    Programas con Mayor Retención y <br class="d-none d-md-inline">Rendimiento medido por IA
+                </h2>
+            </div>
+
+            <!-- Botón "Ver Todos" + Flechas interactivas -->
+            <div class="d-flex align-items-center gap-2">
+                <a href="#catalogCardsGrid" class="btn btn-rk-outline btn-sm px-3 fw-semibold">Ver Todos</a>
+                <button type="button" class="btn rk-carousel-arrow" id="retPrevBtn" aria-label="Anterior">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button type="button" class="btn rk-carousel-arrow" id="retNextBtn" aria-label="Siguiente">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenedor horizontal deslizable (Carrusel Multidisciplinario de 4 Tarjetas) -->
+        <div class="row g-4 flex-nowrap overflow-auto rk-retention-track pb-3" id="retentionTrack">
+            
+            <!-- Tarjeta Retención 1: Ciencias Naturales y Exactas (94%) -->
+            <div class="col-11 col-sm-6 col-lg-3 flex-shrink-0">
+                <article class="rk-ret-card h-100 d-flex flex-column">
+                    <!-- ESPACIO PARA IMAGEN: Reemplaza src="" con tu URL -->
+                    <div class="rk-ret-media position-relative">
+                        <img src="" alt="Bioinformática y Genómica Computacional" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                        <div class="rk-course-placeholder">
+                            <i class="bi bi-dna fs-2 text-amber"></i>
+                            <span class="x-small text-muted-blue mt-1">URL Imagen Bioinformática</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div>
+                            <div class="x-small fw-bold text-info text-uppercase mb-1">NATURALES Y EXACTAS</div>
+                            <h5 class="h6 fw-bold text-white mb-3">Bioinformática y Genómica Computacional</h5>
+
+                            <!-- Caja de Retención Promedio -->
+                            <div class="rk-ret-metric-box p-2 px-3 rounded-3 d-flex justify-content-between align-items-center mb-3">
+                                <span class="x-small text-blue-soft">
+                                    <i class="bi bi-lightning-charge-fill text-amber me-1"></i> Retención Promedio
+                                </span>
+                                <span class="fw-extrabold text-amber fs-5">94%</span>
+                            </div>
+
+                            <!-- Mapa de Habilidades -->
+                            <div class="x-small text-muted-blue text-uppercase fw-semibold mb-2" style="font-size: 0.68rem;">Mapa de Habilidades</div>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="rk-skill-chip">Bioestadística</span>
+                                <span class="rk-skill-chip">Genómica</span>
+                                <span class="rk-skill-chip">Modelado</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top border-rk d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-extrabold text-white fs-5">$4,900</span>
+                                <span class="x-small text-muted-blue">MXN</span>
+                            </div>
+                            <a href="#" class="btn btn-rk-amber btn-sm px-3 fw-bold">Ver más</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Tarjeta Retención 2: Ciencias Sociales y Económicas (91%) -->
+            <div class="col-11 col-sm-6 col-lg-3 flex-shrink-0">
+                <article class="rk-ret-card h-100 d-flex flex-column">
+                    <!-- ESPACIO PARA IMAGEN -->
+                    <div class="rk-ret-media position-relative">
+                        <img src="" alt="Estrategia Financiera y Economía Conductual" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                        <div class="rk-course-placeholder">
+                            <i class="bi bi-graph-up fs-2 text-info"></i>
+                            <span class="x-small text-muted-blue mt-1">URL Imagen Economía</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div>
+                            <div class="x-small fw-bold text-amber text-uppercase mb-1">SOCIALES Y ECONÓMICAS</div>
+                            <h5 class="h6 fw-bold text-white mb-3">Estrategia Financiera y Economía Conductual</h5>
+
+                            <div class="rk-ret-metric-box p-2 px-3 rounded-3 d-flex justify-content-between align-items-center mb-3">
+                                <span class="x-small text-blue-soft">
+                                    <i class="bi bi-lightning-charge-fill text-amber me-1"></i> Retención Promedio
+                                </span>
+                                <span class="fw-extrabold text-amber fs-5">91%</span>
+                            </div>
+
+                            <div class="x-small text-muted-blue text-uppercase fw-semibold mb-2" style="font-size: 0.68rem;">Mapa de Habilidades</div>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="rk-skill-chip">Valuación</span>
+                                <span class="rk-skill-chip">Econometría</span>
+                                <span class="rk-skill-chip">Gestión</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top border-rk d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-extrabold text-white fs-5">$11,800</span>
+                                <span class="x-small text-muted-blue">MXN</span>
+                            </div>
+                            <a href="#" class="btn btn-rk-amber btn-sm px-3 fw-bold">Ver más</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Tarjeta Retención 3: Humanidades y Artes (89%) -->
+            <div class="col-11 col-sm-6 col-lg-3 flex-shrink-0">
+                <article class="rk-ret-card h-100 d-flex flex-column">
+                    <!-- ESPACIO PARA IMAGEN -->
+                    <div class="rk-ret-media position-relative">
+                        <img src="" alt="Curaduría Digital y Museografía Interactiva" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                        <div class="rk-course-placeholder">
+                            <i class="bi bi-easel2-fill fs-2 text-info"></i>
+                            <span class="x-small text-muted-blue mt-1">URL Imagen Museografía</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div>
+                            <div class="x-small fw-bold text-info text-uppercase mb-1">HUMANIDADES Y ARTES</div>
+                            <h5 class="h6 fw-bold text-white mb-3">Curaduría Digital y Museografía Interactiva</h5>
+
+                            <div class="rk-ret-metric-box p-2 px-3 rounded-3 d-flex justify-content-between align-items-center mb-3">
+                                <span class="x-small text-blue-soft">
+                                    <i class="bi bi-lightning-charge-fill text-amber me-1"></i> Retención Promedio
+                                </span>
+                                <span class="fw-extrabold text-amber fs-5">89%</span>
+                            </div>
+
+                            <div class="x-small text-muted-blue text-uppercase fw-semibold mb-2" style="font-size: 0.68rem;">Mapa de Habilidades</div>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="rk-skill-chip">Narrativa</span>
+                                <span class="rk-skill-chip">Patrimonio</span>
+                                <span class="rk-skill-chip">Diseño 3D</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top border-rk d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-extrabold text-white fs-5">$6,200</span>
+                                <span class="x-small text-muted-blue">MXN</span>
+                            </div>
+                            <a href="#" class="btn btn-rk-amber btn-sm px-3 fw-bold">Ver más</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Tarjeta Retención 4: Ciencias de la Salud (92%) -->
+            <div class="col-11 col-sm-6 col-lg-3 flex-shrink-0">
+                <article class="rk-ret-card h-100 d-flex flex-column">
+                    <!-- ESPACIO PARA IMAGEN -->
+                    <div class="rk-ret-media position-relative">
+                        <img src="" alt="Neurociencia Clínica y Rehabilitación Integral" class="rk-course-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                        <div class="rk-course-placeholder">
+                            <i class="bi bi-activity fs-2 text-amber"></i>
+                            <span class="x-small text-muted-blue mt-1">URL Imagen Salud</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 p-xl-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div>
+                            <div class="x-small fw-bold text-amber text-uppercase mb-1">CIENCIAS DE LA SALUD</div>
+                            <h5 class="h6 fw-bold text-white mb-3">Neurociencia Clínica y Rehabilitación Integral</h5>
+
+                            <div class="rk-ret-metric-box p-2 px-3 rounded-3 d-flex justify-content-between align-items-center mb-3">
+                                <span class="x-small text-blue-soft">
+                                    <i class="bi bi-lightning-charge-fill text-amber me-1"></i> Retención Promedio
+                                </span>
+                                <span class="fw-extrabold text-amber fs-5">92%</span>
+                            </div>
+
+                            <div class="x-small text-muted-blue text-uppercase fw-semibold mb-2" style="font-size: 0.68rem;">Mapa de Habilidades</div>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="rk-skill-chip">Neurología</span>
+                                <span class="rk-skill-chip">Diagnóstico</span>
+                                <span class="rk-skill-chip">Bioética</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top border-rk d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-extrabold text-white fs-5">$6,400</span>
+                                <span class="x-small text-muted-blue">MXN</span>
+                            </div>
+                            <a href="#" class="btn btn-rk-amber btn-sm px-3 fw-bold">Ver más</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+
+        <!-- Indicadores de puntos del carrusel -->
+        <div class="d-flex justify-content-center gap-2 mt-3">
+            <span class="rk-dot active"></span>
+            <span class="rk-dot"></span>
+            <span class="rk-dot"></span>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/catalogo.js' %}"></script>
+{% endblock %}

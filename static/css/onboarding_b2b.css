@@ -1,0 +1,154 @@
+/* ==========================================================================
+   ESTILOS: 10 | ADMINISTRACIÓN Y ONBOARDING B2B (Rakidane Workspace)
+   ========================================================================== */
+
+.rk-subtab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0 0 0.65rem 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #64748B;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.rk-subtab-btn.active {
+    color: #113285;
+    border-bottom-color: #113285;
+}
+
+.rk-search-input {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+    font-size: 0.82rem;
+}
+
+.rk-people-table thead th {
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0.65rem 0.75rem;
+}
+
+.rk-people-table tbody td {
+    border-bottom: 1px solid #F1F5F9;
+    padding: 0.8rem 0.75rem;
+}
+
+.rk-avatar-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #113285;
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-status-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+}
+
+.rk-st-active { background: #DCFCE7; color: #15803D; }
+.rk-st-invited { background: #FEF3C7; color: #B45309; }
+.rk-st-suspended { background: #FEE2E2; color: #DC2626; }
+.rk-st-blue { background: #EEF2FF; color: #113285; }
+
+.rk-page-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #EEF2FF;
+    color: #113285;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Integraciones */
+.rk-integration-card {
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+}
+
+.rk-pill-btn-blue {
+    background: #EEF2FF;
+    color: #113285;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0.18rem 0.7rem;
+}
+
+.rk-pill-btn-amber {
+    background: #FEF3C7;
+    color: #B45309;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0.18rem 0.7rem;
+}
+
+/* Onboarding steps */
+.rk-step-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+.rk-step-check.done {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.rk-step-check.pending {
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+}
+
+/* Seguridad */
+.rk-sec-item {
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+    transition: background-color 0.15s ease;
+}
+
+.rk-sec-item:hover {
+    background: #F1F5F9;
+}
+
+/* Tarjeta Azul Soporte */
+.rk-help-cobalt-card {
+    background: #1B3B96;
+}
+
+.rk-btn-gold {
+    background: #E2A93B;
+    color: #0F172A;
+    border: none;
+}
+
+.rk-btn-gold:hover {
+    background: #D49B2E;
+    color: #0F172A;
+}

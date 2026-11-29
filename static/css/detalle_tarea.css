@@ -1,0 +1,151 @@
+/* ==========================================================================
+   ESTILOS: 04 | DETALLE DE TAREA (Rakidane Workspace)
+   ========================================================================== */
+
+.btn-white {
+    background-color: #FFFFFF;
+}
+
+.btn-white:hover {
+    background-color: #F8FAFC;
+}
+
+.shadow-xs {
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* Badges de Cabecera */
+.rk-pill-type {
+    background: #EEF2FF;
+    color: #113285;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+}
+
+.rk-pill-pts {
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+.rk-deadline-box {
+    background: #FEF9E7;
+    border: 1px solid #FDE68A;
+}
+
+.rk-deadline-label {
+    font-size: 0.64rem;
+    font-weight: 800;
+    color: #92400E;
+    letter-spacing: 0.05em;
+}
+
+/* Pasos Numerados en Instrucciones */
+.rk-step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #EEF2FF;
+    color: #113285;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Filas de Material y Recursos */
+.rk-resource-row {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rk-resource-row:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.rk-res-pdf {
+    background: #FEF2F2;
+    border-color: #FECACA;
+}
+
+.rk-res-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #113285;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.rk-res-pdf .rk-res-icon {
+    color: #DC2626;
+}
+
+/* Rúbrica de Evaluación */
+.rk-rubric-tile {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+}
+
+/* Zona de Entrega Drag & Drop */
+.rk-status-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+}
+
+.rk-status-badge.pending {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.rk-status-badge.submitted {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.rk-dropzone {
+    background: #F8FAFC;
+    border: 1.5px dashed #CBD5E1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rk-dropzone:hover,
+.rk-dropzone.dragover {
+    background: #EEF2FF;
+    border-color: #113285;
+}
+
+.rk-upload-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+/* Sello Integridad Académica */
+.rk-integrity-box {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+}

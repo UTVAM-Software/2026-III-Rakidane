@@ -1,0 +1,235 @@
+/* ==========================================================================
+   ESTILOS: 01 | LOGIN UNIFICADO (Split-Screen Rakidane)
+   ========================================================================== */
+
+.rk-login-body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FFFFFF;
+    margin: 0;
+}
+
+.rk-login-body h1,
+.rk-login-body h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Panel Izquierdo Azul Cobalto */
+.rk-brand-pane {
+    background: linear-gradient(160deg, #133893 0%, #0E2B74 100%);
+    color: #FFFFFF;
+    position: relative;
+}
+
+@media (min-width: 1200px) {
+    .p-xl-6 {
+        padding: 4.5rem !important;
+    }
+}
+
+.rk-r-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #113285;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-brand-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.rk-gold-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+}
+
+.rk-hero-title {
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+}
+
+.rk-hero-desc {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.rk-check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.rk-check-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+.rk-brand-footer {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Tabs Estudiante | Docente | B2B */
+.rk-role-tabs {
+    border-bottom-color: #E2E8F0 !important;
+}
+
+.rk-tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.5rem 0.15rem;
+    margin-bottom: -1px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #64748B;
+    transition: all 0.2s ease;
+}
+
+.rk-tab-btn:hover {
+    color: #0F172A;
+}
+
+.rk-tab-btn.active {
+    color: #113285;
+    border-bottom-color: #113285;
+}
+
+/* Botones SSO */
+.rk-sso-btn {
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rk-sso-btn:hover {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+/* Separador central */
+.rk-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #94A3B8;
+    font-size: 0.76rem;
+}
+
+.rk-divider::before,
+.rk-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.rk-divider span {
+    padding: 0 0.85rem;
+}
+
+/* Inputs Limpios */
+.rk-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.rk-input-icon {
+    position: absolute;
+    left: 14px;
+    color: #94A3B8;
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.rk-clean-input {
+    padding: 0.68rem 0.9rem 0.68rem 2.5rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: #0F172A;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rk-clean-input:focus {
+    border-color: #113285;
+    box-shadow: 0 0 0 3px rgba(17, 50, 133, 0.12);
+}
+
+.rk-eye-btn {
+    position: absolute;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    padding: 0.25rem;
+    cursor: pointer;
+}
+
+.rk-eye-btn:hover {
+    color: #475569;
+}
+
+.rk-link-blue {
+    color: #113285;
+}
+
+.rk-link-blue:hover {
+    text-decoration: underline !important;
+}
+
+.rk-submit-btn {
+    background-color: #113285;
+    border-color: #113285;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 0.72rem 1rem;
+    font-size: 0.92rem;
+    transition: background-color 0.2s ease;
+}
+
+.rk-submit-btn:hover {
+    background-color: #0D2666;
+    border-color: #0D2666;
+    color: #FFFFFF;
+}
+
+.rk-privacy-notice {
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+}
+
+.x-small {
+    font-size: 0.78rem;
+}

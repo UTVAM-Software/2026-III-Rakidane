@@ -1,0 +1,518 @@
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS DE INICIO.HTML - SECCIÓN 1 (HERO)
+   ========================================================================== */
+.rk-hero-section {
+    background: radial-gradient(circle at 80% 20%, rgba(29, 78, 216, 0.25) 0%, rgba(6, 17, 43, 1) 65%);
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+}
+
+.fw-extrabold {
+    font-weight: 800;
+}
+
+.text-gradient-amber {
+    background: linear-gradient(90deg, #FBBF24 0%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.x-small {
+    font-size: 0.78rem;
+}
+
+/* Tarjeta UI Glassmorphism del Hero */
+.rk-glass-dashboard {
+    background: linear-gradient(145deg, rgba(19, 44, 107, 0.88) 0%, rgba(11, 27, 68, 0.95) 100%);
+    border: 1px solid var(--rk-border-bright);
+    border-radius: 18px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(16px);
+}
+
+/* Puntos tipo ventana de sistema */
+.rk-dot-red, .rk-dot-yellow, .rk-dot-green {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.rk-dot-red { background-color: #EF4444; }
+.rk-dot-yellow { background-color: #F59E0B; }
+.rk-dot-green { background-color: #10B981; }
+
+/* Barras de progreso personalizadas */
+.rk-progress {
+    height: 8px;
+    background-color: rgba(6, 17, 43, 0.7);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bg-amber-bar {
+    background-color: var(--rk-amber);
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rk-progress .progress-bar {
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mini cajas de métricas */
+.rk-mini-stat {
+    background-color: rgba(6, 17, 43, 0.55);
+    border: 1px solid var(--rk-border);
+}
+
+/* Caja de insight IA */
+.rk-ai-insight {
+    background-color: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.rk-ai-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background-color: var(--rk-amber);
+    color: #06112B;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+/* Badge flotante inferior derecho */
+.rk-floating-badge {
+    position: absolute;
+    bottom: -16px;
+    right: 20px;
+    background-color: var(--rk-amber);
+    color: #06112B;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 8px 16px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: floatBadge 3s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ==========================================================================
+   SECCIÓN 2: TESTIMONIOS Y BARRA DE KPIs
+   ========================================================================== */
+.rk-section-alt {
+    background-color: var(--rk-bg-section);
+}
+
+.text-blue-soft {
+    color: var(--rk-text-blue-soft);
+}
+
+.lh-relaxed {
+    line-height: 1.65;
+}
+
+/* Tarjetas de Testimonios */
+.rk-testimonial-card {
+    background: linear-gradient(180deg, rgba(17, 38, 89, 0.75) 0%, rgba(11, 27, 68, 0.9) 100%);
+    border: 1px solid var(--rk-border);
+    border-radius: 16px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rk-testimonial-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--rk-border-bright);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Placeholder e imagen de Avatar */
+.rk-avatar-placeholder {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(29, 78, 216, 0.4));
+    border: 1px solid var(--rk-border-bright);
+    color: #93C5FD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.rk-avatar-img {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--rk-amber);
+}
+
+/* Píldora de usuario verificado */
+.rk-verified-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--rk-text-blue-soft);
+    background-color: rgba(6, 17, 43, 0.5);
+    padding: 4px 10px;
+    border-radius: 50px;
+    border: 1px solid var(--rk-border);
+}
+
+/* Banner de KPIs */
+.rk-kpi-banner {
+    background: linear-gradient(90deg, rgba(17, 38, 89, 0.85) 0%, rgba(23, 52, 122, 0.9) 50%, rgba(17, 38, 89, 0.85) 100%);
+    border: 1px solid var(--rk-border-bright);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 768px) {
+    .border-end-md {
+        border-right: 1px solid var(--rk-border);
+    }
+}
+
+/* ==========================================================================
+   SECCIÓN 3: RUTA PERSONALIZADA Y PANEL GAMIFICADO
+   ========================================================================== */
+.rk-pathway-section {
+    background: radial-gradient(circle at 20% 50%, rgba(29, 78, 216, 0.16) 0%, rgba(6, 17, 43, 1) 70%);
+}
+
+/* Íconos de características izquierda */
+.rk-feature-icon-amber,
+.rk-feature-icon-blue {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.rk-feature-icon-amber {
+    background-color: var(--rk-amber);
+    color: #06112B;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+}
+
+.rk-feature-icon-blue {
+    background-color: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #60A5FA;
+}
+
+/* Contenedor principal del Panel Gamificado */
+.rk-gamified-panel {
+    background: linear-gradient(160deg, rgba(23, 52, 122, 0.75) 0%, rgba(11, 27, 68, 0.92) 100%);
+    border: 1px solid var(--rk-border-bright);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+}
+
+.bg-amber-subtle {
+    background-color: rgba(245, 158, 11, 0.12);
+}
+
+/* Tarjetas Bento internas */
+.rk-bento-card {
+    background-color: rgba(6, 17, 43, 0.65);
+    border: 1px solid var(--rk-border);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rk-bento-card:hover {
+    border-color: var(--rk-border-bright);
+    transform: translateY(-2px);
+}
+
+.rk-focus-card {
+    border-color: rgba(245, 158, 11, 0.35);
+    background: linear-gradient(145deg, rgba(6, 17, 43, 0.75) 0%, rgba(245, 158, 11, 0.08) 100%);
+}
+
+/* Píldoras de los días de la semana */
+.rk-day-pill {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--rk-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.rk-day-pill.active {
+    background-color: rgba(245, 158, 11, 0.2);
+    border: 1px solid var(--rk-amber);
+    color: var(--rk-amber);
+}
+
+/* ==========================================================================
+   SECCIÓN 4: CATÁLOGO DE PROGRAMAS E INSTITUCIONES VALIDADAS
+   ========================================================================== */
+/* Botones de filtro */
+.rk-filter-btn {
+    background-color: rgba(17, 38, 89, 0.5);
+    border: 1px solid var(--rk-border);
+    color: var(--rk-text-blue-soft);
+    border-radius: 50px;
+    padding: 6px 18px;
+    transition: all 0.2s ease;
+}
+
+.rk-filter-btn:hover,
+.rk-filter-btn.active {
+    background-color: var(--rk-amber);
+    border-color: var(--rk-amber);
+    color: #06112B;
+    font-weight: 600;
+}
+
+/* Tarjetas de Programas */
+.rk-program-card {
+    background: linear-gradient(180deg, rgba(17, 38, 89, 0.85) 0%, rgba(10, 25, 58, 0.95) 100%);
+    border: 1px solid var(--rk-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.rk-program-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rk-border-bright);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+}
+
+.rk-card-featured {
+    border-color: rgba(245, 158, 11, 0.45);
+}
+
+/* Contenedor de imagen / Placeholder */
+.rk-card-media {
+    height: 155px;
+    background: linear-gradient(135deg, #071433 0%, #132C6B 100%);
+    border-bottom: 1px solid var(--rk-border);
+    overflow: hidden;
+}
+
+.rk-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.rk-program-card:hover .rk-card-img {
+    transform: scale(1.06);
+}
+
+.rk-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, transparent 75%);
+}
+
+/* Etiquetas sobre la imagen */
+.rk-card-badge-amber,
+.rk-card-badge-blue {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+}
+
+.rk-card-badge-amber {
+    background-color: var(--rk-amber);
+    color: #06112B;
+}
+
+.rk-card-badge-blue {
+    background-color: rgba(6, 17, 43, 0.85);
+    border: 1px solid var(--rk-border-bright);
+    color: #93C5FD;
+    backdrop-filter: blur(6px);
+}
+
+/* ==========================================================================
+   SECCIÓN 5: TARJETAS INTERACTIVAS DE ROLES (Efecto Spotlight + 3D Lift)
+   ========================================================================== */
+.rk-ecosystem-section {
+    background: radial-gradient(circle at 50% 10%, rgba(30, 64, 175, 0.22) 0%, rgba(6, 17, 43, 1) 75%);
+}
+
+/* Tarjeta base con perspectiva y transición fluida */
+.rk-role-card {
+    position: relative;
+    background: linear-gradient(165deg, rgba(17, 38, 89, 0.78) 0%, rgba(9, 22, 54, 0.94) 100%);
+    border: 1px solid var(--rk-border);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+/* Tarjeta central destacada (Docentes) */
+.rk-role-featured {
+    border-color: rgba(245, 158, 11, 0.55);
+    box-shadow: 0 15px 40px rgba(245, 158, 11, 0.12);
+}
+
+/* Estado Hover y Estado Seleccionado (Activo) */
+.rk-role-card:hover,
+.rk-role-card.is-selected {
+    transform: translateY(-10px) scale(1.01);
+    border-color: var(--rk-amber);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65),
+                0 0 25px rgba(245, 158, 11, 0.18);
+}
+
+/* Capa de luz radial que sigue el cursor */
+.rk-spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(245, 158, 11, 0.14),
+        rgba(59, 130, 246, 0.08) 40%,
+        transparent 75%
+    );
+}
+
+.rk-role-card:hover .rk-spotlight {
+    opacity: 1;
+}
+
+/* Caja del ícono superior con rotación sutil al hacer hover */
+.rk-role-icon-amber {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+    color: #06112B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rk-role-card:hover .rk-role-icon-amber {
+    transform: rotate(-6deg) scale(1.1);
+}
+
+/* Lista de características con micro-desplazamiento */
+.rk-role-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--rk-text-blue-soft);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.rk-role-card:hover .rk-role-list li {
+    color: #FFFFFF;
+}
+
+.rk-role-list li i {
+    margin-top: 2px;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   SECCIÓN 6: BANNER CTA FINAL
+   ========================================================================== */
+.rk-cta-section {
+    background: linear-gradient(180deg, #0D2563 0%, #08173D 100%);
+}
+
+/* Luces ambientales sutiles */
+.rk-cta-glow-left,
+.rk-cta-glow-right {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+.rk-cta-glow-left {
+    top: -80px;
+    left: -80px;
+    background-color: #2563EB;
+}
+
+.rk-cta-glow-right {
+    bottom: -80px;
+    right: -80px;
+    background-color: #F59E0B;
+    opacity: 0.18;
+}
+
+/* Tarjeta Glassmorphism central del CTA */
+.rk-cta-card {
+    background: linear-gradient(145deg, rgba(19, 44, 107, 0.72) 0%, rgba(6, 17, 43, 0.85) 100%);
+    border: 1px solid var(--rk-border-bright);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(14px);
+}
+
+.bg-amber {
+    background-color: var(--rk-amber) !important;
+}
+
+/* Contenedor unificado del Input + Botón */
+.rk-cta-form {
+    max-width: 560px;
+}
+
+.rk-input-group {
+    background-color: rgba(4, 11, 29, 0.85);
+    border: 1px solid var(--rk-border-bright);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rk-input-group:focus-within {
+    border-color: var(--rk-amber);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+.rk-input-group input::placeholder {
+    color: var(--rk-text-muted);
+    font-size: 0.92rem;
+}

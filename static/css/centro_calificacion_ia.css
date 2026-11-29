@@ -1,0 +1,121 @@
+/* ==========================================================================
+   ESTILOS: 07 | CENTRO DE CALIFICACIÓN IA (Rakidane Workspace)
+   ========================================================================== */
+
+.rk-progress-pill {
+    background: #EEF2FF;
+    color: #113285;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+}
+
+/* Columna 1: Lista de estudiantes */
+.rk-student-row {
+    background: #FFFFFF;
+    border-bottom: 1px solid #F1F5F9 !important;
+    transition: background-color 0.15s ease;
+}
+
+.rk-student-row:hover {
+    background: #F8FAFC;
+}
+
+.rk-student-row.active {
+    background: #EEF2FF;
+}
+
+.rk-student-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #94B0C7;
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-student-avatar.active {
+    background: #113285;
+}
+
+.rk-state-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-top: 2px;
+}
+
+.rk-state-borrador {
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+.rk-state-sin_revisar {
+    background: #F1F5F9;
+    color: #64748B;
+}
+
+.rk-state-revisado {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+/* Columna 2: Visor de Documento + Evidencias IA */
+.rk-formula-box {
+    background: #EEF2FF;
+    border: 1px solid #DCE5FF;
+}
+
+.rk-evidence-card {
+    background: #FEF9E7;
+    border-left: 3px solid #D97706;
+}
+
+.rk-alert-ia-card {
+    background: #FEF2F2;
+    border-left: 3px solid #DC2626;
+}
+
+.rk-highlight-pulse {
+    box-shadow: 0 0 0 3px rgba(17, 50, 133, 0.28);
+    transition: box-shadow 0.25s ease;
+}
+
+/* Columna 3: Rúbrica y Puntaje */
+.rk-total-score-box {
+    background: #EEF2FF;
+}
+
+.rk-rubric-item {
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+}
+
+.rk-score-input {
+    width: 52px;
+    padding: 0.15rem 0.35rem;
+    border-color: #CBD5E1;
+    color: #0F172A;
+}
+
+.rk-confidence-pill {
+    background: #DCFCE7;
+    color: #15803D;
+    font-weight: 800;
+    font-size: 0.68rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+}
+
+.rk-control-seal {
+    background: #ECFDF5;
+    border: 1px solid #D1FAE5;
+}

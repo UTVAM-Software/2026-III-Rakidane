@@ -1,0 +1,330 @@
+/* ==========================================================================
+   ESTILOS DE NOSOTROS.HTML (Fondo Cuadrícula + Secciones 1 y 2)
+   ========================================================================== */
+.rk-grid-canvas {
+    background-color: var(--rk-bg-dark);
+    background-image: 
+        linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+.fw-extrabold { font-weight: 800; }
+.x-small { font-size: 0.78rem; }
+.text-blue-soft { color: var(--rk-text-blue-soft); }
+
+.text-gradient-amber {
+    background: linear-gradient(90deg, #FBBF24 0%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   SECCIÓN 1: CONTENEDOR DE NODOS INTERCONECTADOS
+   ========================================================================== */
+.rk-nodes-container {
+    height: 310px;
+    background: radial-gradient(circle at center, rgba(23, 52, 122, 0.75) 0%, rgba(10, 25, 58, 0.92) 100%);
+    border: 1px solid var(--rk-border-bright);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.rk-nodes-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.rk-node-line {
+    stroke: rgba(96, 165, 250, 0.35);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+    animation: dashMove 18s linear infinite;
+}
+
+.rk-orbit-circle {
+    fill: none;
+    stroke: rgba(245, 158, 11, 0.18);
+    stroke-width: 1.2;
+}
+
+@keyframes dashMove {
+    to { stroke-dashoffset: -100; }
+}
+
+/* Posicionamiento de los 3 Nodos */
+.rk-node-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.rk-node-item:hover {
+    transform: translate(-50%, -55%) scale(1.08);
+}
+
+.rk-node-1 { top: 30%; left: 28%; }
+.rk-node-2 { top: 30%; left: 72%; }
+.rk-node-3 { top: 72%; left: 50%; }
+
+.rk-node-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.bg-blue-node {
+    background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+    border: 2px solid #93C5FD;
+}
+
+.rk-node-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--rk-text-white);
+    background-color: rgba(6, 17, 43, 0.85);
+    padding: 2px 10px;
+    border-radius: 50px;
+    border: 1px solid var(--rk-border);
+}
+
+.rk-pulse-amber {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
+    animation: pulseAmber 2.2s infinite;
+}
+
+@keyframes pulseAmber {
+    0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+    70% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+/* ==========================================================================
+   SECCIÓN 2: TARJETAS EVOLUTIVAS
+   ========================================================================== */
+.rk-evo-card {
+    background: linear-gradient(180deg, rgba(17, 38, 89, 0.7) 0%, rgba(10, 25, 58, 0.9) 100%);
+    border: 1px solid var(--rk-border);
+    border-radius: 16px;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.rk-evo-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--rk-border-bright);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+.rk-evo-featured {
+    border-color: rgba(245, 158, 11, 0.55);
+    background: linear-gradient(165deg, rgba(23, 52, 122, 0.85) 0%, rgba(11, 27, 68, 0.96) 100%);
+    box-shadow: 0 12px 32px rgba(245, 158, 11, 0.12);
+}
+
+.rk-evo-icon-muted,
+.rk-evo-icon-blue,
+.rk-evo-icon-amber {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.rk-evo-icon-muted {
+    background-color: rgba(148, 163, 184, 0.12);
+    color: var(--rk-text-muted);
+}
+
+.rk-evo-icon-blue {
+    background-color: rgba(59, 130, 246, 0.16);
+    color: #60A5FA;
+}
+
+.rk-evo-icon-amber {
+    background-color: var(--rk-amber);
+    color: #06112B;
+}
+
+/* ==========================================================================
+   SECCIÓN 3: PILARES TECNOLÓGICOS CON IMÁGENES
+   ========================================================================== */
+.rk-pillar-card {
+    background: linear-gradient(180deg, rgba(17, 38, 89, 0.78) 0%, rgba(10, 25, 58, 0.94) 100%);
+    border: 1px solid var(--rk-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rk-pillar-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rk-amber);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5);
+}
+
+.rk-pillar-media {
+    height: 175px;
+    background: linear-gradient(135deg, #06112B 0%, #132C6B 100%);
+    border-bottom: 1px solid var(--rk-border);
+    overflow: hidden;
+}
+
+.rk-pillar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.rk-pillar-card:hover .rk-pillar-img {
+    transform: scale(1.06);
+}
+
+.rk-pillar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 75%);
+}
+
+.lh-relaxed {
+    line-height: 1.65;
+}
+
+/* ==========================================================================
+   SECCIÓN 4: IMPACTO VERIFICADO POR IA Y MANIFIESTO ÉTICO
+   ========================================================================== */
+.rk-impact-box {
+    background: linear-gradient(160deg, rgba(17, 38, 89, 0.72) 0%, rgba(10, 25, 58, 0.92) 100%);
+    border: 1px solid var(--rk-border-bright);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.rk-metric-tile {
+    background-color: rgba(6, 17, 43, 0.65);
+    border: 1px solid var(--rk-border);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.rk-metric-tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--rk-amber);
+}
+
+/* Tarjeta horizontal de IA Transparente */
+.rk-ethics-banner {
+    background: linear-gradient(135deg, rgba(23, 52, 122, 0.78) 0%, rgba(11, 27, 68, 0.95) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Avatares apilados (Stack) */
+.rk-avatar-stack {
+    padding-left: 10px;
+}
+
+.rk-stack-item,
+.rk-stack-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-left: -12px;
+    border: 2px solid #0B1B44;
+    background: linear-gradient(135deg, #1E40AF, #0F172A);
+    color: #93C5FD;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: transform 0.25s ease, z-index 0.25s ease;
+    cursor: pointer;
+}
+
+.rk-stack-img {
+    object-fit: cover;
+}
+
+.rk-stack-item:hover,
+.rk-stack-img:hover {
+    transform: translateY(-5px) scale(1.08);
+    border-color: var(--rk-amber);
+    z-index: 5;
+}
+
+.rk-stack-more {
+    background: var(--rk-amber);
+    color: #06112B;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   SECCIÓN 5: SUB-NAVEGACIÓN Y TARJETA CTA AZUL REAL
+   ========================================================================== */
+.rk-about-cta-wrapper {
+    background: linear-gradient(180deg, rgba(6, 17, 43, 0.85) 0%, #071538 100%);
+}
+
+.rk-quick-link {
+    color: var(--rk-text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.rk-quick-link:hover {
+    color: var(--rk-amber);
+    padding-left: 4px;
+}
+
+/* Bloque destacado en Azul Real vibrante (igual al wireframe) */
+.rk-royal-cta-box {
+    background: linear-gradient(135deg, #1E40AF 0%, #17347A 55%, #0F255E 100%);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.55);
+}
+
+.rk-royal-glow {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.rk-about-input-group {
+    background-color: rgba(6, 17, 43, 0.88);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rk-about-input-group:focus-within {
+    border-color: var(--rk-amber);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.rk-about-input-group input::placeholder {
+    color: var(--rk-text-muted);
+    font-size: 0.92rem;
+}

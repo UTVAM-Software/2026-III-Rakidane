@@ -12,9 +12,13 @@ from .views import (
     AlumnoListView, AlumnoDetailView, AlumnoCreateView, AlumnoUpdateView, AlumnoDeleteView,
     TutorPadreListView, TutorPadreDetailView, TutorPadreCreateView, TutorPadreUpdateView, TutorPadreDeleteView,
     SupervisionTutorListView, SupervisionTutorDetailView, SupervisionTutorCreateView, SupervisionTutorUpdateView, SupervisionTutorDeleteView,
+    LoginPublicoView
 )
 
 urlpatterns = [
+    
+    path('acceso/', LoginPublicoView.as_view(), name='login_publico'),
+    
     # --- REGISTRO PÚBLICO ---
     path('registro/', RegistroPublicoView.as_view(), name='registro_publico'),
 

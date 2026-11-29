@@ -1,0 +1,296 @@
+/* ==========================================================================
+   ESTILOS: 02 | DASHBOARD ALUMNO (Workspace Limpio Rakidane)
+   ========================================================================== */
+
+.rk-student-body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8FAFC;
+    color: #0F172A;
+}
+
+.rk-student-body h1,
+.rk-student-body h2,
+.rk-student-body h5,
+.rk-student-body h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.text-cobalt {
+    color: #113285 !important;
+}
+
+.rk-btn-cobalt {
+    background-color: #113285;
+    color: #FFFFFF;
+    border-radius: 10px;
+}
+
+.rk-btn-cobalt:hover {
+    background-color: #0D2666;
+    color: #FFFFFF;
+}
+
+/* Sidebar Izquierdo */
+.rk-sidebar {
+    width: 250px;
+    background: #FFFFFF;
+    border-right: 1px solid #E2E8F0;
+    flex-shrink: 0;
+}
+
+.rk-logo-r {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #113285;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-logo-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: #113285;
+    font-weight: 700;
+}
+
+.rk-role-pill {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #92400E;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+.rk-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.rk-nav-item:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+}
+
+.rk-nav-item.active {
+    background: #EEF2FF;
+    color: #113285;
+    font-weight: 700;
+}
+
+.rk-badge-count {
+    background: #FDE68A;
+    color: #92400E;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+}
+
+.rk-user-card {
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease;
+}
+
+.rk-user-card:hover {
+    background-color: #F8FAFC;
+}
+
+.rk-avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #113285;
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Buscador Topbar */
+.rk-search-box {
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    min-width: 280px;
+}
+
+.rk-kbd {
+    background: #FFFFFF;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+}
+
+/* Tarjetas Blancas */
+.rk-white-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.rk-icon-amber-soft {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #FEF3C7;
+    color: #B45309;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.rk-deadline-chip {
+    background: #F1F5F9;
+    color: #334155;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 8px;
+}
+
+.rk-deadline-chip.urgent {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.rk-link-cobalt {
+    color: #113285;
+}
+
+.rk-donut-metric {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 5px solid #E2E8F0;
+    border-top-color: #113285;
+    border-right-color: #113285;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tarjetas de Cursos con Paleta Armónica */
+.rk-student-course-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rk-student-course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+}
+
+.rk-course-banner {
+    min-height: 76px;
+}
+
+.rk-banner-cobalt { background: #16378C; }
+.rk-banner-teal   { background: #266E7C; }
+.rk-banner-purple { background: #64479C; }
+.rk-banner-amber  { background: #9C612E; }
+.rk-banner-green  { background: #336E58; }
+
+.rk-unit-badge {
+    background: #FEF3C7;
+    color: #78350F;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+}
+
+.rk-teacher-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-avatar-cobalt, .rk-bar-cobalt { background: #16378C; }
+.rk-avatar-teal,   .rk-bar-teal   { background: #266E7C; }
+.rk-avatar-purple, .rk-bar-purple { background: #64479C; }
+.rk-avatar-amber,  .rk-bar-amber  { background: #9C612E; }
+.rk-avatar-green,  .rk-bar-green  { background: #336E58; }
+
+.rk-text-cobalt { color: #16378C; }
+.rk-text-teal   { color: #266E7C; }
+.rk-text-purple { color: #64479C; }
+.rk-text-amber  { color: #9C612E; }
+.rk-text-green  { color: #336E58; }
+
+.rk-slim-progress {
+    height: 6px;
+    background-color: #E2E8F0;
+    border-radius: 999px;
+}
+
+.rk-empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: #EEF2FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Resumen Semanal y Actividad */
+.rk-day-bar {
+    width: 22px;
+    min-height: 14px;
+    background: #16378C;
+    border-radius: 6px;
+    transition: height 0.3s ease;
+}
+
+.rk-day-bar.highlight {
+    background: #D99B26;
+}
+
+.rk-act-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #EEF2FF;
+    color: #113285;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sugerencia IA Inferior */
+.rk-ai-banner {
+    background: #FEF9E7;
+    border: 1px solid #FDE68A;
+}
+
+.x-small {
+    font-size: 0.78rem;
+}
