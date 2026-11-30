@@ -1,0 +1,908 @@
+{% extends 'base_publico.html' %}
+{% load static %}
+
+{% block title %}RakidanelA | El primer LMS adaptativo impulsado por IA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/inicio.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================================
+     SECCIÓN 1: HERO PRINCIPAL (Propuesta de Valor + Dashboard Interactivo)
+========================================================================== -->
+<section class="rk-hero-section py-5 position-relative">
+    <!-- Resplandor ambiental de fondo -->
+    <div class="rk-hero-glow"></div>
+
+    <div class="container py-lg-4 position-relative z-1">
+        <div class="row align-items-center g-5">
+            
+            <!-- COLUMNA IZQUIERDA: Copywriting y Llamados a la Acción -->
+            <div class="col-lg-6">
+                <!-- Píldora superior -->
+                <div class="rk-pill-badge mb-3">
+                    <i class="bi bi-stars text-amber"></i>
+                    <span>Plataforma Educativa Híbrida B2B & B2C</span>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="display-4 fw-extrabold text-white lh-sm mb-3">
+                    El primer LMS adaptativo impulsado por <span class="text-gradient-amber">Inteligencia Artificial</span>
+                </h1>
+
+                <!-- Subtítulo descriptivo -->
+                <p class="lead text-muted-blue mb-4">
+                    Optimiza la gestión académica institucional, automatiza rúbricas con supervisión docente y detecta el riesgo escolar en tiempo real mediante analítica predictiva.
+                </p>
+
+                <!-- Botones de Acción Principales -->
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#programas" class="btn btn-rk-amber btn-lg px-4 fw-bold d-inline-flex align-items-center gap-2">
+                        <span>Explorar Programas</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#" class="btn btn-rk-outline btn-lg px-4 fw-semibold d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-building"></i>
+                        <span>Solicitar Demo B2B</span>
+                    </a>
+                </div>
+
+                <!-- Indicadores de confianza rápidos -->
+                <div class="d-flex flex-wrap align-items-center gap-4 pt-2 text-muted-blue small">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-shield-check text-amber fs-6"></i>
+                        <span>Cumplimiento LFPDPPP</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-cpu text-amber fs-6"></i>
+                        <span>Microservicio IA Ético</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-universal-access text-amber fs-6"></i>
+                        <span>Accesibilidad WCAG 2.2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: Tarjeta UI "Mi Ruta de Aprendizaje" + Espacio Multimedia -->
+            <div class="col-lg-6">
+                <div class="rk-hero-card-wrapper position-relative">
+                    
+                    <!-- ESPACIO OPCIONAL PARA VIDEO DEMO / IMAGEN DE FONDO
+                         Si deseas poner una imagen o video real en lugar de la tarjeta UI, 
+                         reemplaza el contenido de .rk-glass-dashboard con tu etiqueta <img> o <video src="TU_URL"> -->
+                    <div class="rk-glass-dashboard p-4">
+                        <!-- Cabecera de la tarjeta -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-rk">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="rk-dot-red"></span>
+                                <span class="rk-dot-yellow"></span>
+                                <span class="rk-dot-green"></span>
+                                <span class="ms-2 fw-semibold text-white small">Mi Ruta de Aprendizaje</span>
+                            </div>
+                            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25">
+                                En progreso
+                            </span>
+                        </div>
+
+                        <!-- Barras de Progreso Simuladas (Animadas con JS) -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-white fw-medium">Arquitectura de Software & Django</span>
+                                <span class="text-amber fw-bold">85%</span>
+                            </div>
+                            <div class="progress rk-progress mb-3">
+                                <div class="progress-bar bg-amber-bar" role="progressbar" style="width: 0%" data-target="85%"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-white fw-medium">Analítica de Datos con Python</span>
+                                <span class="text-info fw-bold">62%</span>
+                            </div>
+                            <div class="progress rk-progress">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 0%" data-target="62%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Mini-Tarjetas de Métricas (12, 4.8, 3) -->
+                        <div class="row g-2 mb-4 text-center">
+                            <div class="col-4">
+                                <div class="rk-mini-stat p-2 rounded-3">
+                                    <div class="fs-4 fw-bold text-amber">12</div>
+                                    <div class="x-small text-muted-blue">Módulos</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="rk-mini-stat p-2 rounded-3">
+                                    <div class="fs-4 fw-bold text-white">4.8</div>
+                                    <div class="x-small text-muted-blue">Promedio</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="rk-mini-stat p-2 rounded-3">
+                                    <div class="fs-4 fw-bold text-info">3</div>
+                                    <div class="x-small text-muted-blue">Certificados</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Caja de Sugerencia del Microservicio IA -->
+                        <div class="rk-ai-insight p-3 rounded-3 d-flex align-items-start gap-3">
+                            <div class="rk-ai-icon">
+                                <i class="bi bi-robot"></i>
+                            </div>
+                            <div>
+                                <div class="small fw-bold text-amber mb-1">Sugerencia del Tutor IA</div>
+                                <p class="x-small text-muted-blue mb-0">
+                                    Tu desempeño en modelado relacional subió un 18%. Te recomendamos avanzar al módulo de optimización de consultas SQL.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Insignia flotante inferior derecha (Tal como en tu wireframe) -->
+                    <div class="rk-floating-badge">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                        <span>IA Adaptativa Activa</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- AQUÍ IREMOS AGREGANDO LAS SECCIONES 2, 3, 4, 5 Y 6 -->
+
+<!-- =========================================================================
+     SECCIÓN 2: HISTORIAS DE ÉXITO Y BARRA DE INDICADORES (KPIs)
+========================================================================== -->
+<section class="rk-section-alt py-5 border-top border-rk" id="testimonios">
+    <div class="container py-lg-4">
+        
+        <!-- Cabecera centrada de la sección -->
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <div class="rk-pill-badge mb-3">
+                <i class="bi bi-award text-amber"></i>
+                <span>Impacto Comprobado</span>
+            </div>
+            <h2 class="display-6 fw-bold text-white mb-3">
+                Creamos historias de éxito académico
+            </h2>
+            <p class="text-muted-blue mb-0">
+                Instituciones educativas, docentes independientes y estudiantes transforman su forma de enseñar y aprender mediante rutas adaptativas.
+            </p>
+        </div>
+
+        <!-- Grid de 3 Tarjetas de Testimonios -->
+        <div class="row g-4 mb-5">
+            
+            <!-- Testimonio 1: Estudiante -->
+            <div class="col-lg-4 col-md-6">
+                <div class="rk-testimonial-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <!-- Encabezado con Avatar y Nombre -->
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <!-- ESPACIO PARA FOTO DE PERFIL: Reemplaza el div .rk-avatar-placeholder por:
+                                 <img src="URL_DE_TU_IMAGEN" alt="Avatar" class="rk-avatar-img"> -->
+                            <div class="rk-avatar-placeholder">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-0">Sofía Rodríguez</h6>
+                                <span class="x-small text-muted-blue">Estudiante de Ingeniería</span>
+                            </div>
+                        </div>
+
+                        <!-- Cita del testimonio -->
+                        <p class="text-blue-soft small lh-relaxed mb-4">
+                            "Las recomendaciones de estudio me ayudaron a identificar mis áreas débiles antes de los exámenes finales. Subí mi promedio general en un solo cuatrimestre."
+                        </p>
+                    </div>
+
+                    <!-- Etiqueta inferior de verificación -->
+                    <div class="pt-3 border-top border-rk d-flex align-items-center justify-content-between">
+                        <span class="rk-verified-pill">
+                            <i class="bi bi-patch-check-fill text-amber"></i>
+                            <span>Alumna Verificada</span>
+                        </span>
+                        <div class="text-amber x-small">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonio 2: Docente -->
+            <div class="col-lg-4 col-md-6">
+                <div class="rk-testimonial-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <!-- ESPACIO PARA FOTO DE PERFIL -->
+                            <div class="rk-avatar-placeholder">
+                                <i class="bi bi-person-workspace"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-0">Mtro. Carlos Mendoza</h6>
+                                <span class="x-small text-muted-blue">Docente Universitario</span>
+                            </div>
+                        </div>
+
+                        <p class="text-blue-soft small lh-relaxed mb-4">
+                            "El generador de rúbricas asistido por IA redujo en un 60% mi carga administrativa. Yo mantengo el control total de los criterios mientras dedico más tiempo a mis alumnos."
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-top border-rk d-flex align-items-center justify-content-between">
+                        <span class="rk-verified-pill">
+                            <i class="bi bi-patch-check-fill text-amber"></i>
+                            <span>Docente Certificado</span>
+                        </span>
+                        <div class="text-amber x-small">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonio 3: Directivo Institucional B2B -->
+            <div class="col-lg-4 col-md-12">
+                <div class="rk-testimonial-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <!-- ESPACIO PARA FOTO DE PERFIL -->
+                            <div class="rk-avatar-placeholder">
+                                <i class="bi bi-building-check"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-0">Dra. Elena Torres</h6>
+                                <span class="x-small text-muted-blue">Directora Académica B2B</span>
+                            </div>
+                        </div>
+
+                        <p class="text-blue-soft small lh-relaxed mb-4">
+                            "La alerta temprana de riesgo escolar nos permitió intervenir a tiempo y reducir la deserción semestral. La separación de datos por plantel nos da total tranquilidad."
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-top border-rk d-flex align-items-center justify-content-between">
+                        <span class="rk-verified-pill">
+                            <i class="bi bi-patch-check-fill text-amber"></i>
+                            <span>Institución Aliada</span>
+                        </span>
+                        <div class="text-amber x-small">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Barra Horizontal de Métricas / KPIs (50K+, 200+, 98%, 4.9★) -->
+        <div class="rk-kpi-banner p-4 rounded-4">
+            <div class="row g-4 text-center align-items-center">
+                <div class="col-6 col-md-3 border-end-md border-rk">
+                    <div class="display-6 fw-extrabold text-amber mb-1 rk-counter" data-target="50" data-suffix="K+">0</div>
+                    <div class="small text-muted-blue fw-medium">Estudiantes Activos</div>
+                </div>
+                <div class="col-6 col-md-3 border-end-md border-rk">
+                    <div class="display-6 fw-extrabold text-amber mb-1 rk-counter" data-target="200" data-suffix="+">0</div>
+                    <div class="small text-muted-blue fw-medium">Instituciones Aliadas</div>
+                </div>
+                <div class="col-6 col-md-3 border-end-md border-rk">
+                    <div class="display-6 fw-extrabold text-amber mb-1 rk-counter" data-target="98" data-suffix="%">0</div>
+                    <div class="small text-muted-blue fw-medium">Tasa de Satisfacción</div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="display-6 fw-extrabold text-amber mb-1">4.9<i class="bi bi-star-fill fs-4 ms-1"></i></div>
+                    <div class="small text-muted-blue fw-medium">Calificación Promedio</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 3: RUTA PERSONALIZADA Y PANEL GAMIFICADO DE APRENDIZAJE
+========================================================================== -->
+<section class="rk-pathway-section py-5 border-top border-rk" id="ruta-ia">
+    <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+            
+            <!-- COLUMNA IZQUIERDA: Descripción y 3 Características Clave -->
+            <div class="col-lg-5">
+                <div class="rk-pill-badge mb-3">
+                    <i class="bi bi-diagram-3 text-amber"></i>
+                    <span>Tecnología Adaptativa</span>
+                </div>
+
+                <h2 class="display-6 fw-bold text-white lh-sm mb-3">
+                    Un camino de aprendizaje personalizado que evoluciona contigo
+                </h2>
+
+                <p class="text-muted-blue mb-4">
+                    Nuestro motor de análisis continuo ajusta la dificultad, sugiere recursos de refuerzo y celebra cada hito alcanzado sin abrumar tu flujo de estudio.
+                </p>
+
+                <!-- Lista de 3 Características con Íconos -->
+                <div class="d-flex flex-column gap-4">
+                    <!-- Característica 1 -->
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="rk-feature-icon-amber">
+                            <i class="bi bi-signpost-split-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white fw-bold mb-1">Rutas de Estudio Dinámicas</h6>
+                            <p class="small text-muted-blue mb-0">
+                                El temario se reorganiza automáticamente según tus evaluaciones diagnósticas y ritmo real.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Característica 2 -->
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="rk-feature-icon-blue">
+                            <i class="bi bi-chat-square-text-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white fw-bold mb-1">Retroalimentación Inmediata</h6>
+                            <p class="small text-muted-blue mb-0">
+                                Recibe explicaciones paso a paso en cada ejercicio respaldadas por las rúbricas de tu docente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Característica 3 -->
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="rk-feature-icon-blue">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-white fw-bold mb-1">Gamificación y Constancia</h6>
+                            <p class="small text-muted-blue mb-0">
+                                Mantén tu racha diaria activa, acumula puntos XP y desbloquea insignias verificables.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: Panel Interactivo "Panel de Control Académico" -->
+            <div class="col-lg-7">
+                <div class="rk-gamified-panel p-4 p-md-5 rounded-4">
+                    
+                    <!-- Cabecera del Panel -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4 border-bottom border-rk">
+                        <div>
+                            <h5 class="text-white fw-bold mb-0">Panel de Control Académico</h5>
+                            <span class="x-small text-muted-blue">Sincronizado con el motor de analítica</span>
+                        </div>
+                        <span class="badge bg-amber-subtle text-amber border border-warning border-opacity-50 px-3 py-2 rounded-pill">
+                            <i class="bi bi-activity me-1"></i> Nivel 8 • Avanzado
+                        </span>
+                    </div>
+
+                    <!-- Grid Bento Interno (Igual a la estructura de tu wireframe) -->
+                    <div class="row g-3">
+                        
+                        <!-- Tarjeta 1: Racha de 14 días -->
+                        <div class="col-sm-4">
+                            <div class="rk-bento-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <span class="x-small text-muted-blue fw-semibold">Racha Activa</span>
+                                    <i class="bi bi-fire text-amber fs-5"></i>
+                                </div>
+                                <div class="my-2">
+                                    <span class="fs-3 fw-extrabold text-white">14 días</span>
+                                </div>
+                                <div class="x-small text-success">
+                                    <i class="bi bi-arrow-up-short"></i> +4 días vs semana pasada
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 2: Próximos Módulos -->
+                        <div class="col-sm-4">
+                            <div class="rk-bento-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="x-small text-muted-blue fw-semibold">Módulos Hoy</span>
+                                    <i class="bi bi-journal-check text-info fs-5"></i>
+                                </div>
+                                <ul class="list-unstyled mb-0 d-flex flex-column gap-2 x-small">
+                                    <li class="d-flex align-items-center gap-2 text-white">
+                                        <i class="bi bi-check-circle-fill text-success"></i>
+                                        <span class="text-truncate">Modelos ORM Django</span>
+                                    </li>
+                                    <li class="d-flex align-items-center gap-2 text-white">
+                                        <i class="bi bi-play-circle-fill text-amber"></i>
+                                        <span class="text-truncate">Consultas PostgreSQL</span>
+                                    </li>
+                                    <li class="d-flex align-items-center gap-2 text-muted-blue">
+                                        <i class="bi bi-circle"></i>
+                                        <span class="text-truncate">Despliegue Docker</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 3: Insignia / Meta -->
+                        <div class="col-sm-4">
+                            <div class="rk-bento-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <span class="x-small text-muted-blue fw-semibold">Insignia Actual</span>
+                                    <span class="badge bg-primary bg-opacity-25 text-info">Top 5%</span>
+                                </div>
+                                <div class="my-2">
+                                    <div class="fw-bold text-amber small">Arquitecto Full-Stack</div>
+                                    <div class="x-small text-muted-blue">1,450 / 1,600 XP</div>
+                                </div>
+                                <div class="progress rk-progress" style="height: 6px;">
+                                    <div class="progress-bar bg-amber-bar" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 4: Objetivo Semanal -->
+                        <div class="col-sm-6">
+                            <div class="rk-bento-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="x-small text-muted-blue fw-semibold">Objetivo Semanal</span>
+                                    <span class="x-small text-white fw-bold">8.5 / 10 hrs</span>
+                                </div>
+                                <p class="x-small text-muted-blue mb-2">
+                                    Estás a solo 90 minutos de completar tu meta de estudio de esta semana.
+                                </p>
+                                <!-- Días de la semana -->
+                                <div class="d-flex justify-content-between gap-1 text-center x-small">
+                                    <span class="rk-day-pill active">L</span>
+                                    <span class="rk-day-pill active">M</span>
+                                    <span class="rk-day-pill active">X</span>
+                                    <span class="rk-day-pill active">J</span>
+                                    <span class="rk-day-pill active">V</span>
+                                    <span class="rk-day-pill">S</span>
+                                    <span class="rk-day-pill">D</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta 5: Sesión de Enfoque (Cronómetro interactivo con JS) -->
+                        <div class="col-sm-6">
+                            <div class="rk-bento-card rk-focus-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="x-small text-amber fw-semibold">
+                                        <i class="bi bi-stopwatch me-1"></i> Sesión de Enfoque
+                                    </span>
+                                    <span class="x-small text-muted-blue" id="focusStatusText">Listo</span>
+                                </div>
+                                <div class="my-2">
+                                    <div class="fs-3 fw-extrabold text-white font-monospace" id="focusTimerDisplay">25:00</div>
+                                </div>
+                                <button type="button" class="btn btn-rk-amber btn-sm w-100 fw-bold" id="toggleFocusBtn">
+                                    <i class="bi bi-play-fill me-1"></i> Iniciar Sesión
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 4: EXPLORA NUESTROS PROGRAMAS E INSTITUCIONES VALIDADAS
+========================================================================== -->
+<section class="rk-section-alt py-5 border-top border-rk" id="programas">
+    <div class="container py-lg-4">
+        
+        <!-- Cabecera centrada de la sección -->
+        <div class="text-center mx-auto mb-4" style="max-width: 720px;">
+            <div class="rk-pill-badge mb-3">
+                <i class="bi bi-compass text-amber"></i>
+                <span>Catálogo Híbrido B2B & B2C</span>
+            </div>
+            <h2 class="display-6 fw-bold text-white mb-3">
+                Explora nuestros programas e instituciones validadas
+            </h2>
+            <p class="text-muted-blue mb-0">
+                Accede a rutas de especialización diseñadas por expertos o conéctate con centros educativos verificados bajo estándares de calidad.
+            </p>
+        </div>
+
+        <!-- Filtros rápidos interactivos (Controlados por inicio.js) -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="programFilterGroup">
+            <button type="button" class="btn btn-sm rk-filter-btn active" data-filter="all">Todos</button>
+            <button type="button" class="btn btn-sm rk-filter-btn" data-filter="ia">Inteligencia Artificial</button>
+            <button type="button" class="btn btn-sm rk-filter-btn" data-filter="dev">Desarrollo & Tech</button>
+            <button type="button" class="btn btn-sm rk-filter-btn" data-filter="institucion">Instituciones</button>
+        </div>
+
+        <!-- Grid de 4 Tarjetas Visuales (Igual a tu wireframe) -->
+        <div class="row g-4 mb-5">
+            
+            <!-- Tarjeta 1: Inteligencia Artificial (Con badge ámbar destacado) -->
+            <div class="col-lg-3 col-md-6 rk-program-item" data-category="ia">
+                <div class="rk-program-card rk-card-featured h-100 d-flex flex-column">
+                    <!-- ESPACIO PARA TU IMAGEN: Reemplaza la URL dentro de src="" -->
+                    <div class="rk-card-media position-relative">
+                        <img src="" alt="Inteligencia Artificial" class="rk-card-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                        <div class="rk-img-placeholder">
+                            <i class="bi bi-cpu fs-1 text-amber"></i>
+                            <span class="x-small text-muted-blue mt-1">URL Imagen IA</span>
+                        </div>
+                        <span class="rk-card-badge-amber">Más Popular</span>
+                    </div>
+
+                    <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div>
+                            <h5 class="text-white fw-bold mb-2">Inteligencia Artificial</h5>
+                            <p class="x-small text-muted-blue mb-3">
+                                Aprendizaje automático, analítica predictiva y diseño de modelos supervisados aplicados.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top border-rk d-flex align-items-center justify-content-between">
+                            <span class="x-small text-blue-soft">
+                                <i class="bi bi-layers text-amber me-1"></i> 24 Programas
+                            </span>
+                            <a href="#" class="btn btn-rk-amber btn-sm px-3 fw-bold">Explorar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: Desarrollo Web -->
+            <div class="col-lg-3 col-md-6 rk-program-item" data-category="dev">
+                <div class="rk-program-card h-100 d-flex flex-column">
+                    <!-- ESPACIO PARA TU IMAGEN: Reemplaza la URL dentro de src="" -->
+                    <div class="rk-card-media position-relative">
+                        <img src="" alt="Desarrollo Web" class="rk-card-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                        <div class="rk-img-placeholder">
+                            <i class="bi bi-code-slash fs-1 text-info"></i>
+                            <span class="x-small text-muted-blue mt-1">URL Imagen Web</span>
+                        </div>
+                        <span class="rk-card-badge-blue">Ruta Full-Stack</span>
+                    </div>
+
+                    <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div>
+                            <h5 class="text-white fw-bold mb-2">Desarrollo Web</h5>
+                            <p class="x-small text-muted-blue mb-3">
+                                Arquitectura MVT con Python, Django, bases de datos PostgreSQL y despliegue en contenedores.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top border-rk d-flex align-items-center justify-content-between">
+                            <span class="x-small text-blue-soft">
+                                <i class="bi bi-layers text-info me-1"></i> 18 Programas
+                            </span>
+                            <a href="#" class="btn btn-rk-outline btn-sm px-3">Explorar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Centros Académicos -->
+            <div class="col-lg-3 col-md-6 rk-program-item" data-category="institucion">
+                <div class="rk-program-card h-100 d-flex flex-column">
+                    <!-- ESPACIO PARA TU IMAGEN: Reemplaza la URL dentro de src="" -->
+                    <div class="rk-card-media position-relative">
+                        <img src="" alt="Centros Académicos" class="rk-card-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                        <div class="rk-img-placeholder">
+                            <i class="bi bi-bank fs-1 text-info"></i>
+                            <span class="x-small text-muted-blue mt-1">URL Imagen Campus</span>
+                        </div>
+                        <span class="rk-card-badge-blue">Red B2B</span>
+                    </div>
+
+                    <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div>
+                            <h5 class="text-white fw-bold mb-2">Centros Académicos</h5>
+                            <p class="x-small text-muted-blue mb-3">
+                                Universidades, preparatorias y centros de capacitación con planes de estudio verificados.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top border-rk d-flex align-items-center justify-content-between">
+                            <span class="x-small text-blue-soft">
+                                <i class="bi bi-building-check text-info me-1"></i> 200+ Aliados
+                            </span>
+                            <a href="#" class="btn btn-rk-outline btn-sm px-3">Explorar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4: Certificaciones -->
+            <div class="col-lg-3 col-md-6 rk-program-item" data-category="ia">
+                <div class="rk-program-card h-100 d-flex flex-column">
+                    <!-- ESPACIO PARA TU IMAGEN: Reemplaza la URL dentro de src="" -->
+                    <div class="rk-card-media position-relative">
+                        <img src="" alt="Certificaciones" class="rk-card-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                        <div class="rk-img-placeholder">
+                            <i class="bi bi-patch-check fs-1 text-amber"></i>
+                            <span class="x-small text-muted-blue mt-1">URL Imagen Sello</span>
+                        </div>
+                        <span class="rk-card-badge-blue">Validación QR</span>
+                    </div>
+
+                    <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div>
+                            <h5 class="text-white fw-bold mb-2">Certificaciones</h5>
+                            <p class="x-small text-muted-blue mb-3">
+                                Credenciales digitales con folio único verificable en línea para impulsar tu perfil profesional.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top border-rk d-flex align-items-center justify-content-between">
+                            <span class="x-small text-blue-soft">
+                                <i class="bi bi-qr-code text-amber me-1"></i> Folio Único
+                            </span>
+                            <a href="#" class="btn btn-rk-outline btn-sm px-3">Explorar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Botón inferior centrado "Ver todos los programas" -->
+        <div class="text-center">
+            <a href="#" class="btn btn-rk-outline px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+                <span>Ver todos los programas</span>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 5: ECOSISTEMA PARA ALUMNOS, DOCENTES Y ESCUELAS (Interactiva)
+========================================================================== -->
+<section class="rk-ecosystem-section py-5 border-top border-rk position-relative" id="ecosistema">
+    <div class="container py-lg-4">
+        
+        <!-- Cabecera centrada -->
+        <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <div class="rk-pill-badge mb-3">
+                <i class="bi bi-layers-half text-amber"></i>
+                <span>Ecosistema Integral</span>
+            </div>
+            <h2 class="display-6 fw-bold text-white mb-3">
+                Diseñado para Alumnos, Docentes y Escuelas
+            </h2>
+            <p class="text-muted-blue mb-0">
+                Cada perfil cuenta con herramientas especializadas bajo una misma arquitectura segura y adaptativa.
+            </p>
+        </div>
+
+        <!-- Grid de 3 Tarjetas Interactivas con Efecto Spotlight -->
+        <div class="row g-4 align-items-stretch">
+            
+            <!-- TARJETA 1: ALUMNOS (Proyectos Prácticos) -->
+            <div class="col-lg-4 col-md-6">
+                <div class="rk-role-card h-100 p-4 p-xl-5 d-flex flex-column justify-content-between" data-role="alumno">
+                    <!-- Resplandor dinámico controlado por JS -->
+                    <div class="rk-spotlight"></div>
+
+                    <div class="position-relative z-1">
+                        <!-- Cabecera con ícono animado -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="rk-role-icon-amber">
+                                <i class="bi bi-terminal-fill"></i>
+                            </div>
+                            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25">
+                                Para Estudiantes
+                            </span>
+                        </div>
+
+                        <h4 class="text-white fw-bold mb-2">Proyectos Prácticos</h4>
+                        <p class="small text-muted-blue mb-4">
+                            Aprende construyendo entregables reales guiados por rutas adaptativas y retroalimentación instantánea.
+                        </p>
+
+                        <!-- Lista de beneficios -->
+                        <ul class="list-unstyled rk-role-list d-flex flex-column gap-3 mb-4">
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Portafolio académico en tiempo real</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Tutor IA disponible 24/7 sin spoilers</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Insignias y rachas de progreso</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="position-relative z-1 pt-3 border-top border-rk">
+                        <a href="#" class="btn btn-rk-amber w-100 fw-bold py-2 d-flex align-items-center justify-content-center gap-2">
+                            <span>Ver ruta de estudiante</span>
+                            <i class="bi bi-arrow-right-short fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 2: DOCENTES (Evaluaciones Adaptativas con IA - Destacada) -->
+            <div class="col-lg-4 col-md-6">
+                <div class="rk-role-card rk-role-featured h-100 p-4 p-xl-5 d-flex flex-column justify-content-between" data-role="docente">
+                    <div class="rk-spotlight"></div>
+
+                    <div class="position-relative z-1">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="rk-role-icon-amber">
+                                <i class="bi bi-magic"></i>
+                            </div>
+                            <span class="badge bg-amber-subtle text-amber border border-warning border-opacity-50">
+                                <i class="bi bi-stars me-1"></i> Motor IA Ético
+                            </span>
+                        </div>
+
+                        <h4 class="text-white fw-bold mb-2">Evaluaciones Adaptativas con IA</h4>
+                        <p class="small text-muted-blue mb-4">
+                            Automatiza la creación de rúbricas y califica entregas con asistencia inteligente bajo tu supervisión total.
+                        </p>
+
+                        <ul class="list-unstyled rk-role-list d-flex flex-column gap-3 mb-4">
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Generador de rúbricas en segundos</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Detección temprana de rezago grupal</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Aprobación docente obligatoria (Human-in-the-loop)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="position-relative z-1 pt-3 border-top border-rk">
+                        <a href="#" class="btn btn-rk-amber w-100 fw-bold py-2 d-flex align-items-center justify-content-center gap-2">
+                            <span>Explorar herramientas docentes</span>
+                            <i class="bi bi-arrow-right-short fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 3: ESCUELAS / B2B (Certificados Verificados con Código QR) -->
+            <div class="col-lg-4 col-md-12">
+                <div class="rk-role-card h-100 p-4 p-xl-5 d-flex flex-column justify-content-between" data-role="escuela">
+                    <div class="rk-spotlight"></div>
+
+                    <div class="position-relative z-1">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="rk-role-icon-amber">
+                                <i class="bi bi-qr-code-scan"></i>
+                            </div>
+                            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25">
+                                Para Instituciones
+                            </span>
+                        </div>
+
+                        <h4 class="text-white fw-bold mb-2">Certificados Verificados con Código QR</h4>
+                        <p class="small text-muted-blue mb-4">
+                            Emite credenciales oficiales infalsificables con validación instantánea y control institucional multi-plantel.
+                        </p>
+
+                        <ul class="list-unstyled rk-role-list d-flex flex-column gap-3 mb-4">
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Folio criptográfico único por alumno</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Aislamiento total de datos (Multi-tenant)</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill text-amber"></i>
+                                <span>Tablero ejecutivo de retención escolar</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="position-relative z-1 pt-3 border-top border-rk">
+                        <a href="#" class="btn btn-rk-outline w-100 fw-semibold py-2 d-flex align-items-center justify-content-center gap-2">
+                            <span>Solicitar acceso B2B</span>
+                            <i class="bi bi-building-up"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 6: BANNER CTA FINAL (Transforma tu experiencia educativa)
+========================================================================== -->
+<section class="rk-cta-section py-5 border-top border-rk position-relative overflow-hidden" id="comenzar">
+    <!-- Resplandores decorativos de fondo -->
+    <div class="rk-cta-glow-left"></div>
+    <div class="rk-cta-glow-right"></div>
+
+    <div class="container py-lg-5 position-relative z-1">
+        <div class="rk-cta-card mx-auto text-center p-4 p-md-5 rounded-4" style="max-width: 880px;">
+            
+            <!-- Píldora superior en Ámbar -->
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-amber text-dark fw-bold x-small mb-4 shadow-sm">
+                <i class="bi bi-rocket-takeoff-fill"></i>
+                <span>Empieza en menos de 2 minutos</span>
+            </div>
+
+            <!-- Título Principal del Banner -->
+            <h2 class="display-5 fw-extrabold text-white mb-3">
+                ¿Listo para transformar tu experiencia educativa?
+            </h2>
+
+            <!-- Subtítulo -->
+            <p class="lead text-blue-soft mx-auto mb-4" style="max-width: 640px;">
+                Únete a más de <strong class="text-white">50,000 estudiantes</strong> y <strong class="text-white">200 instituciones</strong> que ya optimizan su aprendizaje con rutas adaptativas e inteligencia artificial ética.
+            </p>
+
+            <!-- Formulario Interactivo de Registro Rápido -->
+            <form class="rk-cta-form mx-auto mb-3" id="ctaQuickForm" novalidate>
+                {% csrf_token %}
+                <div class="rk-input-group d-flex flex-column flex-sm-row align-items-stretch gap-2 p-2 rounded-3">
+                    <div class="d-flex align-items-center flex-grow-1 px-3 py-2 py-sm-0">
+                        <i class="bi bi-envelope text-muted-blue me-2 fs-5"></i>
+                        <input 
+                            type="email" 
+                            class="form-control border-0 bg-transparent text-white shadow-none p-0" 
+                            id="ctaEmailInput" 
+                            placeholder="Ingresa tu correo institucional o personal..." 
+                            required
+                            aria-label="Correo electrónico">
+                    </div>
+                    <button type="submit" class="btn btn-rk-amber px-4 py-2 fw-bold text-nowrap" id="ctaSubmitBtn">
+                        <span>Comenzar Gratis</span>
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Mensaje dinámico de retroalimentación (Controlado por inicio.js) -->
+            <div id="ctaFeedbackMsg" class="small fw-medium mb-3 d-none"></div>
+
+            <!-- Micro-copy de confianza inferior -->
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 text-muted-blue x-small">
+                <span><i class="bi bi-check2 text-amber me-1"></i>Sin tarjeta de crédito requerida</span>
+                <span class="d-none d-sm-inline">•</span>
+                <span><i class="bi bi-check2 text-amber me-1"></i>Plan gratuito para estudiantes y docentes</span>
+                <span class="d-none d-sm-inline">•</span>
+                <span><i class="bi bi-shield-lock text-amber me-1"></i>Datos protegidos (LFPDPPP)</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/inicio.js' %}"></script>
+{% endblock %}

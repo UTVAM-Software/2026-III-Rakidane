@@ -1,0 +1,404 @@
+{% extends 'base_publico.html' %}
+{% load static %}
+
+{% block title %}Soluciones para Instituciones & Docentes (B2B) | RakidanelA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/soluciones_b2b.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================================
+     SECCIÓN 1: HERO B2B + TARJETA EJECUTIVA "MÉTRICAS DE RETENCIÓN"
+========================================================================== -->
+<section class="rk-b2b-hero py-5 position-relative border-bottom border-rk">
+    <div class="rk-b2b-glow"></div>
+
+    <div class="container py-lg-4 position-relative z-1">
+        <div class="row align-items-center g-5">
+            
+            <!-- Columna Izquierda: Propuesta B2B + Input de Demo -->
+            <div class="col-lg-6">
+                <div class="rk-pill-badge mb-3">
+                    <i class="bi bi-building-check text-amber"></i>
+                    <span>ECOSISTEMA B2B • EDUCACIÓN SUPERIOR & CONTINUA</span>
+                </div>
+
+                <h1 class="display-4 fw-extrabold text-white lh-sm mb-3">
+                    Digitaliza, publica y mide el rendimiento académico <span class="text-gradient-amber">sin infraestructura compleja.</span>
+                </h1>
+
+                <p class="lead text-muted-blue mb-4">
+                    Conecta tu institución o programa independiente con estudiantes globales, automatiza rúbricas con supervisión docente y reduce la deserción escolar en tiempo real.
+                </p>
+
+                <!-- Formulario Rápido de Solicitud B2B -->
+                <form class="rk-b2b-hero-form mb-3" id="b2bHeroForm" novalidate>
+                    {% csrf_token %}
+                    <div class="rk-b2b-input-wrap d-flex flex-column flex-sm-row gap-2 p-2 rounded-3">
+                        <div class="d-flex align-items-center flex-grow-1 px-3 py-2 py-sm-0">
+                            <i class="bi bi-envelope text-muted-blue me-2"></i>
+                            <input type="email" id="b2bHeroEmail" class="form-control border-0 bg-transparent text-white shadow-none p-0" placeholder="Ingresa tu correo institucional..." required>
+                        </div>
+                        <button type="submit" class="btn btn-rk-amber px-4 py-2 fw-bold text-nowrap">
+                            Solicitar Acceso B2B
+                        </button>
+                    </div>
+                </form>
+                <div id="b2bHeroMsg" class="small fw-medium mb-2 d-none"></div>
+
+                <div class="x-small text-muted-blue">
+                    <i class="bi bi-check-circle-fill text-amber me-1"></i> Implementación guiada en menos de 48 horas • Cumplimiento LFPDPPP
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Panel UI "Métricas de Retención" -->
+            <div class="col-lg-6">
+                <div class="rk-b2b-dashboard-card p-4 rounded-4">
+                    <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom border-rk">
+                        <div>
+                            <div class="x-small text-amber fw-bold text-uppercase">PANEL EJECUTIVO</div>
+                            <h6 class="text-white fw-bold mb-0">Métricas de Retención</h6>
+                        </div>
+                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 px-3 py-1">
+                            En vivo
+                        </span>
+                    </div>
+
+                    <!-- 2 KPIs Superiores (1,420 y 96%) -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <div class="rk-b2b-kpi p-3 rounded-3">
+                                <div class="x-small text-muted-blue mb-1">Matrícula Activa</div>
+                                <div class="fs-2 fw-extrabold text-white">1,420</div>
+                                <div class="x-small text-info"><i class="bi bi-arrow-up-short"></i> +14% este ciclo</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="rk-b2b-kpi p-3 rounded-3">
+                                <div class="x-small text-muted-blue mb-1">Retención Semestral</div>
+                                <div class="fs-2 fw-extrabold text-amber">96%</div>
+                                <div class="x-small text-success"><i class="bi bi-shield-check"></i> Nivel Óptimo</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visualizador Central de Salud Académica -->
+                    <div class="rk-b2b-radar p-3 rounded-3 text-center mb-3">
+                        <div class="rk-ring-indicator mx-auto mb-2 d-flex align-items-center justify-content-center">
+                            <i class="bi bi-activity text-amber fs-4"></i>
+                        </div>
+                        <div class="x-small text-white fw-semibold">Índice de Permanencia Institucional</div>
+                        <div class="x-small text-muted-blue">Monitoreo multi-plantel sincronizado</div>
+                    </div>
+
+                    <!-- Alerta Preventiva -->
+                    <div class="rk-b2b-alert p-2 px-3 rounded-3 d-flex align-items-center gap-2 x-small text-blue-soft">
+                        <i class="bi bi-exclamation-triangle-fill text-amber"></i>
+                        <span>3 grupos con sugerencia de tutoría preventiva detectados por IA</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 2: BENTO GRID — TODO LO QUE NECESITA TU INSTITUCIÓN
+========================================================================== -->
+<section class="py-5 border-bottom border-rk" id="herramientas-b2b">
+    <div class="container py-lg-4">
+        <div class="mb-5">
+            <div class="x-small fw-bold text-amber text-uppercase letter-spacing-1 mb-2">ARQUITECTURA INTEGRAL</div>
+            <h2 class="display-6 fw-bold text-white mb-0">Todo lo que necesita tu institución</h2>
+        </div>
+
+        <div class="row g-4">
+            <!-- Bloque Izquierdo Grande: Analítica Predictiva de Deserción -->
+            <div class="col-lg-6">
+                <div class="rk-bento-b2b h-100 p-4 rounded-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge bg-amber-subtle text-amber border border-warning border-opacity-50 mb-3">
+                            MOTOR PREDICTIVO IA
+                        </span>
+                        <h4 class="text-white fw-bold mb-2">Detecta patrones de deserción antes de que ocurran.</h4>
+                        <p class="small text-muted-blue mb-4">
+                            Cruza asistencias, entregas tardías y participación en tiempo real para alertar a tutores y coordinadores académicos.
+                        </p>
+
+                        <!-- Mini Dashboard de Riesgo -->
+                        <div class="rk-bento-inner p-3 rounded-3 mb-3">
+                            <div class="row g-2 text-center">
+                                <div class="col-4">
+                                    <div class="p-2 rounded-2 bg-dark bg-opacity-50">
+                                        <div class="fw-extrabold text-amber fs-5">4.2%</div>
+                                        <div class="x-small text-muted-blue">Riesgo Alto</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-2 rounded-2 bg-dark bg-opacity-50">
+                                        <div class="fw-extrabold text-info fs-5">15%</div>
+                                        <div class="x-small text-muted-blue">Seguimiento</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-2 rounded-2 bg-dark bg-opacity-50">
+                                        <div class="fw-extrabold text-success fs-5">81%</div>
+                                        <div class="x-small text-muted-blue">Estables</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="x-small text-blue-soft pt-2 border-top border-rk">
+                        <i class="bi bi-check2-circle text-amber me-1"></i> Intervención temprana automatizada por grupo y sede
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha de 3 Bloques -->
+            <div class="col-lg-6">
+                <div class="row g-4 h-100">
+                    <!-- Tarjeta Superior Ancha: Publicación en Marketplace -->
+                    <div class="col-12">
+                        <div class="rk-bento-b2b p-4 rounded-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                            <div>
+                                <span class="x-small fw-bold text-amber text-uppercase">ALCANCE GLOBAL</span>
+                                <h5 class="text-white fw-bold mt-1 mb-2">Publicación Inmediata en el Marketplace</h5>
+                                <p class="x-small text-muted-blue mb-0">
+                                    Expón tus diplomados, licenciaturas y certificaciones ante miles de aspirantes verificados.
+                                </p>
+                            </div>
+                            <div class="rk-bento-badge-circle flex-shrink-0">
+                                <i class="bi bi-globe2 fs-3 text-amber"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Inferior Izquierda: Evaluaciones Adaptativas -->
+                    <div class="col-sm-6">
+                        <div class="rk-bento-b2b h-100 p-4 rounded-4">
+                            <div class="rk-b2b-icon-box mb-3">
+                                <i class="bi bi-robot text-info"></i>
+                            </div>
+                            <h6 class="text-white fw-bold mb-2">Evaluaciones Adaptativas por IA</h6>
+                            <p class="x-small text-muted-blue mb-0">
+                                Generación de rúbricas y retroalimentación asistida con aprobación docente obligatoria.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Inferior Derecha: Multi-Tenant -->
+                    <div class="col-sm-6">
+                        <div class="rk-bento-b2b h-100 p-4 rounded-4">
+                            <div class="rk-b2b-icon-box mb-3">
+                                <i class="bi bi-shield-lock-fill text-amber"></i>
+                            </div>
+                            <h6 class="text-white fw-bold mb-2">Arquitectura Multi-Tenant</h6>
+                            <p class="x-small text-muted-blue mb-0">
+                                Aislamiento estricto de datos por institución y sede bajo normativa LFPDPPP.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila Inferior Bento: Credenciales QR + Barra de 4 KPIs -->
+            <div class="col-lg-4">
+                <div class="rk-bento-b2b h-100 p-4 rounded-4">
+                    <h6 class="text-white fw-bold mb-2">Emisión de Credenciales Verificables</h6>
+                    <p class="x-small text-muted-blue mb-3">
+                        Certificados digitales con folio criptográfico y código QR público.
+                    </p>
+                    <div class="p-2 px-3 rounded-3 bg-dark bg-opacity-50 border border-rk d-flex justify-content-between align-items-center">
+                        <span class="x-small font-monospace text-info">RK-2026-8849-QR</span>
+                        <span class="badge bg-amber text-dark fw-bold"><i class="bi bi-qr-code"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="rk-bento-stats h-100 p-4 rounded-4 d-flex align-items-center">
+                    <div class="row g-3 w-100 text-center">
+                        <div class="col-6 col-sm-3">
+                            <div class="fs-2 fw-extrabold text-amber">200+</div>
+                            <div class="x-small text-blue-soft">Instituciones</div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="fs-2 fw-extrabold text-white">50K+</div>
+                            <div class="x-small text-blue-soft">Estudiantes</div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="fs-2 fw-extrabold text-info">96%</div>
+                            <div class="x-small text-blue-soft">Retención</div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="fs-2 fw-extrabold text-amber">48h</div>
+                            <div class="x-small text-blue-soft">Despliegue</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 3: TABLA COMPARATIVA + LOGOS DE INSTITUCIONES ALIADAS
+========================================================================== -->
+<section class="py-5 border-bottom border-rk">
+    <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <div class="x-small fw-bold text-amber text-uppercase letter-spacing-1 mb-2">VENTAJA COMPETITIVA</div>
+            <h2 class="display-6 fw-bold text-white mb-0">¿Por qué las instituciones migran a RakidanelA?</h2>
+        </div>
+
+        <!-- Tabla Comparativa -->
+        <div class="rk-compare-wrapper rounded-4 overflow-hidden mb-5">
+            <div class="table-responsive">
+                <table class="table table-dark rk-compare-table mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th class="py-3 px-4 text-muted-blue small">Capacidad / Característica</th>
+                            <th class="py-3 px-4 text-center text-muted-blue small">LMS Tradicionales</th>
+                            <th class="py-3 px-4 text-center bg-primary bg-opacity-25">
+                                <span class="badge bg-amber text-dark fw-bold px-3 py-2">RakidanelA IA</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="small">
+                        <tr>
+                            <td class="py-3 px-4 fw-semibold text-white"><i class="bi bi-server text-info me-2"></i> Infraestructura y Mantenimiento</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">Servidores propios y costos ocultos</td>
+                            <td class="py-3 px-4 text-center text-white fw-semibold bg-primary bg-opacity-10"><i class="bi bi-check-circle-fill text-amber me-1"></i> Nube gestionada lista en 48h</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 fw-semibold text-white"><i class="bi bi-graph-down-arrow text-info me-2"></i> Detección de Riesgo Escolar</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">Reportes manuales al final del ciclo</td>
+                            <td class="py-3 px-4 text-center text-white fw-semibold bg-primary bg-opacity-10"><i class="bi bi-check-circle-fill text-amber me-1"></i> Alertas predictivas en tiempo real</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 fw-semibold text-white"><i class="bi bi-robot text-info me-2"></i> Evaluación y Rúbricas</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">Calificación 100% manual repetitiva</td>
+                            <td class="py-3 px-4 text-center text-white fw-semibold bg-primary bg-opacity-10"><i class="bi bi-check-circle-fill text-amber me-1"></i> Borradores IA con supervisión docente</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 fw-semibold text-white"><i class="bi bi-qr-code text-info me-2"></i> Certificación y Alcance</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">PDFs estáticos sin catálogo público</td>
+                            <td class="py-3 px-4 text-center text-white fw-semibold bg-primary bg-opacity-10"><i class="bi bi-check-circle-fill text-amber me-1"></i> Folio QR + Marketplace B2B/B2C</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Franja de Instituciones Aliadas -->
+        <div class="text-center">
+            <p class="x-small text-muted-blue text-uppercase letter-spacing-1 mb-3">Instituciones y centros educativos que confían en nuestra tecnología</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <span class="rk-partner-pill"><i class="bi bi-bank2 me-2"></i>UNAM</span>
+                <span class="rk-partner-pill active"><i class="bi bi-cpu me-2 text-amber"></i>TEC DE MONTERREY</span>
+                <span class="rk-partner-pill"><i class="bi bi-mortarboard me-2"></i>IPN</span>
+                <span class="rk-partner-pill"><i class="bi bi-award me-2"></i>ITAM</span>
+                <span class="rk-partner-pill"><i class="bi bi-building me-2"></i>UAM</span>
+                <span class="rk-partner-pill"><i class="bi bi-globe me-2"></i>RED ANÁHUAC</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 4: PROCESO DE ONBOARDING (DE CERO A PUBLICADO EN MENOS DE 48 HORAS)
+========================================================================== -->
+<section class="py-5 border-bottom border-rk" id="onboarding-b2b">
+    <div class="container py-lg-4">
+        <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <div class="x-small fw-bold text-amber text-uppercase letter-spacing-1 mb-2">PROCESO DE IMPLEMENTACIÓN</div>
+            <h2 class="display-6 fw-bold text-white mb-0">De cero a publicado en menos de 48 horas</h2>
+        </div>
+
+        <div class="row g-4">
+            <!-- Paso 1 -->
+            <div class="col-md-6">
+                <div class="rk-step-card h-100 p-4 rounded-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="rk-step-num bg-amber text-dark">1</span>
+                        <span class="x-small text-amber fw-bold text-uppercase">PASO 01 • REGISTRO</span>
+                    </div>
+                    <h5 class="text-white fw-bold mb-2">Crea tu Cuenta Institucional y Valida tu Identidad</h5>
+                    <p class="small text-muted-blue mb-0">
+                        Configura tus planteles, roles administrativos y parámetros académicos en nuestro asistente guiado.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="col-md-6">
+                <div class="rk-step-card h-100 p-4 rounded-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="rk-step-num bg-info text-dark">2</span>
+                        <span class="x-small text-info fw-bold text-uppercase">PASO 02 • ESTRUCTURA IA</span>
+                    </div>
+                    <h5 class="text-white fw-bold mb-2">Sube tu Temario y Configura tu Programa con Asistencia IA</h5>
+                    <p class="small text-muted-blue mb-0">
+                        Genera planes de estudio, módulos y rúbricas de evaluación aprobadas por tu cuerpo docente.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="col-md-6">
+                <div class="rk-step-card h-100 p-4 rounded-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="rk-step-num bg-amber text-dark">3</span>
+                        <span class="x-small text-amber fw-bold text-uppercase">PASO 03 • LANZAMIENTO</span>
+                    </div>
+                    <h5 class="text-white fw-bold mb-2">Publica en el Marketplace B2B/B2C y Recibe Inscripciones</h5>
+                    <p class="small text-muted-blue mb-0">
+                        Activa tu oferta educativa con métricas verificadas y abre matrículas para alumnos internos o externos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="col-md-6">
+                <div class="rk-step-card rk-step-highlight h-100 p-4 rounded-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="rk-step-num bg-amber text-dark">4</span>
+                        <span class="x-small text-amber fw-bold text-uppercase">PASO 04 • IMPACTO</span>
+                    </div>
+                    <h5 class="text-white fw-bold mb-2">Mide la Retención en Tiempo Real y Emite Certificados</h5>
+                    <p class="small text-blue-soft mb-0">
+                        Supervisa el avance por grupo desde tu tablero ejecutivo y entrega credenciales con validación QR.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 5: BANNER CTA FINAL INSTITUCIONAL
+========================================================================== -->
+<section class="py-5">
+    <div class="container py-lg-3">
+        <div class="rk-b2b-final-cta p-4 p-md-5 rounded-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+            <div>
+                <span class="x-small fw-bold text-amber text-uppercase letter-spacing-1">TRANSFORMA TU CAMPUS</span>
+                <h2 class="h2 fw-extrabold text-white mt-1 mb-0">
+                    Evoluciona la gestión educativa de tu institución hoy.
+                </h2>
+            </div>
+            <div class="flex-shrink-0">
+                <a href="{% url 'registro_publico' %}" class="btn btn-rk-amber btn-lg px-4 py-3 fw-bold">
+                    Agendar Demo Institucional <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

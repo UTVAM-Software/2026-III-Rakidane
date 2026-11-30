@@ -1,0 +1,109 @@
+/* ==========================================================================
+   ESTILOS: 09 | ANALÍTICA INSTITUCIONAL (Rakidane Workspace)
+   ========================================================================== */
+
+.rk-filter-pill {
+    width: auto;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    color: #113285;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 2rem 0.35rem 0.85rem;
+    cursor: pointer;
+}
+
+.rk-metric-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+.rk-metric-blue { background: #EEF2FF; color: #113285; }
+.rk-metric-green { background: #DCFCE7; color: #15803D; }
+
+.rk-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.bg-cobalt { background-color: #113285; }
+
+.rk-axis-label {
+    font-size: 0.68rem;
+    color: #64748B;
+    font-weight: 600;
+}
+
+/* Cohortes comparables */
+.rk-cohort-box {
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+}
+
+.rk-bar-slate {
+    background: #8FB2C4;
+    min-height: 16px;
+}
+
+/* Heatmap académico */
+.rk-heatmap-table th {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #64748B;
+    padding-bottom: 0.5rem;
+}
+
+.rk-heatmap-table td {
+    padding: 0.22rem;
+}
+
+.rk-heat-cell {
+    border-radius: 7px;
+    padding: 0.45rem 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.rk-heat-90 {
+    background: #1B3B96;
+    color: #FFFFFF;
+}
+
+.rk-heat-75 {
+    background: #8FB2C4;
+    color: #0F172A;
+}
+
+.rk-heat-55 {
+    background: #FDF1D6;
+    color: #0F172A;
+}
+
+/* Banners Insight IA */
+.rk-insight-banner {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+}
+
+/* Tabla detalle exportable */
+.rk-export-table thead th {
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0.65rem 0.75rem;
+}
+
+.rk-export-table tbody td {
+    border-bottom: 1px solid #F1F5F9;
+    padding: 0.75rem;
+}

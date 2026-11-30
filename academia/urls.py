@@ -11,9 +11,21 @@ from .views import (
     UnidadAcademicaListView, UnidadAcademicaDetailView, UnidadAcademicaCreateView, UnidadAcademicaUpdateView, UnidadAcademicaDeleteView,
     LeccionActividadListView, LeccionActividadDetailView, LeccionActividadCreateView, LeccionActividadUpdateView, LeccionActividadDeleteView,
     RecursoMaterialListView, RecursoMaterialDetailView, RecursoMaterialCreateView, RecursoMaterialUpdateView, RecursoMaterialDeleteView,
+    catalogo, dashboard_alumno_view, tablon_curso_view, detalle_tarea_view, dashboard_docente_view, gestion_curso_view, centro_calificacion_ia_view,
 )
 
 urlpatterns = [
+    path('mi-panel/', dashboard_alumno_view, name='dashboard_alumno'),
+    path('docente/panel/', dashboard_docente_view, name='dashboard_docente'),
+    path('docente/curso/<uuid:pk>/', gestion_curso_view, name='gestion_curso'),
+    path('docente/calificaciones/', centro_calificacion_ia_view, name='centro_calificacion_ia_general'),
+    path('docente/actividad/<uuid:pk>/calificar/', centro_calificacion_ia_view, name='centro_calificacion_ia'),
+    path('curso/<uuid:pk>/tablon/', tablon_curso_view, name='tablon_curso'),
+    path('tarea/<uuid:pk>/', detalle_tarea_view, name='detalle_tarea'),
+    
+    # --- MARKETPLACE / CATÁLOGO PÚBLICO ---
+    path('catalogo/', catalogo, name='catalogo'),
+    
     # --- CATÁLOGOS ---
     # EstadoInscripcion
     path('estados-inscripcion/', login_required(EstadoInscripcionListView.as_view()), name='estadoinscripcion_list'),

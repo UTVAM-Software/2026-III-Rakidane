@@ -125,6 +125,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -136,6 +139,6 @@ MAILERS = {
 }
 
 # Configuración de URLs de redirección de autenticación
-LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'dashboard'  # o 'alumno_list' si prefieres que entren directo a alumnos
-LOGOUT_REDIRECT_URL = 'login'
+LOGIN_URL = 'login_publico'
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGOUT_REDIRECT_URL = 'login_publico'

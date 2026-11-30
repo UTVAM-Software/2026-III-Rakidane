@@ -1,0 +1,621 @@
+{% extends 'base_publico.html' %}
+{% load static %}
+
+{% block title %}Precios, Planes & Contacto | RakidanelA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/precios_contacto.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================================
+     SECCIÓN 1: HERO PRECIOS + INTERRUPTOR MENSUAL / ANUAL (AHORRA 20%)
+========================================================================== -->
+<section class="rk-pricing-hero py-5 position-relative border-bottom border-rk">
+    <div class="rk-pricing-glow"></div>
+
+    <div class="container py-lg-4 position-relative z-1 text-center">
+        <div class="mx-auto" style="max-width: 740px;">
+            <div class="rk-pill-badge mb-3">
+                <i class="bi bi-cpu text-amber"></i>
+                <span>PLANES TRANSPARENTES EN PESOS MEXICANOS (MXN)</span>
+            </div>
+
+            <h1 class="display-4 fw-extrabold text-white lh-sm mb-3">
+                Elige la potencia de IA que <span class="text-gradient-amber">necesita tu aprendizaje</span>
+            </h1>
+
+            <p class="lead text-muted-blue mb-4">
+                Escala desde el estudio individual hasta ecosistemas multi-campus. Sin plazos forzosos ni costos ocultos de infraestructura.
+            </p>
+
+            <!-- Switch Interactivo Mensual / Anual -->
+            <div class="d-inline-flex flex-column align-items-center gap-2">
+                <div class="rk-billing-toggle p-1 rounded-pill d-inline-flex align-items-center" role="group" aria-label="Ciclo de facturación">
+                    <button type="button" class="btn rk-toggle-btn rounded-pill px-4 py-2 fw-semibold" data-billing="monthly" id="btnMonthly">
+                        Mensual
+                    </button>
+                    <button type="button" class="btn rk-toggle-btn active rounded-pill px-4 py-2 fw-bold" data-billing="annual" id="btnAnnual">
+                        Anual <span class="badge bg-dark text-amber ms-1">-20%</span>
+                    </button>
+                </div>
+                <span class="x-small text-amber fw-medium" id="billingSubnote">
+                    <i class="bi bi-stars me-1"></i> Estás ahorrando $600 MXN al año con facturación anual
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 2: TRES PLANES. UNA VENTAJA DECISIVA + BARRA DE KPIS
+========================================================================== -->
+<section class="py-5 border-bottom border-rk" id="planes">
+    <div class="container py-lg-3">
+        
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+            <div>
+                <h2 class="display-6 fw-bold text-white mb-2">Tres planes. Una ventaja decisiva.</h2>
+                <p class="text-muted-blue mb-0">Comienza gratis hoy o desbloquea tutoría adaptativa ilimitada y analítica en tiempo real.</p>
+            </div>
+            <span class="x-small text-muted-blue">
+                <i class="bi bi-shield-check text-amber me-1"></i> Precios en MXN • IVA incluido
+            </span>
+        </div>
+
+        <!-- Grid de 3 Tarjetas de Planes -->
+        <div class="row g-4 align-items-stretch mb-5">
+            
+            <!-- PLAN 1: GRATIS -->
+            <div class="col-lg-4">
+                <div class="rk-plan-card h-100 p-4 p-xl-5 rounded-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="rk-plan-icon"><i class="bi bi-mortarboard text-info"></i></span>
+                            <span class="x-small text-muted-blue fw-semibold">Para Estudiantes</span>
+                        </div>
+
+                        <h4 class="text-white fw-bold mb-1">Gratis</h4>
+                        <p class="x-small text-muted-blue mb-4">Ideal para explorar cursos abiertos y organizar tus primeras rutas.</p>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-baseline gap-1">
+                                <span class="display-5 fw-extrabold text-white">$0</span>
+                                <span class="small text-muted-blue">MXN / siempre</span>
+                            </div>
+                            <div class="x-small text-muted-blue mt-1">Sin tarjeta de crédito requerida</div>
+                        </div>
+
+                        <a href="{% url 'registro_publico' %}" class="btn btn-rk-outline w-100 fw-semibold py-2 mb-4">
+                            Crear cuenta gratis
+                        </a>
+
+                        <div class="x-small fw-bold text-uppercase text-blue-soft mb-3 letter-spacing-1">Incluye:</div>
+                        <ul class="list-unstyled rk-plan-list d-flex flex-column gap-2 small mb-0">
+                            <li><i class="bi bi-check2 text-info"></i> Acceso al catálogo de cursos gratuitos</li>
+                            <li><i class="bi bi-check2 text-info"></i> 15 consultas diarias al Tutor IA básico</li>
+                            <li><i class="bi bi-check2 text-info"></i> Panel de progreso y rachas de estudio</li>
+                            <li><i class="bi bi-check2 text-info"></i> Certificados digitales con folio QR</li>
+                            <li><i class="bi bi-check2 text-info"></i> Soporte comunitario</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PLAN 2: PRO (DESTACADO / RECOMENDADO) -->
+            <div class="col-lg-4">
+                <div class="rk-plan-card rk-plan-featured h-100 p-4 p-xl-5 rounded-4 d-flex flex-column justify-content-between position-relative">
+                    <!-- Badge Superior Recomendado -->
+                    <span class="rk-recommended-badge">
+                        <i class="bi bi-stars me-1"></i> Más Popular
+                    </span>
+
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="rk-plan-icon bg-amber text-dark"><i class="bi bi-lightning-charge-fill"></i></span>
+                            <span class="x-small text-amber fw-bold">Alumnos & Docentes</span>
+                        </div>
+
+                        <h4 class="text-white fw-bold mb-1">Pro IA</h4>
+                        <p class="x-small text-blue-soft mb-4">Potencia total de aprendizaje adaptativo y generación asistida de rúbricas.</p>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-baseline gap-1">
+                                <span class="display-5 fw-extrabold text-white" id="proPriceAmount">$199</span>
+                                <span class="small text-blue-soft">MXN / mes</span>
+                            </div>
+                            <div class="x-small text-amber mt-1" id="proPriceCaption">
+                                Facturado anualmente ($2,388 MXN/año)
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-rk-amber w-100 fw-bold py-2 mb-4 select-plan-btn" data-plan-name="Plan Pro IA">
+                            Comenzar prueba de 14 días <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+
+                        <div class="x-small fw-bold text-uppercase text-amber mb-3 letter-spacing-1">Todo lo de Gratis, más:</div>
+                        <ul class="list-unstyled rk-plan-list d-flex flex-column gap-2 small mb-0 text-white">
+                            <li><i class="bi bi-check-circle-fill text-amber"></i> Tutor IA adaptativo ilimitado 24/7</li>
+                            <li><i class="bi bi-check-circle-fill text-amber"></i> Generador de rúbricas y exámenes IA</li>
+                            <li><i class="bi bi-check-circle-fill text-amber"></i> 20% de descuento en diplomados del catálogo</li>
+                            <li><i class="bi bi-check-circle-fill text-amber"></i> Analítica individual de brechas de aprendizaje</li>
+                            <li><i class="bi bi-check-circle-fill text-amber"></i> Certificaciones oficiales verificadas por QR</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PLAN 3: ENTERPRISE / INSTITUCIONAL B2B -->
+            <div class="col-lg-4">
+                <div class="rk-plan-card h-100 p-4 p-xl-5 rounded-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="rk-plan-icon"><i class="bi bi-building-check text-amber"></i></span>
+                            <span class="x-small text-muted-blue fw-semibold">Instituciones B2B</span>
+                        </div>
+
+                        <h4 class="text-white fw-bold mb-1">Enterprise</h4>
+                        <p class="x-small text-muted-blue mb-4">Infraestructura multi-plantel, analítica de deserción y gobierno ético de IA.</p>
+
+                        <div class="mb-4">
+                            <div class="d-flex align-items-baseline gap-1">
+                                <span class="display-5 fw-extrabold text-white">A medida</span>
+                            </div>
+                            <div class="x-small text-muted-blue mt-1">Desde $4,900 MXN/mes según matrícula</div>
+                        </div>
+
+                        <a href="#contacto-b2b" class="btn btn-rk-outline w-100 fw-semibold py-2 mb-4 select-plan-btn" data-plan-name="Plan Enterprise B2B">
+                            Solicitar cotización
+                        </a>
+
+                        <div class="x-small fw-bold text-uppercase text-blue-soft mb-3 letter-spacing-1">Para Escuelas y Empresas:</div>
+                        <ul class="list-unstyled rk-plan-list d-flex flex-column gap-2 small mb-0">
+                            <li><i class="bi bi-check2 text-amber"></i> Gestión multi-sede y roles personalizados</li>
+                            <li><i class="bi bi-check2 text-amber"></i> Alerta temprana de riesgo de deserción</li>
+                            <li><i class="bi bi-check2 text-amber"></i> Publicación en Marketplace B2B/B2C</li>
+                            <li><i class="bi bi-check2 text-amber"></i> Aislamiento de datos (LFPDPPP) y SSO</li>
+                            <li><i class="bi bi-check2 text-amber"></i> Onboarding dedicado en menos de 48h</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Barra de 4 KPIs de Respaldo -->
+        <div class="rk-pricing-kpis p-4 rounded-4">
+            <div class="row g-4 text-center align-items-center">
+                <div class="col-6 col-md-3">
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-people-fill text-amber fs-4"></i>
+                        <div class="text-start">
+                            <div class="h4 fw-extrabold text-white mb-0">50,000+</div>
+                            <div class="x-small text-muted-blue">Estudiantes activos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-graph-up-arrow text-info fs-4"></i>
+                        <div class="text-start">
+                            <div class="h4 fw-extrabold text-white mb-0">96%</div>
+                            <div class="x-small text-muted-blue">Tasa de retención</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-bank2 text-amber fs-4"></i>
+                        <div class="text-start">
+                            <div class="h4 fw-extrabold text-white mb-0">200+</div>
+                            <div class="x-small text-muted-blue">Instituciones aliadas</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-star-fill text-amber fs-4"></i>
+                        <div class="text-start">
+                            <div class="h4 fw-extrabold text-white mb-0">4.9 / 5</div>
+                            <div class="x-small text-muted-blue">Satisfacción docente</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 3: TABLA COMPARATIVA ("LA CAPACIDAD EXACTA PARA CADA MISIÓN")
+========================================================================== -->
+<section class="py-5 border-bottom border-rk" id="comparativa">
+    <div class="container py-lg-3">
+        
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <div class="x-small fw-bold text-amber text-uppercase letter-spacing-1 mb-2">MATRIZ DE CAPACIDADES</div>
+                <h2 class="display-6 fw-bold text-white mb-0">La capacidad exacta para cada misión</h2>
+            </div>
+            <button type="button" class="btn btn-rk-outline btn-sm px-3" id="toggleAdvancedRowsBtn">
+                <i class="bi bi-eye me-1 text-amber"></i> <span>Ocultar detalles técnicos</span>
+            </button>
+        </div>
+
+        <div class="rk-matrix-wrapper rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-dark rk-matrix-table mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th class="py-3 px-4 text-muted-blue small" style="width: 40%;">Funcionalidad</th>
+                            <th class="py-3 px-4 text-center text-white fw-bold">Gratis</th>
+                            <th class="py-3 px-4 text-center rk-pro-col-header">
+                                <span class="text-amber fw-extrabold">Pro IA</span>
+                            </th>
+                            <th class="py-3 px-4 text-center text-white fw-bold">Enterprise</th>
+                        </tr>
+                    </thead>
+                    <tbody class="small">
+                        <tr>
+                            <td class="py-3 px-4 text-white fw-medium">Consultas al Tutor IA Adaptativo</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">15 / día</td>
+                            <td class="py-3 px-4 text-center text-white fw-bold rk-pro-col">Ilimitadas</td>
+                            <td class="py-3 px-4 text-center text-white">Ilimitadas + Prioridad</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 text-white fw-medium">Generador de Rúbricas con IA</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">—</td>
+                            <td class="py-3 px-4 text-center rk-pro-col"><i class="bi bi-check-circle-fill text-amber fs-5"></i></td>
+                            <td class="py-3 px-4 text-center"><i class="bi bi-check-circle-fill text-info fs-5"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 text-white fw-medium">Supervisión Humana (Human-in-the-Loop)</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">Básica</td>
+                            <td class="py-3 px-4 text-center rk-pro-col"><i class="bi bi-check-circle-fill text-amber fs-5"></i></td>
+                            <td class="py-3 px-4 text-center"><i class="bi bi-check-circle-fill text-info fs-5"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 text-white fw-medium">Certificados Digitales con Validación QR</td>
+                            <td class="py-3 px-4 text-center"><i class="bi bi-check-circle-fill text-info fs-5"></i></td>
+                            <td class="py-3 px-4 text-center rk-pro-col"><i class="bi bi-check-circle-fill text-amber fs-5"></i></td>
+                            <td class="py-3 px-4 text-center"><i class="bi bi-check-circle-fill text-info fs-5"></i></td>
+                        </tr>
+                        <tr class="rk-advanced-row">
+                            <td class="py-3 px-4 text-white fw-medium">Alerta Temprana de Deserción Escolar</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">—</td>
+                            <td class="py-3 px-4 text-center text-muted-blue rk-pro-col">Individual</td>
+                            <td class="py-3 px-4 text-center text-amber fw-bold">Predictiva Multi-Grupo</td>
+                        </tr>
+                        <tr class="rk-advanced-row">
+                            <td class="py-3 px-4 text-white fw-medium">Aislamiento Multi-Tenant y Cumplimiento LFPDPPP</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">Estándar</td>
+                            <td class="py-3 px-4 text-center text-white rk-pro-col">Encriptado TLS</td>
+                            <td class="py-3 px-4 text-center text-white fw-bold">Dedicado + Auditoría</td>
+                        </tr>
+                        <tr class="rk-advanced-row">
+                            <td class="py-3 px-4 text-white fw-medium">Soporte Técnico y SLA</td>
+                            <td class="py-3 px-4 text-center text-muted-blue">Comunidad</td>
+                            <td class="py-3 px-4 text-center text-white rk-pro-col">Prioritario &lt; 12h</td>
+                            <td class="py-3 px-4 text-center text-amber fw-bold">Ejecutivo 24/7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 4: COMPLEMENTOS IA ("MÁS IA JUSTO CUANDO LA NECESITAS") + SIMULADOR
+========================================================================== -->
+<section class="py-5 border-bottom border-rk" id="complementos">
+    <div class="container py-lg-3">
+        <div class="row g-5 align-items-center">
+            
+            <!-- Columna Izquierda: Explicación + Calculadora Dinámica -->
+            <div class="col-lg-5">
+                <div class="x-small fw-bold text-amber text-uppercase letter-spacing-1 mb-2">MÓDULOS EXPANDIBLES</div>
+                <h2 class="display-6 fw-bold text-white mb-3">Más IA justo cuando la necesitas</h2>
+                <p class="text-muted-blue mb-4">
+                    Selecciona complementos opcionales para épocas de exámenes finales, acreditaciones institucionales o emisión masiva de credenciales.
+                </p>
+
+                <!-- Simulador de Inversión Total en Vivo -->
+                <div class="rk-simulator-box p-4 rounded-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="x-small text-blue-soft fw-semibold text-uppercase">Estimación Mensual (Plan Pro + Extras)</span>
+                        <span class="badge bg-amber text-dark fw-bold" id="addonCountBadge">0 extras</span>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-2 my-2">
+                        <span class="fs-2 fw-extrabold text-white" id="totalEstimateAmount">$199</span>
+                        <span class="small text-muted-blue">MXN / mes</span>
+                    </div>
+                    <p class="x-small text-muted-blue mb-3" id="selectedAddonsSummary">
+                        Haz clic en los paquetes de la derecha para añadirlos o quitarlos de tu simulación.
+                    </p>
+                    <a href="#contacto-b2b" class="btn btn-rk-amber btn-sm w-100 fw-bold py-2">
+                        Solicitar esta configuración
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Lista Interactiva de 3 Complementos -->
+            <div class="col-lg-7">
+                <div class="rk-addons-panel p-4 rounded-4 d-flex flex-column gap-3">
+                    <div class="d-flex justify-content-between align-items-center pb-2 border-bottom border-rk">
+                        <span class="x-small fw-bold text-white text-uppercase">Complementos Disponibles (Haz clic para seleccionar)</span>
+                        <span class="x-small text-amber">Precios MXN</span>
+                    </div>
+
+                    <!-- Addon 1 -->
+                    <div class="rk-addon-item p-3 rounded-3 d-flex justify-content-between align-items-center gap-3" data-addon-price="79" data-addon-name="Paquete +500 Créditos Tutor IA">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rk-addon-icon"><i class="bi bi-chat-dots-fill text-amber"></i></div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Paquete +500 Créditos Tutor IA</h6>
+                                <p class="x-small text-muted-blue mb-0">Explicaciones paso a paso y guías de estudio personalizadas.</p>
+                            </div>
+                        </div>
+                        <div class="text-end flex-shrink-0">
+                            <div class="fw-extrabold text-white">+$79 <span class="x-small fw-normal text-muted-blue">MXN</span></div>
+                            <span class="x-small text-amber fw-semibold addon-status-label">+ Añadir</span>
+                        </div>
+                    </div>
+
+                    <!-- Addon 2 -->
+                    <div class="rk-addon-item p-3 rounded-3 d-flex justify-content-between align-items-center gap-3" data-addon-price="119" data-addon-name="Generador Masivo de Rúbricas">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rk-addon-icon"><i class="bi bi-file-earmark-check-fill text-info"></i></div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Generador Masivo de Rúbricas (+100)</h6>
+                                <p class="x-small text-muted-blue mb-0">Ideal para coordinadores académicos y evaluación por competencias.</p>
+                            </div>
+                        </div>
+                        <div class="text-end flex-shrink-0">
+                            <div class="fw-extrabold text-white">+$119 <span class="x-small fw-normal text-muted-blue">MXN</span></div>
+                            <span class="x-small text-amber fw-semibold addon-status-label">+ Añadir</span>
+                        </div>
+                    </div>
+
+                    <!-- Addon 3 -->
+                    <div class="rk-addon-item p-3 rounded-3 d-flex justify-content-between align-items-center gap-3" data-addon-price="199" data-addon-name="Analítica Predictiva de Grupo">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rk-addon-icon"><i class="bi bi-graph-up text-amber"></i></div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Analítica Predictiva de Grupo</h6>
+                                <p class="x-small text-muted-blue mb-0">Tablero de riesgo escolar y exportación de reportes ejecutivos.</p>
+                            </div>
+                        </div>
+                        <div class="text-end flex-shrink-0">
+                            <div class="fw-extrabold text-white">+$199 <span class="x-small fw-normal text-muted-blue">MXN</span></div>
+                            <span class="x-small text-amber fw-semibold addon-status-label">+ Añadir</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 5: PREGUNTAS FRECUENTES (ACORDEÓN INTERACTIVO)
+========================================================================== -->
+<section class="py-5 border-bottom border-rk" id="faq">
+    <div class="container py-lg-3">
+        <div class="row g-5">
+            
+            <!-- Columna Izquierda -->
+            <div class="col-lg-4">
+                <div class="x-small fw-bold text-amber text-uppercase letter-spacing-1 mb-2">DUDAS FRECUENTES</div>
+                <h2 class="display-6 fw-bold text-white mb-3">Respuestas claras antes de decidir</h2>
+                <p class="small text-muted-blue mb-4">
+                    ¿Tienes preguntas sobre facturación fiscal (CFDI), convenios universitarios o privacidad de datos?
+                </p>
+
+                <div class="rk-faq-help-card p-4 rounded-4">
+                    <h6 class="text-white fw-bold mb-1"><i class="bi bi-headset text-amber me-2"></i>¿Necesitas asesoría directa?</h6>
+                    <p class="x-small text-muted-blue mb-3">Nuestro equipo académico responde en menos de 2 horas hábiles.</p>
+                    <a href="#contacto-b2b" class="btn btn-rk-outline btn-sm fw-semibold">Hablar con un asesor</a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Acordeón Bootstrap 5 -->
+            <div class="col-lg-8">
+                <div class="accordion rk-accordion d-flex flex-column gap-3" id="pricingFaqAccordion">
+                    
+                    <div class="accordion-item rk-accordion-item rounded-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button rk-accordion-btn fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true">
+                                ¿Puedo cambiar de plan o cancelar mi suscripción en cualquier momento?
+                            </button>
+                        </h2>
+                        <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#pricingFaqAccordion">
+                            <div class="accordion-body small text-blue-soft">
+                                Sí. Puedes subir de plan, añadir complementos o cancelar tu renovación con un solo clic desde tu panel de facturación, manteniendo el acceso hasta el final del periodo pagado.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item rk-accordion-item rounded-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed rk-accordion-btn fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">
+                                ¿La Inteligencia Artificial califica sola o el docente mantiene el control?
+                            </button>
+                        </h2>
+                        <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#pricingFaqAccordion">
+                            <div class="accordion-body small text-blue-soft">
+                                RakidanelA opera bajo el principio <strong>Human-in-the-Loop</strong>: la IA sugiere rúbricas y borradores de retroalimentación, pero ninguna calificación es oficial sin la revisión y aprobación expresa del docente.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item rk-accordion-item rounded-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed rk-accordion-btn fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">
+                                ¿Emiten factura fiscal (CFDI 4.0) en México para escuelas y empresas?
+                            </button>
+                        </h2>
+                        <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#pricingFaqAccordion">
+                            <div class="accordion-body small text-blue-soft">
+                                Sí, todos nuestros planes en MXN incluyen facturación electrónica CFDI 4.0 automática al registrar tus datos fiscales y constancia de situación fiscal.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item rk-accordion-item rounded-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed rk-accordion-btn fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour">
+                                ¿Cómo se protegen los datos académicos de nuestros estudiantes?
+                            </button>
+                        </h2>
+                        <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#pricingFaqAccordion">
+                            <div class="accordion-body small text-blue-soft">
+                                Cada institución cuenta con aislamiento lógico de información (Multi-Tenant), encriptación en tránsito y reposo, y estricto apego a la Ley Federal de Protección de Datos Personales (LFPDPPP).
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 6: FORMULARIO INTERACTIVO DUAL ("DISEÑEMOS EL SISTEMA...")
+========================================================================== -->
+<section class="py-5 border-bottom border-rk" id="contacto-b2b">
+    <div class="container py-lg-4">
+        <div class="row g-5 align-items-start">
+            
+            <!-- Columna Izquierda: Propuesta de Contacto -->
+            <div class="col-lg-5">
+                <div class="x-small fw-bold text-amber text-uppercase letter-spacing-1 mb-2">CONTACTO & IMPLEMENTACIÓN</div>
+                <h2 class="display-6 fw-bold text-white mb-3">Diseñemos el sistema que tu comunidad necesita</h2>
+                <p class="text-muted-blue mb-4">
+                    Cuéntanos el tamaño de tu matrícula o tus objetivos docentes y prepararemos una demostración personalizada con datos reales.
+                </p>
+
+                <div class="d-flex flex-column gap-3 mb-4">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="rk-contact-icon"><i class="bi bi-clock-history text-amber"></i></div>
+                        <div>
+                            <h6 class="text-white fw-bold mb-0 small">Despliegue en 48 horas</h6>
+                            <p class="x-small text-muted-blue mb-0">Migración asistida de planes de estudio y usuarios.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="rk-contact-icon"><i class="bi bi-person-video3 text-info"></i></div>
+                        <div>
+                            <h6 class="text-white fw-bold mb-0 small">Capacitación Docente Incluida</h6>
+                            <p class="x-small text-muted-blue mb-0">Talleres prácticos para aprovechar las rúbricas asistidas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-3 rk-faq-help-card x-small text-blue-soft">
+                    <i class="bi bi-envelope-check text-amber me-2"></i> Contacto directo: <strong class="text-white">instituciones@rakidanela.edu.mx</strong>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Formulario con Tabs Dinámicos (Institución vs Docente) -->
+            <div class="col-lg-7">
+                <div class="rk-contact-card p-4 p-md-5 rounded-4">
+                    
+                    <!-- Selector Dual Superior -->
+                    <div class="row g-2 mb-4 p-1 rounded-3" style="background: rgba(8, 17, 38, 0.85); border: 1px solid rgba(148,163,184,0.2);">
+                        <div class="col-6">
+                            <button type="button" class="btn w-100 fw-bold py-2 rk-profile-tab active" data-profile="institucion">
+                                <i class="bi bi-building me-1"></i> Institución / Empresa
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button type="button" class="btn w-100 fw-semibold py-2 rk-profile-tab" data-profile="docente">
+                                <i class="bi bi-person-workspace me-1"></i> Docente / Particular
+                            </button>
+                        </div>
+                    </div>
+
+                    <h5 class="text-white fw-bold mb-1" id="contactFormHeading">Cuéntanos sobre tu institución</h5>
+                    <p class="x-small text-muted-blue mb-4" id="contactFormSubheading">Completa los datos para agendar una demo ejecutiva y cotización a medida.</p>
+
+                    <form id="dynamicContactForm" novalidate>
+                        {% csrf_token %}
+                        <input type="hidden" id="selectedProfileInput" value="Institución / Empresa">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label x-small fw-semibold text-white">Nombre completo *</label>
+                                <input type="text" class="form-control rk-form-input" id="contactName" placeholder="Ej. Dra. Elena Torres" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label x-small fw-semibold text-white">Correo institucional *</label>
+                                <input type="email" class="form-control rk-form-input" id="contactEmail" placeholder="elena@universidad.edu.mx" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label x-small fw-semibold text-white" id="orgFieldLabel">Nombre de la Institución *</label>
+                                <input type="text" class="form-control rk-form-input" id="contactOrg" placeholder="Ej. Instituto Tecnológico..." required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label x-small fw-semibold text-white" id="sizeFieldLabel">Matrícula aproximada</label>
+                                <select class="form-select rk-form-input" id="contactSize">
+                                    <option value="1-200">1 a 200 estudiantes</option>
+                                    <option value="201-1000" selected>201 a 1,000 estudiantes</option>
+                                    <option value="1001-5000">1,001 a 5,000 estudiantes</option>
+                                    <option value="5000+">Más de 5,000 estudiantes</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label x-small fw-semibold text-white">Mensaje o requerimientos específicos</label>
+                                <textarea class="form-control rk-form-input" id="contactMessage" rows="3" placeholder="Indícanos qué programas deseas digitalizar o el plan de tu interés..."></textarea>
+                            </div>
+                        </div>
+
+                        <div id="contactFormFeedback" class="alert mt-3 mb-0 py-2 px-3 small d-none"></div>
+
+                        <button type="submit" class="btn btn-rk-amber w-100 fw-bold py-3 mt-4" id="contactSubmitBtn">
+                            Solicitar Demo y Cotización <i class="bi bi-send-fill ms-1"></i>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================================
+     SECCIÓN 7: BANNER CTA INFERIOR
+========================================================================== -->
+<section class="py-5">
+    <div class="container py-lg-2">
+        <div class="rk-pricing-bottom-cta p-4 p-md-5 rounded-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+            <div>
+                <span class="x-small fw-bold text-amber text-uppercase letter-spacing-1">¿LISTO PARA EMPEZAR?</span>
+                <h2 class="h2 fw-extrabold text-white mt-1 mb-1">Empieza gratis. Haz visible tu progreso desde hoy.</h2>
+                <p class="small text-blue-soft mb-0">Sin tarjeta de crédito • Activa tu cuenta en menos de 2 minutos.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-3 flex-shrink-0">
+                <a href="{% url 'registro_publico' %}" class="btn btn-rk-amber px-4 py-3 fw-bold">
+                    Crear cuenta gratis <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+                <a href="#planes" class="btn btn-rk-outline px-4 py-3 fw-semibold">
+                    Comparar planes
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/precios_contacto.js' %}"></script>
+{% endblock %}

@@ -4,10 +4,15 @@ from .views import (
     InstitucionListView, InstitucionDetailView, InstitucionCreateView, InstitucionUpdateView, InstitucionDeleteView,
     SedeListView, SedeDetailView, SedeCreateView, SedeUpdateView, SedeDeleteView,
     IntegracionSistemaListView, IntegracionSistemaDetailView, IntegracionSistemaCreateView, IntegracionSistemaUpdateView, IntegracionSistemaDeleteView,
-    PasoOnboardingListView, PasoOnboardingDetailView, PasoOnboardingCreateView, PasoOnboardingUpdateView, PasoOnboardingDeleteView,
+    PasoOnboardingListView, PasoOnboardingDetailView, PasoOnboardingCreateView, PasoOnboardingUpdateView, PasoOnboardingDeleteView, dashboard_b2b_view,
+    analitica_institucional_view,onboarding_b2b_view,
 )
 
 urlpatterns = [
+    path('dashboard-b2b/', dashboard_b2b_view, name='dashboard_b2b'),
+    path('analitica/', analitica_institucional_view, name='analitica_institucional'),
+    path('onboarding/', onboarding_b2b_view, name='onboarding_b2b'),
+    
     # --- INSTITUCION ---
     path('instituciones/', login_required(InstitucionListView.as_view()), name='institucion_list'),
     path('instituciones/<uuid:pk>/', login_required(InstitucionDetailView.as_view()), name='institucion_detail'),

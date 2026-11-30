@@ -1,0 +1,215 @@
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS: PRECIOS, PLANES & CONTACTO (Desktop 5)
+   ========================================================================== */
+
+.rk-pricing-hero {
+    padding-top: 7.5rem !important;
+    background: radial-gradient(circle at 50% 20%, rgba(24, 57, 149, 0.35), transparent 60%);
+}
+
+/* Toggle Mensual / Anual */
+.rk-billing-toggle {
+    background: rgba(15, 29, 61, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.rk-toggle-btn {
+    color: #94A3B8;
+    border: none;
+    transition: all 0.25s ease;
+}
+
+.rk-toggle-btn:hover {
+    color: #FFFFFF;
+}
+
+.rk-toggle-btn.active {
+    background: #F59E0B;
+    color: #0B1120;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+/* Tarjetas de Planes */
+.rk-plan-card {
+    background: rgba(15, 29, 61, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.rk-plan-card:hover {
+    transform: translateY(-5px);
+}
+
+.rk-plan-featured {
+    background: linear-gradient(170deg, rgba(24, 57, 149, 0.65) 0%, rgba(13, 27, 62, 0.95) 100%);
+    border: 2px solid #F59E0B;
+    box-shadow: 0 20px 50px rgba(245, 158, 11, 0.14);
+}
+
+.rk-recommended-badge {
+    position: absolute;
+    top: -13px;
+    right: 24px;
+    background: #F59E0B;
+    color: #0B1120;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.25rem 0.85rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.rk-plan-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 1.15rem;
+}
+
+.rk-plan-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: #CBD5E1;
+}
+
+.rk-pricing-kpis {
+    background: rgba(12, 24, 52, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+/* Matriz Comparativa */
+.rk-matrix-wrapper {
+    background: rgba(12, 24, 52, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.rk-matrix-table > :not(caption) > * > * {
+    background-color: transparent;
+    border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.rk-pro-col-header {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-top: 2px solid #F59E0B;
+}
+
+.rk-pro-col {
+    background: rgba(245, 158, 11, 0.06) !important;
+}
+
+/* Complementos y Simulador */
+.rk-simulator-box {
+    background: linear-gradient(145deg, rgba(24, 57, 149, 0.45), rgba(15, 29, 61, 0.9));
+    border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.rk-addons-panel {
+    background: rgba(15, 29, 61, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.rk-addon-item {
+    background: rgba(9, 19, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rk-addon-item:hover {
+    border-color: rgba(245, 158, 11, 0.45);
+}
+
+.rk-addon-item.selected {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: #F59E0B;
+}
+
+.rk-addon-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+/* Acordeón FAQ */
+.rk-faq-help-card {
+    background: rgba(15, 29, 61, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.rk-accordion-item {
+    background: rgba(15, 29, 61, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.rk-accordion-btn {
+    background: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    font-size: 0.95rem;
+}
+
+.rk-accordion-btn::after {
+    filter: invert(1);
+}
+
+.rk-accordion-btn:not(.collapsed) {
+    color: #F59E0B !important;
+}
+
+/* Formulario Dual */
+.rk-contact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 29, 61, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    flex-shrink: 0;
+}
+
+.rk-contact-card {
+    background: rgba(15, 29, 61, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.rk-profile-tab {
+    color: #94A3B8;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.rk-profile-tab.active {
+    background: #F59E0B;
+    color: #0B1120;
+}
+
+.rk-form-input {
+    background: rgba(8, 17, 38, 0.85) !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    color: #FFFFFF !important;
+    font-size: 0.88rem;
+}
+
+.rk-form-input:focus {
+    border-color: #F59E0B !important;
+    box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.15) !important;
+}
+
+/* CTA Final */
+.rk-pricing-bottom-cta {
+    background: linear-gradient(135deg, #183995 0%, #0D1F4D 100%);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+}

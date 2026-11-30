@@ -1,0 +1,126 @@
+/* ==========================================================================
+   ESTILOS: 05 | DASHBOARD DOCENTE (Rakidane Workspace)
+   ========================================================================== */
+
+.btn-white {
+    background-color: #FFFFFF;
+}
+
+.btn-white:hover {
+    background-color: #F8FAFC;
+}
+
+/* KPI Icons Superiores */
+.rk-kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.rk-kpi-amber { background: #FEF3C7; color: #B45309; }
+.rk-kpi-blue  { background: #EEF2FF; color: #113285; }
+.rk-kpi-green { background: #DCFCE7; color: #15803D; }
+
+/* Banner Azul Cobalto: Calificación Asistida por IA */
+.rk-ai-grading-banner {
+    background: linear-gradient(135deg, #16378C 0%, #102B72 100%);
+    box-shadow: 0 8px 24px rgba(17, 50, 133, 0.14);
+}
+
+.rk-ai-spark-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-human-review-pill {
+    background: #FDE68A;
+    color: #78350F;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+}
+
+.rk-btn-gold {
+    background-color: #EAB308;
+    border-color: #EAB308;
+    color: #1E293B;
+}
+
+.rk-btn-gold:hover {
+    background-color: #CA8A04;
+    border-color: #CA8A04;
+    color: #FFFFFF;
+}
+
+/* Tarjetas de Cursos que Impartes */
+.rk-teacher-course-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rk-teacher-course-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.rk-subject-monogram {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-mono-cobalt { background: #113285; }
+.rk-mono-teal   { background: #1D6E7A; }
+.rk-mono-purple { background: #5B3E8C; }
+.rk-mono-amber  { background: #B45309; }
+
+/* Agenda de Hoy */
+.rk-agenda-time {
+    width: 48px;
+    flex-shrink: 0;
+}
+
+.rk-agenda-bar {
+    width: 3px;
+    height: 36px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.rk-bar-cobalt { background: #113285; }
+.rk-bar-amber  { background: #EAB308; }
+.rk-bar-slate  { background: #94A3B8; }
+.rk-bar-teal   { background: #1D6E7A; }
+
+/* Alertas de Riesgo */
+.rk-risk-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-risk-high   { background: #C2412D; }
+.rk-risk-medium { background: #D98A1C; }
+.rk-risk-low    { background: #113285; }

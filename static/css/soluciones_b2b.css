@@ -1,0 +1,138 @@
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS: SOLUCIONES B2B (Desktop 4)
+   ========================================================================== */
+
+.rk-b2b-hero {
+    padding-top: 7.5rem !important;
+    background: radial-gradient(circle at 75% 25%, rgba(24, 57, 149, 0.25), transparent 55%);
+}
+
+.rk-b2b-input-wrap {
+    background: rgba(15, 29, 61, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.rk-b2b-dashboard-card {
+    background: linear-gradient(160deg, rgba(16, 36, 78, 0.9), rgba(10, 22, 48, 0.95));
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.rk-b2b-kpi,
+.rk-b2b-radar {
+    background: rgba(9, 19, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.rk-ring-indicator {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid #F59E0B;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.rk-b2b-alert {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Bento Grid B2B */
+.rk-bento-b2b {
+    background: rgba(15, 29, 61, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.rk-bento-b2b:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245, 158, 11, 0.45);
+}
+
+.rk-bento-inner {
+    background: rgba(8, 17, 38, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.rk-bento-badge-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.rk-b2b-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 57, 149, 0.35);
+    font-size: 1.25rem;
+}
+
+.rk-bento-stats {
+    background: linear-gradient(135deg, #132C6B 0%, #0D1F4D 100%);
+    border: 1px solid rgba(96, 165, 250, 0.28);
+}
+
+/* Tabla Comparativa */
+.rk-compare-wrapper {
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(12, 24, 52, 0.85);
+}
+
+.rk-compare-table > :not(caption) > * > * {
+    background-color: transparent;
+    border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+.rk-partner-pill {
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #94A3B8;
+    background: rgba(15, 29, 61, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.rk-partner-pill.active {
+    color: #FFFFFF;
+    border-color: #F59E0B;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+/* Pasos Onboarding */
+.rk-step-card {
+    background: rgba(15, 29, 61, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.rk-step-highlight {
+    background: linear-gradient(135deg, rgba(24, 57, 149, 0.65), rgba(15, 29, 61, 0.9));
+    border-color: rgba(245, 158, 11, 0.5);
+}
+
+.rk-step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+/* CTA Final B2B */
+.rk-b2b-final-cta {
+    background: linear-gradient(135deg, #183995 0%, #0E225C 100%);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    box-shadow: 0 20px 45px rgba(10, 25, 65, 0.5);
+}

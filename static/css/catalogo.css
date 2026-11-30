@@ -1,0 +1,394 @@
+/* ==========================================================================
+   ESTILOS DE CATALOGO.HTML (Secciones 1 y 2)
+   ========================================================================== */
+.fw-extrabold { font-weight: 800; }
+.x-small { font-size: 0.78rem; }
+.letter-spacing-1 { letter-spacing: 0.6px; }
+.text-blue-soft { color: var(--rk-text-blue-soft); }
+
+.text-gradient-amber {
+    background: linear-gradient(90deg, #FBBF24 0%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   SECCIÓN 1: HERO Y BUSCADOR INTELIGENTE CON SUGERENCIAS IA
+   ========================================================================== */
+.rk-cat-hero {
+    background: radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.28) 0%, var(--rk-bg-dark) 75%);
+}
+
+.rk-cat-glow {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 520px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.rk-search-bar {
+    background-color: rgba(11, 27, 68, 0.92);
+    border: 1px solid var(--rk-border-bright);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rk-search-bar:focus-within {
+    border-color: var(--rk-amber);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+.rk-search-bar input::placeholder {
+    color: var(--rk-text-muted);
+    font-size: 0.92rem;
+}
+
+/* Caja de Sugerencias Inteligentes */
+.rk-ai-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: rgba(10, 24, 60, 0.97);
+    border: 1px solid var(--rk-border-bright);
+    backdrop-filter: blur(16px);
+}
+
+.rk-suggestion-item {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rk-suggestion-item:hover {
+    background-color: rgba(29, 78, 216, 0.25);
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+/* Píldoras de tendencias */
+.rk-trend-chip {
+    background-color: rgba(17, 38, 89, 0.65);
+    border: 1px solid var(--rk-border);
+    color: var(--rk-text-blue-soft);
+    font-size: 0.76rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.rk-trend-chip:hover {
+    border-color: var(--rk-amber);
+    color: var(--rk-amber);
+    background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* ==========================================================================
+   SECCIÓN 2: SIDEBAR DE FILTROS Y GRID DE RESULTADOS
+   ========================================================================== */
+.rk-catalog-main {
+    background-color: var(--rk-bg-section);
+}
+
+.rk-sidebar-panel,
+.rk-results-topbar {
+    background: linear-gradient(180deg, rgba(17, 38, 89, 0.78) 0%, rgba(10, 25, 58, 0.94) 100%);
+    border: 1px solid var(--rk-border);
+}
+
+.rk-check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--rk-text-blue-soft);
+    cursor: pointer;
+    padding: 3px 0;
+    transition: color 0.2s ease;
+}
+
+.rk-check-row:hover {
+    color: #FFFFFF;
+}
+
+.rk-check-row .form-check-input {
+    background-color: rgba(6, 17, 43, 0.8);
+    border-color: var(--rk-border-bright);
+    cursor: pointer;
+    margin-top: 0;
+}
+
+.rk-check-row .form-check-input:checked {
+    background-color: var(--rk-amber);
+    border-color: var(--rk-amber);
+}
+
+.rk-count-tag {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--rk-text-muted);
+    background-color: rgba(6, 17, 43, 0.6);
+    padding: 1px 7px;
+    border-radius: 50px;
+}
+
+/* Slider de Precio */
+.rk-range-slider::-webkit-slider-thumb {
+    background: var(--rk-amber);
+}
+.rk-range-slider::-moz-range-thumb {
+    background: var(--rk-amber);
+}
+
+/* Caja Switch IA Verificado */
+.rk-verified-box {
+    background-color: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.rk-amber-switch {
+    background-color: rgba(6, 17, 43, 0.9);
+    border-color: var(--rk-border-bright);
+    cursor: pointer;
+}
+
+.rk-amber-switch:checked {
+    background-color: var(--rk-amber);
+    border-color: var(--rk-amber);
+}
+
+/* Select de ordenamiento */
+.rk-sort-select {
+    background-color: rgba(6, 17, 43, 0.85);
+    border: 1px solid var(--rk-border-bright);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    width: auto;
+}
+
+.rk-sort-select:focus {
+    background-color: rgba(6, 17, 43, 0.95);
+    border-color: var(--rk-amber);
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+/* Tarjetas de Programas */
+.rk-course-card {
+    background: linear-gradient(180deg, rgba(17, 38, 89, 0.82) 0%, rgba(9, 22, 54, 0.96) 100%);
+    border: 1px solid var(--rk-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rk-course-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rk-border-bright);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5);
+}
+
+/* Tarjeta Destacada con borde ámbar (Python para Docentes) */
+.rk-course-featured {
+    border-color: rgba(245, 158, 11, 0.65);
+    box-shadow: 0 12px 32px rgba(245, 158, 11, 0.14);
+}
+
+.rk-course-media {
+    height: 145px;
+    background: linear-gradient(135deg, #06112B 0%, #17347A 100%);
+    border-bottom: 1px solid var(--rk-border);
+    overflow: hidden;
+}
+
+.rk-course-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.rk-course-card:hover .rk-course-img {
+    transform: scale(1.06);
+}
+
+.rk-course-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-inst-pill,
+.rk-rating-pill {
+    position: absolute;
+    top: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background-color: rgba(6, 17, 43, 0.85);
+    border: 1px solid var(--rk-border);
+    color: #FFFFFF;
+    backdrop-filter: blur(6px);
+}
+
+.rk-inst-pill { left: 10px; }
+.rk-rating-pill { right: 10px; }
+
+.rk-tag-soft {
+    font-size: 0.72rem;
+    color: #93C5FD;
+    background-color: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.rk-tag-amber {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #06112B;
+    background-color: var(--rk-amber);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   SECCIÓN 3: CARRUSEL DE PROGRAMAS CON MAYOR RETENCIÓN IA
+   ========================================================================== */
+.rk-retention-section {
+    background: radial-gradient(circle at 80% 30%, rgba(29, 78, 216, 0.18) 0%, var(--rk-bg-dark) 75%);
+}
+
+.rk-carousel-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(17, 38, 89, 0.75);
+    border: 1px solid var(--rk-border-bright);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.2s ease;
+}
+
+.rk-carousel-arrow:hover {
+    background-color: var(--rk-amber);
+    border-color: var(--rk-amber);
+    color: #06112B;
+}
+
+/* Ocultar barra de scroll fea manteniendo desplazamiento suave */
+.rk-retention-track {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+.rk-retention-track::-webkit-scrollbar {
+    display: none;
+}
+
+.rk-ret-card {
+    background: linear-gradient(180deg, rgba(17, 38, 89, 0.85) 0%, rgba(9, 22, 54, 0.96) 100%);
+    border: 1px solid var(--rk-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rk-ret-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rk-amber);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+}
+
+.rk-ret-media {
+    height: 125px;
+    background: linear-gradient(135deg, #06112B 0%, #17347A 100%);
+    border-bottom: 1px solid var(--rk-border);
+    overflow: hidden;
+}
+
+.rk-ret-metric-box {
+    background-color: rgba(6, 17, 43, 0.75);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.rk-skill-chip {
+    font-size: 0.7rem;
+    color: var(--rk-text-blue-soft);
+    background-color: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.28);
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+
+.rk-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(148, 163, 184, 0.35);
+    transition: all 0.25s ease;
+}
+
+.rk-dot.active {
+    width: 22px;
+    border-radius: 50px;
+    background-color: var(--rk-amber);
+}
+
+/* ==========================================================================
+   SECCIÓN 4: BANNER B2B PARA INSTITUCIONES Y DOCENTES
+   ========================================================================== */
+.rk-b2b-banner-section {
+    background-color: var(--rk-bg-section);
+}
+
+.rk-b2b-card {
+    background: linear-gradient(135deg, rgba(19, 44, 107, 0.85) 0%, rgba(9, 22, 54, 0.96) 100%);
+    border: 1px solid var(--rk-border-bright);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+}
+
+.rk-b2b-glow {
+    position: absolute;
+    bottom: -70px;
+    left: 25%;
+    width: 340px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.rk-partner-tile {
+    background-color: rgba(6, 17, 43, 0.78);
+    border: 1px solid var(--rk-border);
+    border-radius: 8px;
+    padding: 9px 6px;
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--rk-text-blue-soft);
+    letter-spacing: 0.4px;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rk-partner-tile:hover {
+    border-color: var(--rk-amber);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}

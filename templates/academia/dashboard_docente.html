@@ -1,0 +1,334 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Docente | Rakidane</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Estilos Base Workspace + Dashboard Docente -->
+    <link rel="stylesheet" href="{% static 'css/dashboard_alumno.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard_docente.css' %}">
+</head>
+<body class="rk-student-body">
+
+<div class="d-flex min-vh-100">
+
+    <!-- =====================================================================
+         SIDEBAR IZQUIERDO FIJO (NAVEGACIÓN DOCENTE)
+    ====================================================================== -->
+    <aside class="rk-sidebar d-none d-lg-flex flex-column justify-content-between p-3" id="teacherSidebar">
+        <div>
+            <!-- Marca Rakidane -->
+            <a href="{% url 'dashboard_docente' %}" class="d-flex align-items-center gap-3 text-decoration-none px-2 py-2 mb-2">
+                <div class="rk-logo-r">R</div>
+                <div>
+                    <div class="fw-bold text-dark fs-6 lh-1">Rakidane</div>
+                    <div class="rk-logo-sub">INTELIGENCIA EDUCATIVA</div>
+                </div>
+            </a>
+
+            <!-- Píldora Rol Docente -->
+            <div class="px-2 mb-4">
+                <span class="rk-role-pill">Docente</span>
+            </div>
+
+            <!-- Menú de Navegación -->
+            <nav class="nav flex-column gap-1">
+                <a class="rk-nav-item active" href="{% url 'dashboard_docente' %}">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Inicio</span>
+                </a>
+                <a class="rk-nav-item" href="#seccion-cursos-docente">
+                    <i class="bi bi-book"></i>
+                    <span>Cursos</span>
+                </a>
+                <a class="rk-nav-item d-flex justify-content-between align-items-center" href="{% url 'centro_calificacion_ia_general' %}">
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="bi bi-card-checklist"></i>
+                        <span>Calificaciones</span>
+                    </span>
+                    {% if total_tareas_calificar > 0 %}
+                        <span class="rk-badge-count">{{ total_tareas_calificar }}</span>
+                    {% endif %}
+                </a>
+                <a class="rk-nav-item" href="#seccion-agenda-alertas">
+                    <i class="bi bi-calendar3"></i>
+                    <span>Agenda</span>
+                </a>
+                <a class="rk-nav-item" href="#seccion-agenda-alertas">
+                    <i class="bi bi-people"></i>
+                    <span>Estudiantes</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Pie del Sidebar: Centro de ayuda + Perfil Real del Docente -->
+        <div class="pt-3 border-top">
+            <a href="{% url 'cursomateria_list' %}" class="rk-nav-item mb-3">
+                <i class="bi bi-question-circle"></i>
+                <span>Centro de ayuda</span>
+            </a>
+
+            <div class="dropdown">
+                <button class="btn w-100 d-flex align-items-center justify-content-between p-2 rounded-3 rk-user-card" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="d-flex align-items-center gap-2 text-start overflow-hidden">
+                        <div class="rk-avatar-circle flex-shrink-0">{{ iniciales }}</div>
+                        <div class="text-truncate">
+                            <div class="fw-bold text-dark small text-truncate">{{ nombre_completo }}</div>
+                            <div class="x-small text-secondary">Docente</div>
+                        </div>
+                    </div>
+                    <i class="bi bi-three-dots text-secondary"></i>
+                </button>
+                <ul class="dropdown-menu shadow-sm border-0 rounded-3 w-100">
+                    <li><a class="dropdown-item small" href="{% url 'cursomateria_list' %}"><i class="bi bi-sliders me-2"></i>Gestión administrativa</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item small text-danger" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL DERECHO
+    ====================================================================== -->
+    <main class="flex-grow-1 p-3 p-md-4 p-xl-5 overflow-auto">
+        <div class="container-fluid" style="max-width: 1240px;">
+
+            <!-- TOPBAR: Saludo + Buscador + Botón "+ Crear" + Notificaciones -->
+            <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileTeacherMenu">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div>
+                        <h1 class="h3 fw-bold text-dark mb-0">Buenos días, {{ primer_nombre }}</h1>
+                        <p class="x-small text-secondary mb-0">
+                            {% if acciones_prioritarias > 0 %}
+                                Tienes {{ acciones_prioritarias }} accion{{ acciones_prioritarias|pluralize:"es" }} prioritaria{{ acciones_prioritarias|pluralize }} para hoy
+                            {% else %}
+                                Panel docente actualizado &bull; {{ fecha_actual_texto }}
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Buscador + Botón + Crear + Campana + Avatar -->
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rk-search-box d-none d-md-flex align-items-center px-3 py-2 rounded-3">
+                        <i class="bi bi-search text-secondary me-2"></i>
+                        <input type="text" id="teacherQuickSearch" class="form-control border-0 bg-transparent p-0 shadow-none small" placeholder="Buscar cursos, tareas o personas">
+                        <kbd class="rk-kbd ms-2">&#8984; K</kbd>
+                    </div>
+
+                    <!-- Dropdown Botón "+ Crear" -->
+                    <div class="dropdown">
+                        <button class="btn rk-btn-cobalt px-3 py-2 fw-semibold rounded-3 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-plus-lg"></i>
+                            <span>Crear</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 p-2">
+                            <li><a class="dropdown-item small rounded-2 py-2" href="{% url 'leccionactividad_create' %}"><i class="bi bi-journal-plus text-cobalt me-2"></i>Nueva tarea / actividad</a></li>
+                            <li><a class="dropdown-item small rounded-2 py-2" href="{% url 'unidadacademica_create' %}"><i class="bi bi-folder-plus text-cobalt me-2"></i>Nueva unidad académica</a></li>
+                            <li><a class="dropdown-item small rounded-2 py-2" href="{% url 'recursomaterial_create' %}"><i class="bi bi-paperclip text-cobalt me-2"></i>Subir material de apoyo</a></li>
+                        </ul>
+                    </div>
+
+                    <a href="#seccion-agenda-alertas" class="btn btn-light rounded-circle position-relative p-2" title="Alertas y notificaciones">
+                        <i class="bi bi-bell text-secondary"></i>
+                        {% if total_alertas > 0 %}
+                            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-warning border border-light rounded-circle"></span>
+                        {% endif %}
+                    </a>
+
+                    <a href="{% url 'logout' %}" class="btn btn-light rounded-circle p-2" title="Cerrar sesión">
+                        <i class="bi bi-box-arrow-right text-danger"></i>
+                    </a>
+                    
+                    <div class="rk-avatar-circle">{{ iniciales }}</div>
+                </div>
+            </header>
+
+            <!-- FILA 1: 3 TARJETAS KPI SUPERIORES -->
+            <section class="row g-4 mb-4">
+                <!-- KPI 1: Tareas por calificar -->
+                <div class="col-md-4">
+                    <div class="rk-white-card p-4 h-100 d-flex align-items-center gap-3">
+                        <div class="rk-kpi-icon rk-kpi-amber flex-shrink-0">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+                        <div>
+                            <div class="x-small text-secondary fw-medium">Tareas por calificar</div>
+                            <div class="h2 fw-bold text-dark mb-0">{{ total_tareas_calificar }}</div>
+                            <div class="x-small fw-semibold text-warning-emphasis">
+                                {% if tareas_vencen_hoy > 0 %}
+                                    {{ tareas_vencen_hoy }} vencen hoy
+                                {% else %}
+                                    Al día con revisiones
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Grupos activos -->
+                <div class="col-md-4">
+                    <div class="rk-white-card p-4 h-100 d-flex align-items-center gap-3">
+                        <div class="rk-kpi-icon rk-kpi-blue flex-shrink-0">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div>
+                            <div class="x-small text-secondary fw-medium">Grupos activos</div>
+                            <div class="h2 fw-bold text-dark mb-0">{{ total_grupos_activos }}</div>
+                            <div class="x-small fw-semibold text-cobalt">
+                                {{ total_estudiantes }} estudiante{{ total_estudiantes|pluralize }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Asistencia media -->
+                <div class="col-md-4">
+                    <div class="rk-white-card p-4 h-100 d-flex align-items-center gap-3">
+                        <div class="rk-kpi-icon rk-kpi-green flex-shrink-0">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+                        <div>
+                            <div class="x-small text-secondary fw-medium">Asistencia media</div>
+                            <div class="h2 fw-bold text-dark mb-0">{{ asistencia_media }}</div>
+                            <div class="x-small fw-semibold text-success">
+                                {{ tendencia_asistencia }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILA 2: BANNER AZUL COBALTO - CALIFICACIÓN ASISTIDA POR IA -->
+            <section class="rk-ai-grading-banner p-4 rounded-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-4" id="banner-ia-docente">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rk-ai-spark-box flex-shrink-0">
+                        <i class="bi bi-stars fs-4 text-warning"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <h2 class="h5 fw-bold text-white mb-0">Calificación asistida por IA</h2>
+                            <span class="rk-human-review-pill">REVISIÓN HUMANA</span>
+                        </div>
+                        <p class="small text-white text-opacity-75 mb-0">
+                            {% if borradores_ia_pendientes > 0 %}
+                                Rakidane preparó {{ borradores_ia_pendientes }} borradores con evidencia de rúbrica. Ninguna nota se publica sin tu aprobación.
+                            {% else %}
+                                Cuando tus estudiantes envíen entregas, Rakidane preparará borradores con evidencia de rúbrica. Ninguna nota se publica sin tu aprobación.
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-4 ms-auto">
+                    <div class="text-end text-white">
+                        <div class="h3 fw-bold mb-0">{{ borradores_ia_pendientes }}</div>
+                        <div class="x-small text-white text-opacity-75">borradores pendientes</div>
+                    </div>
+
+                    <button type="button" class="btn rk-btn-gold fw-bold px-4 py-2 rounded-3" data-bs-toggle="modal" data-bs-target="#iaDraftsModal">
+                        <i class="bi bi-arrow-right me-1"></i> Revisar borradores
+                    </button>
+                </div>
+            </section>
+
+            <!-- FILA 3: CURSOS QUE IMPARTES -->
+            <section class="mb-4" id="seccion-cursos-docente">
+                <div class="d-flex justify-content-between align-items-end mb-3">
+                    <div>
+                        <h2 class="h5 fw-bold text-dark mb-0">Cursos que impartes</h2>
+                        <p class="x-small text-secondary mb-0">Actividad y accesos rápidos</p>
+                    </div>
+                    <a href="{% url 'cursomateria_list' %}" class="rk-link-cobalt small fw-semibold text-decoration-none">
+                        Gestionar cursos
+                    </a>
+                </div>
+
+                {% if cursos_impartidos %}
+                    <div class="row g-4" id="teacherCoursesGrid">
+                        {% for curso in cursos_impartidos %}
+                        <div class="col-md-6 col-xl-4 rk-teacher-course-col" data-search="{{ curso.nombre_materia|lower }} {{ curso.subtitulo_grupo|lower }}">
+                            <article class="rk-white-card p-4 h-100 d-flex flex-column justify-content-between rk-teacher-course-card">
+                                <div>
+                                    <!-- Fila superior: Monograma + menú 3 puntos -->
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div class="rk-subject-monogram rk-mono-{{ curso.color_clase }}">
+                                            {{ curso.inicial_materia }}
+                                        </div>
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-link text-secondary p-0" type="button" data-bs-toggle="dropdown">
+                                                <i class="bi bi-three-dots"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+                                                <li><a class="dropdown-item small" href="{% url 'tablon_curso' curso.id %}">Ver tablón del grupo</a></li>
+                                                <li><a class="dropdown-item small" href="{% url 'leccionactividad_create' %}">Asignar nueva tarea</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- Nombre y subtitulo -->
+                                    <h3 class="h5 fw-bold text-dark mb-1">{{ curso.nombre_materia }}</h3>
+                                    <p class="x-small text-secondary mb-4">{{ curso.subtitulo_grupo }}</p>
+                                </div>
+
+                                <div>
+                                    <!-- Metadatos alumnos y actividad -->
+                                    <div class="d-flex justify-content-between align-items-center x-small mb-3">
+                                        <span class="text-secondary">
+                                            <i class="bi bi-people me-1"></i> {{ curso.total_alumnos }} alumno{{ curso.total_alumnos|pluralize }}
+                                        </span>
+                                        <span class="fw-semibold text-success">{{ curso.estado_actividad }}</span>
+                                    </div>
+
+                                    <!-- Botones Abrir / Calificar -->
+                                    <div class="row g-2">
+                                        <div class="col-6">                                           
+                                            <a href="{% url 'gestion_curso' curso.id %}" class="btn rk-btn-cobalt w-100 py-2 rounded-3 small fw-semibold">
+                                                Abrir
+                                            </a>
+                                        </div>
+                                        <div class="col-6">
+                                            <a href="{% url 'leccionactividad_list' %}" class="btn btn-white border w-100 py-2 rounded-3 small fw-semibold text-dark">
+                                                Calificar
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <!-- Estado vacío si el docente aún no tiene materias asignadas -->
+                    <div class="rk-white-card p-5 text-center">
+                        <div class="rk-empty-icon mx-auto mb-3">
+                            <i class="bi bi-easel fs-2 text-cobalt"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">Aún no tienes cursos asignados</h5>
+                        <p class="small text-secondary mx-auto mb-4" style="max-width: 480px;">
+                            Cuando la coordinación académica te asigne materias o grupos en el sistema, aparecerán aquí con acceso directo a su tablón y calificaciones.
+                        </p>
+                        <a href="{% url 'cursomateria_list' %}" class="btn rk-btn-cobalt px-4 py-2 fw-semibold">
+                            Ver catálogo de materias
+                        </a>
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- FILA 4: AGENDA DE HOY + ALERTAS DE RIESGO -->
+            <section class="row g-4" id="seccion-agenda

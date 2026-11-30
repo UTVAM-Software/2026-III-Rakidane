@@ -1,0 +1,224 @@
+/* ==========================================================================
+   VARIABLES GLOBALES Y SISTEMA DE DISEÑO (Paleta Azul Profundo + Ámbar)
+   ========================================================================== */
+:root {
+    --rk-bg-dark: #06112B;          /* Fondo principal ultra oscuro */
+    --rk-bg-section: #0A193A;       /* Fondo alterno de secciones */
+    --rk-card-bg: #112659;          /* Fondo de tarjetas base */
+    --rk-card-hover: #163273;       /* Hover de tarjetas */
+    --rk-border: rgba(96, 165, 250, 0.18); /* Borde sutil azulado */
+    --rk-border-bright: rgba(96, 165, 250, 0.35);
+    
+    --rk-amber: #F59E0B;            /* Acento principal dorado/ámbar */
+    --rk-amber-hover: #D97706;      /* Hover del botón ámbar */
+    --rk-blue-accent: #3B82F6;      /* Azul brillante para badges e íconos */
+    
+    --rk-text-white: #F8FAFC;       /* Texto principal (Contraste WCAG AAA) */
+    --rk-text-muted: #94A3B8;       /* Texto secundario */
+    --rk-text-blue-soft: #CBD5E1;   /* Texto de párrafos */
+}
+
+/* Configuración Tipográfica General */
+body.rk-body {
+    background-color: var(--rk-bg-dark);
+    color: var(--rk-text-white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    padding-top: 76px; /* Compensación por el navbar fijo */
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Clases de Utilidad de Color */
+.text-amber { color: var(--rk-amber) !important; }
+.text-muted-blue { color: var(--rk-text-muted) !important; }
+.border-rk { border-color: var(--rk-border) !important; }
+
+/* ==========================================================================
+   BOTONES PERSONALIZADOS
+   ========================================================================== */
+.btn-rk-amber {
+    background-color: var(--rk-amber);
+    color: #06112B;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+}
+
+.btn-rk-amber:hover {
+    background-color: var(--rk-amber-hover);
+    color: #06112B;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+
+.btn-rk-outline {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--rk-text-white);
+    border: 1px solid var(--rk-border-bright);
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-rk-outline:hover {
+    background-color: rgba(59, 130, 246, 0.15);
+    border-color: var(--rk-blue-accent);
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   NAVBAR
+   ========================================================================== */
+.rk-navbar {
+    background-color: rgba(6, 17, 43, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rk-border);
+    padding: 0.85rem 0;
+    transition: all 0.3s ease;
+}
+
+.rk-navbar.scrolled {
+    background-color: rgba(6, 17, 43, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.rk-logo-box {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--rk-blue-accent), #1D4ED8);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 1.1rem;
+}
+
+/* Buscador en Navbar */
+.rk-nav-search {
+    position: relative;
+    width: 240px;
+}
+
+.rk-nav-search i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+}
+
+.rk-nav-search .form-control {
+    background-color: rgba(17, 38, 89, 0.6);
+    border: 1px solid var(--rk-border);
+    color: var(--rk-text-white);
+    padding-left: 34px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.rk-nav-search .form-control::placeholder {
+    color: var(--rk-text-muted);
+}
+
+.rk-nav-search .form-control:focus {
+    background-color: rgba(17, 38, 89, 0.9);
+    border-color: var(--rk-blue-accent);
+    box-shadow: none;
+    color: #FFFFFF;
+}
+
+.rk-navbar .nav-link {
+    color: var(--rk-text-blue-soft);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.rk-navbar .nav-link:hover,
+.rk-navbar .nav-link.active {
+    color: var(--rk-amber);
+}
+
+/* ==========================================================================
+   BADGES DE SECCIÓN (Píldoras superiores)
+   ========================================================================== */
+.rk-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background-color: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 50px;
+    color: #93C5FD;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.rk-footer {
+    background-color: #040B1D;
+    border-top: 1px solid var(--rk-border);
+}
+
+.rk-footer-links li {
+    margin-bottom: 0.6rem;
+}
+
+.rk-footer-links a {
+    color: var(--rk-text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s ease;
+}
+
+.rk-footer-links a:hover {
+    color: var(--rk-amber);
+}
+
+.rk-social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--rk-card-bg);
+    border: 1px solid var(--rk-border);
+    color: var(--rk-text-blue-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.rk-social-btn:hover {
+    background-color: var(--rk-amber);
+    color: #06112B;
+    border-color: var(--rk-amber);
+}
+
+.rk-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 50px;
+    color: #6EE7B7;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10B981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10B981;
+}

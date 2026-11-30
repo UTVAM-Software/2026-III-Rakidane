@@ -9,6 +9,8 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views import View
+from django.contrib.auth import get_user_model, logout, authenticate, login
+from django.contrib import messages
 
 from .models import (
     RolCuenta, EstadoMatricula, ParentescoTutor, CuentaAcceso,
@@ -16,13 +18,74 @@ from .models import (
 )
 from .forms import RegistroPublicoForm
 
+class LoginPublicoView(View):
+    template_name = 'usuarios/login_publico.html'
+
+    def get(self, request):
+        if request.user.is_authenticated:
+            return self._redirigir_por_rol(request.user)
+        return render(request, self.template_name)
+
+    def post(self, request):
+        identificador = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+        perfil_seleccionado = request.POST.get('perfil_seleccionado', '').strip().lower()
+        User = get_user_model()
+
+        user_obj = User.objects.filter(email__iexact=identificador).first()
+        username_real = user_obj.username if user_obj else identificador
+
+        user = authenticate(request, username=username_real, password=password)
+
+        if user is not None:
+            if user.is_active:
+                login(request, user)
+                return self._redirigir_por_rol(user, perfil_seleccionado)
+            messages.error(request, 'Tu cuenta se encuentra inactiva. Contacta a soporte.')
+        else:
+            messages.error(request, 'Correo/usuario o contraseña incorrectos.')
+
+        return render(request, self.template_name, {'identificador': identificador})
+
+    def _redirigir_por_rol(self, user, perfil_seleccionado=''):
+        email_user = (user.email or user.username).strip().lower()
+        cuenta = getattr(user, 'cuentaacceso', None) or \
+                 CuentaAcceso.objects.select_related('id_rol').filter(email__iexact=email_user).first()
+
+        rol_nombre = ""
+        if cuenta and cuenta.id_rol:
+            rol_nombre = cuenta.id_rol.nombre_rol.strip().lower()
+
+        # 1. Superadmin siempre va al panel técnico global (nunca a dashboard_b2b)
+        if user.is_superuser or rol_nombre == 'superadmin':
+            return redirect('dashboard')
+
+        # 2. Administrador Institucional -> Dashboard B2B
+        if rol_nombre in ['admin institucion', 'administrador institucion'] or user.groups.filter(name='Administrador_Institucion').exists():
+            return redirect('dashboard_b2b')
+
+        # 3. Docente -> Dashboard Docente
+        if rol_nombre == 'docente' or user.groups.filter(name='Docente').exists():
+            return redirect('dashboard_docente')
+
+        # 4. Alumno -> Dashboard Alumno
+        if rol_nombre == 'alumno':
+            return redirect('dashboard_alumno')
+
+        # 5. Tutor
+        if rol_nombre == 'tutor' or user.groups.filter(name='Tutor').exists():
+            return redirect('inicio')
+
+        return redirect('inicio')
+
+        return redirect('dashboard_alumno')   # Cambia a 'dashboard_alumno' cuando conectes su URL
 
 # --- LOGOUT PERSONALIZADO (Evita error 403 CSRF en GET) ---
 class CustomLogoutView(View):
     @method_decorator(csrf_exempt)
     def dispatch(self, request, *args, **kwargs):
         logout(request)
-        return redirect('login')
+        return redirect('login_publico')
 
 
 # --- REGISTRO PÚBLICO ---
@@ -183,6 +246,7 @@ class CuentaAccesoCreateView(CreateView):
                 'administrador institucion': 'Administrador_Institucion',
                 'admin': 'Administrador_Institucion',
                 'docente': 'Docente',
+                'alumno': 'Alumno',
                 'tutor': 'Tutor',
             }
 

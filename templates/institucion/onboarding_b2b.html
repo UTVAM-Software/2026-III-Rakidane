@@ -1,0 +1,560 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración y despliegue · {{ nombre_institucion }} | Rakidane</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Estilos Base Workspace + B2B + Onboarding -->
+    <link rel="stylesheet" href="{% static 'css/dashboard_alumno.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard_docente.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard_b2b.css' %}">
+    <link rel="stylesheet" href="{% static 'css/onboarding_b2b.css' %}">
+</head>
+<body class="rk-student-body">
+
+<div class="d-flex min-vh-100">
+
+    <!-- =====================================================================
+         SIDEBAR IZQUIERDO FIJO (NAVEGACIÓN INSTITUCIONAL B2B)
+    ====================================================================== -->
+    <aside class="rk-sidebar d-none d-lg-flex flex-column justify-content-between p-3">
+        <div>
+            <a href="{% url 'dashboard_b2b' %}" class="d-flex align-items-center gap-3 text-decoration-none px-2 py-2 mb-2">
+                <div class="rk-logo-r">R</div>
+                <div>
+                    <div class="fw-bold text-dark fs-6 lh-1">Rakidane</div>
+                    <div class="rk-logo-sub">INTELIGENCIA EDUCATIVA</div>
+                </div>
+            </a>
+
+            <div class="px-2 mb-4">
+                <span class="rk-role-pill">Institución</span>
+            </div>
+
+            <nav class="nav flex-column gap-1">
+                <a class="rk-nav-item" href="{% url 'dashboard_b2b' %}">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Resumen</span>
+                </a>
+                <a class="rk-nav-item" href="{% url 'analitica_institucional' %}">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Analítica</span>
+                </a>
+                <a class="rk-nav-item active" href="{% url 'onboarding_b2b' %}">
+                    <i class="bi bi-people"></i>
+                    <span>Personas</span>
+                </a>
+                <a class="rk-nav-item" href="{% url 'cursomateria_list' %}">
+                    <i class="bi bi-book"></i>
+                    <span>Cursos</span>
+                </a>
+                <a class="rk-nav-item" href="#panel-onboarding-aside">
+                    <i class="bi bi-gear"></i>
+                    <span>Configuración</span>
+                </a>
+                <a class="rk-nav-item" href="{% url 'analitica_institucional' %}#seccion-detalle-exportable">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                    <span>Informes</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-3 border-top">
+            <a href="{% url 'institucion_list' %}" class="rk-nav-item mb-3">
+                <i class="bi bi-question-circle"></i>
+                <span>Centro de ayuda</span>
+            </a>
+
+            <div class="dropdown">
+                <button class="btn w-100 d-flex align-items-center justify-content-between p-2 rounded-3 rk-user-card" type="button" data-bs-toggle="dropdown">
+                    <div class="d-flex align-items-center gap-2 text-start overflow-hidden">
+                        <div class="rk-avatar-circle flex-shrink-0">{{ iniciales_institucion }}</div>
+                        <div class="text-truncate">
+                            <div class="fw-bold text-dark small text-truncate">{{ nombre_institucion }}</div>
+                            <div class="x-small text-secondary">Institución</div>
+                        </div>
+                    </div>
+                    <i class="bi bi-three-dots text-secondary"></i>
+                </button>
+                <ul class="dropdown-menu shadow-sm border-0 rounded-3 w-100">
+                    <li><a class="dropdown-item small" href="{% url 'dashboard_b2b' %}"><i class="bi bi-grid-1x2 me-2"></i>Resumen B2B</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item small text-danger" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL DERECHO
+    ====================================================================== -->
+    <main class="flex-grow-1 p-3 p-md-4 p-xl-5 overflow-auto">
+        <div class="container-fluid" style="max-width: 1260px;">
+
+            <!-- TOPBAR -->
+            <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-3 border-bottom">
+                <div>
+                    <h1 class="h4 fw-bold text-dark mb-0">Administración y despliegue</h1>
+                    <p class="x-small text-secondary mb-0">{{ nombre_institucion }} &middot; Configuración institucional</p>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button type="button" class="btn rk-btn-cobalt rounded-3 px-3 py-2 small fw-semibold d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#modalInvitacionMasiva">
+                        <i class="bi bi-person-plus"></i>
+                        <span>Invitación masiva</span>
+                    </button>
+
+                    <a href="{% url 'dashboard_b2b' %}#seccion-riesgos-prioritarios" class="btn btn-light rounded-circle position-relative p-2" title="Notificaciones">
+                        <i class="bi bi-bell text-secondary"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-warning border border-light rounded-circle"></span>
+                    </a>
+
+                    <a href="{% url 'logout' %}" class="btn btn-light rounded-circle p-2" title="Cerrar sesión">
+                        <i class="bi bi-box-arrow-right text-danger"></i>
+                    </a>
+
+                    <div class="rk-avatar-circle">{{ iniciales_usuario }}</div>
+                </div>
+            </header>
+
+            <!-- TABS SUPERIORES: Personas | Grupos | Integraciones | Seguridad -->
+            <div class="rk-subtabs d-flex gap-4 border-bottom mb-4" role="tablist">
+                <button type="button" class="rk-subtab-btn active" data-tab="tab-personas">Personas</button>
+                <button type="button" class="rk-subtab-btn" data-tab="tab-grupos">Grupos</button>
+                <button type="button" class="rk-subtab-btn" data-tab="tab-integraciones">Integraciones</button>
+                <button type="button" class="rk-subtab-btn" data-tab="tab-seguridad">Seguridad</button>
+            </div>
+
+            <!-- =================================================================
+                 FILA 1: 4 TARJETAS KPI
+            ================================================================== -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-xl-3">
+                    <div class="rk-white-card p-3 d-flex align-items-center gap-3">
+                        <div class="rk-kpi-icon rk-kpi-blue flex-shrink-0"><i class="bi bi-people"></i></div>
+                        <div>
+                            <div class="h4 fw-bold text-dark mb-0">{{ total_personas }}</div>
+                            <div class="x-small text-secondary">Personas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <div class="rk-white-card p-3 d-flex align-items-center gap-3">
+                        <div class="rk-kpi-icon rk-kpi-amber flex-shrink-0"><i class="bi bi-mortarboard"></i></div>
+                        <div>
+                            <div class="h4 fw-bold text-dark mb-0">{{ total_docentes }}</div>
+                            <div class="x-small text-secondary">Docentes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <div class="rk-white-card p-3 d-flex align-items-center gap-3">
+                        <div class="rk-kpi-icon rk-kpi-green flex-shrink-0"><i class="bi bi-layers"></i></div>
+                        <div>
+                            <div class="h4 fw-bold text-dark mb-0">{{ total_grupos }}</div>
+                            <div class="x-small text-secondary">Grupos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <div class="rk-white-card p-3 d-flex align-items-center gap-3">
+                        <div class="rk-kpi-icon rk-kpi-blue flex-shrink-0"><i class="bi bi-check-circle"></i></div>
+                        <div>
+                            <div class="h4 fw-bold text-dark mb-0">{{ activacion_pct }}%</div>
+                            <div class="x-small text-secondary">Activación</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================================================================
+                 CUERPO PRINCIPAL: 8 COLS IZQUIERDA + 4 COLS DERECHA
+            ================================================================== -->
+            <div class="row g-4">
+
+                <!-- COLUMNA IZQUIERDA (8 COLS) -->
+                <div class="col-lg-8">
+
+                    <!-- PANEL TAB 1: PERSONAS -->
+                    <div class="rk-tab-panel" id="tab-personas">
+                        <section class="rk-white-card p-4 mb-4">
+                            <!-- Barra de búsqueda y filtros -->
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <div class="flex-grow-1 position-relative" style="min-width: 220px;">
+                                    <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary small"></i>
+                                    <input type="text" class="form-control form-control-sm rk-search-input ps-5" id="searchPersonaInput" placeholder="Buscar por nombre o correo">
+                                </div>
+
+                                <select class="form-select form-select-sm rk-filter-pill" id="filterRolSelect">
+                                    <option value="todos">Rol</option>
+                                    <option value="Docente">Docente</option>
+                                    <option value="Administración">Administración</option>
+                                    <option value="Estudiante">Estudiante</option>
+                                </select>
+
+                                <select class="form-select form-select-sm rk-filter-pill" id="filterSedeSelect">
+                                    <option value="todas">Sede</option>
+                                    {% for s in sedes %}
+                                        <option value="{{ s.nombre_sede }}">{{ s.nombre_sede }}</option>
+                                    {% endfor %}
+                                </select>
+
+                                <select class="form-select form-select-sm rk-filter-pill" id="filterEstadoSelect">
+                                    <option value="todos">Estado</option>
+                                    <option value="Activo">Activo</option>
+                                    <option value="Invitado">Invitado</option>
+                                    <option value="Suspendido">Suspendido</option>
+                                </select>
+                            </div>
+
+                            <!-- Tabla de Personas -->
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-3 rk-people-table" id="tablaPersonasB2B">
+                                    <thead>
+                                        <tr>
+                                            <th>Persona</th>
+                                            <th>Rol</th>
+                                            <th>Sede</th>
+                                            <th>Estado</th>
+                                            <th>Última actividad</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for p in personas_lista %}
+                                        <tr data-nombre="{{ p.nombre|lower }}" data-email="{{ p.email|lower }}" data-rol="{{ p.rol }}" data-sede="{{ p.sede }}" data-estado="{{ p.estado }}">
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="rk-avatar-sm flex-shrink-0">{{ p.iniciales }}</div>
+                                                    <div>
+                                                        <div class="small fw-bold text-dark lh-sm">{{ p.nombre }}</div>
+                                                        <div class="rk-axis-label">{{ p.email }}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="small text-dark">{{ p.rol }}</td>
+                                            <td class="small text-secondary">{{ p.sede }}</td>
+                                            <td>
+                                                <span class="rk-status-pill {% if p.estado == 'Activo' %}rk-st-active{% elif p.estado == 'Invitado' %}rk-st-invited{% else %}rk-st-suspended{% endif %}">
+                                                    {{ p.estado }}
+                                                </span>
+                                            </td>
+                                            <td class="x-small text-secondary">{{ p.ultima_actividad }}</td>
+                                            <td class="text-end">
+                                                <div class="dropdown">
+                                                    <button class="btn btn-sm btn-link text-secondary p-1" type="button" data-bs-toggle="dropdown">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-3 small">
+                                                        <li><button class="dropdown-item js-person-action" data-action="Invitación reenviada a {{ p.email }}">Reenviar invitación</button></li>
+                                                        <li><button class="dropdown-item js-person-action" data-action="Rol actualizado para {{ p.nombre }}">Cambiar rol</button></li>
+                                                        <li><hr class="dropdown-divider"></li>
+                                                        <li><button class="dropdown-item text-danger js-person-action" data-action="Estado modificado para {{ p.nombre }}">Suspender / Activar</button></li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="6" class="text-center text-secondary small py-4">Aún no hay personas registradas en {{ nombre_institucion }}.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Paginación inferior -->
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+                                <span class="x-small text-secondary" id="paginacionResumen">
+                                    Mostrando {{ personas_lista|length }} de {{ total_personas }}
+                                </span>
+
+                                <div class="d-flex align-items-center gap-2">
+                                    <button type="button" class="btn btn-white border rounded-3 btn-sm px-3 fw-semibold" id="btnPrevPage">Anterior</button>
+                                    <span class="rk-page-circle" id="currentPageBadge">1</span>
+                                    <button type="button" class="btn btn-white border rounded-3 btn-sm px-3 fw-semibold" id="btnNextPage">Siguiente</button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- PANEL TAB 2: GRUPOS (Oculto por defecto hasta clic en tab) -->
+                    <div class="rk-tab-panel d-none" id="tab-grupos">
+                        <section class="rk-white-card p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h2 class="h5 fw-bold text-dark mb-0">Grupos y secciones académicas</h2>
+                                    <p class="x-small text-secondary mb-0">Estructura activa en {{ nombre_institucion }}</p>
+                                </div>
+                                <a href="{% url 'gruposeccion_list' %}" class="btn btn-sm rk-btn-cobalt rounded-3 px-3">Gestionar grupos</a>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0 rk-people-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Grupo</th>
+                                            <th>Sede</th>
+                                            <th>Titular</th>
+                                            <th>Ciclo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for g in grupos_lista %}
+                                        <tr>
+                                            <td class="small fw-bold text-dark">{{ g.nombre_grupo }}</td>
+                                            <td class="small text-secondary">{{ g.id_sede.nombre_sede }}</td>
+                                            <td class="small text-secondary">{{ g.id_docente_titular|default:"Sin titular" }}</td>
+                                            <td><span class="rk-status-pill rk-st-active">{{ g.ciclo_escolar }}</span></td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr><td colspan="4" class="text-center text-secondary small py-4">No hay grupos creados aún.</td></tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- PANEL TAB 3: INTEGRACIONES (Visible siempre debajo de Personas como en wireframe, y enfocable desde tab) -->
+                    <div class="rk-tab-panel-persistent" id="tab-integraciones">
+                        <section class="rk-white-card p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h2 class="h5 fw-bold text-dark mb-0">Integraciones</h2>
+                                    <p class="x-small text-secondary mb-0">Conecta el ecosistema digital de tu institución</p>
+                                </div>
+                                <a href="{% url 'integracionsistema_list' %}" class="x-small fw-bold text-cobalt text-decoration-none">Gestionar todas</a>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="rk-integration-card p-3 rounded-3 d-flex align-items-center gap-3 h-100">
+                                        <div class="rk-kpi-icon rk-kpi-green flex-shrink-0"><i class="bi bi-grid"></i></div>
+                                        <div>
+                                            <div class="small fw-bold text-dark mb-1">Google Workspace</div>
+                                            <span class="rk-status-pill rk-st-active">Sincronizado</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="rk-integration-card p-3 rounded-3 d-flex align-items-center gap-3 h-100">
+                                        <div class="rk-kpi-icon rk-kpi-blue flex-shrink-0"><i class="bi bi-window"></i></div>
+                                        <div>
+                                            <div class="small fw-bold text-dark mb-1">Microsoft 365</div>
+                                            <button type="button" class="btn btn-sm rk-pill-btn-blue js-connect-int" data-name="Microsoft 365">Conectar</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="rk-integration-card p-3 rounded-3 d-flex align-items-center gap-3 h-100">
+                                        <div class="rk-kpi-icon rk-kpi-amber flex-shrink-0"><i class="bi bi-diagram-3"></i></div>
+                                        <div>
+                                            <div class="small fw-bold text-dark mb-1">LMS institucional</div>
+                                            <button type="button" class="btn btn-sm rk-pill-btn-amber js-connect-int" data-name="LMS institucional">Configurar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA DERECHA (4 COLS): ONBOARDING + SEGURIDAD + AGENDAR SESIÓN -->
+                <div class="col-lg-4 d-flex flex-column gap-4" id="panel-onboarding-aside">
+
+                    <!-- Tarjeta Onboarding -->
+                    <section class="rk-white-card p-4">
+                        <h2 class="h5 fw-bold text-dark mb-0">Onboarding</h2>
+                        <p class="x-small text-secondary mb-2" id="onboardingCounterText">{{ pasos_completados }} de {{ pasos_total }} pasos completados</p>
+
+                        <div class="progress mb-3" style="height: 6px; background: #E2E8F0;">
+                            <div class="progress-bar rounded-pill" id="onboardingProgressBar" style="width: {{ porcentaje_onboarding }}%; background-color: #113285;"></div>
+                        </div>
+
+                        <div class="d-flex flex-column gap-2 mb-4" id="onboardingStepsList">
+                            {% for paso in pasos_onboarding %}
+                            <div class="d-flex justify-content-between align-items-center py-1 rk-step-row" data-completado="{{ paso.completado|yesno:'1,0' }}">
+                                <div class="d-flex align-items-center gap-2">
+                                    {% if paso.completado %}
+                                        <span class="rk-step-check done"><i class="bi bi-check2"></i></span>
+                                        <span class="small fw-semibold text-dark">{{ paso.nombre }}</span>
+                                    {% else %}
+                                        <span class="rk-step-check pending"></span>
+                                        <span class="small fw-semibold text-dark">{{ paso.nombre }}</span>
+                                    {% endif %}
+                                </div>
+                                {% if paso.completado %}
+                                    <span class="rk-axis-label text-success">Completo</span>
+                                {% else %}
+                                    <span class="rk-axis-label text-warning-emphasis">Pendiente</span>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <button type="button" class="btn rk-btn-cobalt w-100 rounded-3 py-2 small fw-semibold" id="btnContinuarOnboarding">
+                            &rarr; Continuar configuración
+                        </button>
+                    </section>
+
+                    <!-- Tarjeta Seguridad y privacidad -->
+                    <section class="rk-white-card p-4" id="tab-seguridad">
+                        <h2 class="h5 fw-bold text-dark mb-0">Seguridad y privacidad</h2>
+                        <p class="x-small text-secondary mb-3">Configuración esencial</p>
+
+                        <div class="d-flex flex-column gap-2">
+                            <a href="#" class="rk-sec-item p-2 rounded-3 d-flex justify-content-between align-items-center text-decoration-none js-sec-action" data-msg="Asistente SAML / OAuth2 listo para configurar.">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rk-kpi-icon rk-kpi-blue flex-shrink-0"><i class="bi bi-key"></i></div>
+                                    <div>
+                                        <div class="small fw-bold text-dark">SSO institucional</div>
+                                        <span class="rk-status-pill rk-st-invited">Sin configurar</span>
+                                    </div>
+                                </div>
+                                <i class="bi bi-chevron-right text-secondary small"></i>
+                            </a>
+
+                            <a href="#" class="rk-sec-item p-2 rounded-3 d-flex justify-content-between align-items-center text-decoration-none js-sec-action" data-msg="Matriz de permisos institucionales verificada.">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rk-kpi-icon rk-kpi-blue flex-shrink-0"><i class="bi bi-shield-check"></i></div>
+                                    <div>
+                                        <div class="small fw-bold text-dark">Permisos por rol</div>
+                                        <span class="rk-status-pill rk-st-active">Configurado</span>
+                                    </div>
+                                </div>
+                                <i class="bi bi-chevron-right text-secondary small"></i>
+                            </a>
+
+                            <a href="#" class="rk-sec-item p-2 rounded-3 d-flex justify-content-between align-items-center text-decoration-none js-sec-action" data-msg="Política de privacidad y retención de datos revisada.">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rk-kpi-icon rk-kpi-blue flex-shrink-0"><i class="bi bi-lock"></i></div>
+                                    <div>
+                                        <div class="small fw-bold text-dark">Privacidad de datos</div>
+                                        <span class="rk-status-pill rk-st-blue">Revisar</span>
+                                    </div>
+                                </div>
+                                <i class="bi bi-chevron-right text-secondary small"></i>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Tarjeta Azul Cobalto: ¿Necesitas ayuda? -->
+                    <section class="rk-help-cobalt-card p-4 rounded-4 text-white">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="bi bi-life-preserver"></i>
+                            <span class="fw-bold small">¿Necesitas ayuda?</span>
+                        </div>
+                        <p class="x-small text-white-50 mb-3">
+                            Agenda una sesión de despliegue con tu especialista Rakidane.
+                        </p>
+                        <button type="button" class="btn rk-btn-gold w-100 rounded-3 py-2 small fw-bold" data-bs-toggle="modal" data-bs-target="#modalAgendarSesion">
+                            <i class="bi bi-calendar-event me-1"></i> Agendar sesión
+                        </button>
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+<!-- MODAL: INVITACIÓN MASIVA -->
+<div class="modal fade" id="modalInvitacionMasiva" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4 p-2">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold text-dark">Invitación masiva · {{ nombre_institucion }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body small">
+                <label class="form-label fw-semibold text-dark">Correos institucionales (separados por coma o salto de línea)</label>
+                <textarea class="form-control mb-3" rows="4" id="bulkEmailsInput" placeholder="docente1@{{ dominio_institucion }}, alumno1@{{ dominio_institucion }}"></textarea>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label fw-semibold text-dark">Rol inicial</label>
+                        <select class="form-select form-select-sm" id="bulkRoleInput">
+                            <option value="Docente">Docente</option>
+                            <option value="Estudiante">Estudiante</option>
+                            <option value="Administración">Administración</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-semibold text-dark">Sede asignada</label>
+                        <select class="form-select form-select-sm" id="bulkSedeInput">
+                            {% for s in sedes %}
+                                <option value="{{ s.nombre_sede }}">{{ s.nombre_sede }}</option>
+                            {% empty %}
+                                <option value="Sede Central">Sede Central</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn rk-btn-cobalt btn-sm px-3" id="btnEnviarInvitaciones" data-bs-dismiss="modal">Enviar invitaciones</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: AGENDAR SESIÓN -->
+<div class="modal fade" id="modalAgendarSesion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4 p-2">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold text-dark">Agendar sesión de despliegue</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body small text-secondary">
+                Selecciona una fecha y horario para recibir acompañamiento técnico de nuestro equipo de implementación B2B.
+                <input type="date" class="form-control mt-3 mb-2">
+                <select class="form-select">
+                    <option>10:00 AM · Configuración SSO y Directorio</option>
+                    <option>12:30 PM · Importación masiva de alumnos y grupos</option>
+                    <option>04:00 PM · Capacitación a coordinadores académicos</option>
+                </select>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn rk-btn-gold btn-sm fw-bold px-3" id="btnConfirmarSesion" data-bs-dismiss="modal">Confirmar cita</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast de Feedback -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="onboardingToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert">
+        <div class="d-flex">
+            <div class="toast-body small" id="onboardingToastMsg">Cambios guardados.</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/onboarding_b2b.js' %}"></script>
+</body>
+</html>

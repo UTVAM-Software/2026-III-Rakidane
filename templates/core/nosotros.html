@@ -1,0 +1,466 @@
+{% extends 'base_publico.html' %}
+{% load static %}
+
+{% block title %}Nosotros | RakidanelA — El puente inteligente en educación{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/nosotros.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- CONTENEDOR CON FONDO DE CUADRÍCULA ARQUITECTÓNICA (Propia de Nosotros.html) -->
+<div class="rk-grid-canvas">
+
+    <!-- =====================================================================
+         SECCIÓN 1: HERO NOSOTROS (Propuesta de valor + Red de Nodos Interactivos)
+    ====================================================================== -->
+    <section class="rk-about-hero py-5 position-relative">
+        <div class="container py-lg-4">
+            <div class="row align-items-center g-5">
+                
+                <!-- COLUMNA IZQUIERDA: Copywriting -->
+                <div class="col-lg-6">
+                    <div class="rk-pill-badge mb-3">
+                        <i class="bi bi-diagram-2-fill text-amber"></i>
+                        <span>Nuestra Misión</span>
+                    </div>
+
+                    <h1 class="display-4 fw-extrabold text-white lh-sm mb-3">
+                        El puente inteligente que une el talento con la <span class="text-gradient-amber">enseñanza de excelencia</span>
+                    </h1>
+
+                    <p class="lead text-muted-blue mb-4">
+                        Somos un ecosistema educativo híbrido que elimina las brechas entre el aprendizaje autónomo y la rigorosidad académica institucional, potenciando cada paso con Inteligencia Artificial ética.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#pilares" class="btn btn-rk-amber btn-lg px-4 fw-bold">
+                            Explorar Catálogo
+                        </a>
+                        <a href="#etica-ia" class="btn btn-rk-outline btn-lg px-4 fw-semibold">
+                            Conocer nuestra IA ética
+                        </a>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: Visualizador de Nodos Interconectados (Con espacio opcional para imagen/video) -->
+                <div class="col-lg-6">
+                    <div class="rk-nodes-container p-4 rounded-4 position-relative">
+                        <!-- ESPACIO OPCIONAL PARA VIDEO/IMAGEN INSTITUCIONAL:
+                             Si deseas reemplazar el diagrama animado de nodos por un video o foto,
+                             inserta aquí tu etiqueta <img src="TU_URL" class="w-100 h-100 object-fit-cover rounded-3"> -->
+                        
+                        <!-- Líneas SVG conectoras entre nodos -->
+                        <svg class="rk-nodes-svg" viewBox="0 0 400 280" preserveAspectRatio="none">
+                            <line x1="110" y1="80" x2="290" y2="80" class="rk-node-line" />
+                            <line x1="110" y1="80" x2="200" y2="200" class="rk-node-line" />
+                            <line x1="290" y1="80" x2="200" y2="200" class="rk-node-line" />
+                            <circle cx="200" cy="140" r="95" class="rk-orbit-circle" />
+                        </svg>
+
+                        <!-- Nodo 1: Talento / Estudiantes (Ámbar) -->
+                        <div class="rk-node-item rk-node-1" data-bs-toggle="tooltip" title="Estudiantes con rutas adaptativas">
+                            <div class="rk-node-circle bg-amber text-dark">
+                                <i class="bi bi-mortarboard-fill"></i>
+                            </div>
+                            <span class="rk-node-label">Estudiantes</span>
+                        </div>
+
+                        <!-- Nodo 2: Instituciones & Docentes (Azul) -->
+                        <div class="rk-node-item rk-node-2" data-bs-toggle="tooltip" title="Docentes e Instituciones validadas">
+                            <div class="rk-node-circle bg-blue-node text-white">
+                                <i class="bi bi-bank2"></i>
+                            </div>
+                            <span class="rk-node-label">Instituciones</span>
+                        </div>
+
+                        <!-- Nodo 3: Núcleo IA Ética (Ámbar Central Inferior) -->
+                        <div class="rk-node-item rk-node-3" data-bs-toggle="tooltip" title="Motor de Analítica e IA Supervisada">
+                            <div class="rk-node-circle bg-amber text-dark rk-pulse-amber">
+                                <i class="bi bi-cpu-fill"></i>
+                            </div>
+                            <span class="rk-node-label text-amber">Núcleo IA Ética</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 2: REINVENTANDO EL ACCESO A LA EDUCACIÓN DE CALIDAD (3 Etapas)
+    ====================================================================== -->
+    <section class="py-5 border-top border-rk" id="evolucion">
+        <div class="container py-lg-4">
+            
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+                <div class="rk-pill-badge mb-3">
+                    <i class="bi bi-arrow-repeat text-amber"></i>
+                    <span>Evolución Educativa</span>
+                </div>
+                <h2 class="display-6 fw-bold text-white mb-3">
+                    Reinventando el acceso a la educación de calidad
+                </h2>
+                <p class="text-muted-blue mb-0">
+                    Superamos las limitaciones de los sistemas rígidos para ofrecer una experiencia donde la tecnología se adapta a las personas.
+                </p>
+            </div>
+
+            <!-- Grid de 3 Tarjetas Evolutivas (Igual al wireframe) -->
+            <div class="row g-4">
+                
+                <!-- Etapa 1: Modelo Tradicional -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="rk-evo-card h-100 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="rk-evo-icon-muted mb-3">
+                                <i class="bi bi-book"></i>
+                            </div>
+                            <h5 class="text-white fw-bold mb-2">Modelo Tradicional</h5>
+                            <p class="small text-muted-blue mb-4">
+                                Ritmos estandarizados donde todos avanzan igual sin importar sus fortalezas previas o áreas que requieren refuerzo.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top border-rk">
+                            <span class="x-small text-muted-blue fw-semibold">
+                                <i class="bi bi-x-circle me-1"></i> Sin personalización
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 2: El Desafío Digital -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="rk-evo-card h-100 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="rk-evo-icon-blue mb-3">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <h5 class="text-white fw-bold mb-2">El Desafío Digital</h5>
+                            <p class="small text-muted-blue mb-4">
+                                Plataformas saturadas de videos pasivos, alta tasa de abandono y sobrecarga administrativa para los docentes.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top border-rk">
+                            <span class="x-small text-info fw-semibold">
+                                <i class="bi bi-exclamation-triangle me-1"></i> Baja retención escolar
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 3: La Era RakidanelA IA (Destacada con borde ámbar) -->
+                <div class="col-lg-4 col-md-12">
+                    <div class="rk-evo-card rk-evo-featured h-100 p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="rk-evo-icon-amber">
+                                    <i class="bi bi-stars"></i>
+                                </div>
+                                <span class="badge bg-amber text-dark fw-bold">Nuevo Estándar</span>
+                            </div>
+                            <h5 class="text-white fw-bold mb-2">La Era RakidanelA IA</h5>
+                            <p class="small text-blue-soft mb-4">
+                                Aprendizaje adaptativo activo, rúbricas asistidas con supervisión humana y credenciales verificables por QR.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-top border-rk">
+                            <span class="x-small text-amber fw-bold">
+                                <i class="bi bi-check-circle-fill me-1"></i> Ecosistema Híbrido Inteligente
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AQUÍ AGREGAREMOS LAS SECCIONES 3, 4 Y 5 DE NOSOTROS.HTML -->
+
+    <!-- =====================================================================
+         SECCIÓN 3: LA TECNOLOGÍA AL SERVICIO DE LA COMUNIDAD EDUCATIVA (3 Pilares)
+    ====================================================================== -->
+    <section class="py-5 border-top border-rk" id="pilares">
+        <div class="container py-lg-4">
+            
+            <!-- Cabecera centrada -->
+            <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+                <div class="rk-pill-badge mb-3">
+                    <i class="bi bi-cpu text-amber"></i>
+                    <span>Nuestros Pilares</span>
+                </div>
+                <h2 class="display-6 fw-bold text-white mb-3">
+                    La tecnología al servicio de la comunidad educativa
+                </h2>
+                <p class="text-muted-blue mb-0">
+                    Diseñamos cada módulo pensando en la experiencia real dentro y fuera del aula, conectando personas con herramientas confiables.
+                </p>
+            </div>
+
+            <!-- Grid de 3 Tarjetas con Espacio para Imagen -->
+            <div class="row g-4">
+                
+                <!-- Pilar 1: Conexión Directa -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="rk-pillar-card h-100 d-flex flex-column">
+                        <!-- ESPACIO PARA TU IMAGEN: Reemplaza la URL dentro de src="" -->
+                        <div class="rk-pillar-media position-relative">
+                            <img src="" alt="Conexión Directa" class="rk-pillar-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                            <div class="rk-pillar-placeholder">
+                                <i class="bi bi-people-fill fs-1 text-amber"></i>
+                                <span class="x-small text-muted-blue mt-1">URL Imagen Colaboración</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 flex-grow-1">
+                            <h5 class="text-white fw-bold mb-2">Conexión Directa</h5>
+                            <p class="small text-muted-blue mb-0 lh-relaxed">
+                                Comunica a estudiantes con docentes independientes e instituciones verificadas en un entorno colaborativo libre de distracciones.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Analítica Objetiva -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="rk-pillar-card h-100 d-flex flex-column">
+                        <!-- ESPACIO PARA TU IMAGEN: Reemplaza la URL dentro de src="" -->
+                        <div class="rk-pillar-media position-relative">
+                            <img src="" alt="Analítica Objetiva" class="rk-pillar-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                            <div class="rk-pillar-placeholder">
+                                <i class="bi bi-graph-up-arrow fs-1 text-info"></i>
+                                <span class="x-small text-muted-blue mt-1">URL Imagen Dashboard</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 flex-grow-1">
+                            <h5 class="text-white fw-bold mb-2">Analítica Objetiva</h5>
+                            <p class="small text-muted-blue mb-0 lh-relaxed">
+                                Tableros de seguimiento académico en tiempo real que detectan oportunidades de mejora antes de que ocurra la deserción escolar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: Respaldo y Credenciales QR -->
+                <div class="col-lg-4 col-md-12">
+                    <div class="rk-pillar-card h-100 d-flex flex-column">
+                        <!-- ESPACIO PARA TU IMAGEN: Reemplaza la URL dentro de src="" -->
+                        <div class="rk-pillar-media position-relative">
+                            <img src="" alt="Respaldo y Credenciales QR" class="rk-pillar-img d-none" onload="this.classList.remove('d-none'); this.nextElementSibling.classList.add('d-none');">
+                            <div class="rk-pillar-placeholder">
+                                <i class="bi bi-qr-code fs-1 text-amber"></i>
+                                <span class="x-small text-muted-blue mt-1">URL Imagen Certificado</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 flex-grow-1">
+                            <h5 class="text-white fw-bold mb-2">Respaldo y Credenciales QR</h5>
+                            <p class="small text-muted-blue mb-0 lh-relaxed">
+                                Certificados digitales con código QR único y auditoría criptográfica para validar cada competencia adquirida.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 4: IMPACTO VERIFICADO POR IA + MANIFIESTO DE IA TRANSPARENTE
+    ====================================================================== -->
+    <section class="py-5 border-top border-rk" id="etica-ia">
+        <div class="container py-lg-4">
+            
+            <!-- Bloque 4A: Panel "Impacto verificado por IA" (4 Métricas en tarjeta glass) -->
+            <div class="rk-impact-box p-4 p-md-5 rounded-4 mb-5">
+                <div class="text-center mb-4">
+                    <h3 class="h4 fw-bold text-white mb-1">Impacto verificado por IA</h3>
+                    <p class="x-small text-muted-blue mb-0">Métricas auditadas en tiempo real dentro de nuestro ecosistema académico</p>
+                </div>
+
+                <div class="row g-3 text-center">
+                    <!-- Métrica 1 -->
+                    <div class="col-6 col-lg-3">
+                        <div class="rk-metric-tile p-3 p-md-4 rounded-3 h-100">
+                            <div class="display-6 fw-extrabold text-amber mb-1 rk-about-counter" data-target="50" data-suffix="K+">0</div>
+                            <div class="x-small text-blue-soft fw-medium">Estudiantes Conectados</div>
+                        </div>
+                    </div>
+
+                    <!-- Métrica 2 -->
+                    <div class="col-6 col-lg-3">
+                        <div class="rk-metric-tile p-3 p-md-4 rounded-3 h-100">
+                            <div class="display-6 fw-extrabold text-info mb-1 rk-about-counter" data-target="200" data-suffix="+">0</div>
+                            <div class="x-small text-blue-soft fw-medium">Instituciones y Docentes Validados</div>
+                        </div>
+                    </div>
+
+                    <!-- Métrica 3 -->
+                    <div class="col-6 col-lg-3">
+                        <div class="rk-metric-tile p-3 p-md-4 rounded-3 h-100">
+                            <div class="display-6 fw-extrabold text-amber mb-1 rk-about-counter" data-target="98" data-suffix="%">0</div>
+                            <div class="x-small text-blue-soft fw-medium">Tasa de Retención Académica</div>
+                        </div>
+                    </div>
+
+                    <!-- Métrica 4 -->
+                    <div class="col-6 col-lg-3">
+                        <div class="rk-metric-tile p-3 p-md-4 rounded-3 h-100">
+                            <div class="display-6 fw-extrabold text-info mb-1 rk-about-counter" data-target="100" data-suffix="%">0</div>
+                            <div class="x-small text-blue-soft fw-medium">Transparencia y Supervisión IA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloque 4B: Banner Horizontal "IA Transparente: Potenciamos al Maestro..." -->
+            <div class="rk-ethics-banner p-4 p-md-5 rounded-4">
+                <div class="row align-items-center g-4">
+                    
+                    <!-- Columna Izquierda: Grupo de Avatares del Consejo Académico y Docente -->
+                    <div class="col-lg-4 text-center text-lg-start">
+                        <div class="d-inline-flex align-items-center rk-avatar-stack mb-2">
+                            <!-- ESPACIO PARA FOTOS DE AVATARES: Si tienes URLs, reemplaza cada <div class="rk-stack-item"> por <img src="TU_URL" class="rk-stack-img"> -->
+                            <div class="rk-stack-item" title="Dra. Elena Torres - Pedagogía"><i class="bi bi-person-fill"></i></div>
+                            <div class="rk-stack-item" title="Mtro. Carlos Mendoza - Evaluación"><i class="bi bi-person-workspace"></i></div>
+                            <div class="rk-stack-item" title="Ing. Sofía Ruiz - Ética de Datos"><i class="bi bi-shield-check"></i></div>
+                            <div class="rk-stack-item" title="Dr. Luis Gómez - Rectoría B2B"><i class="bi bi-mortarboard-fill"></i></div>
+                            <div class="rk-stack-item rk-stack-more">+200</div>
+                        </div>
+                        <div class="x-small text-muted-blue">
+                            Comité de Supervisión Docente & Ética IA
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Manifiesto y Botones -->
+                    <div class="col-lg-8">
+                        <h3 class="h4 fw-bold text-white mb-2">
+                            IA Transparente: Potenciamos al Maestro, no lo Reemplazamos
+                        </h3>
+                        <p class="small text-blue-soft mb-4 lh-relaxed">
+                            Nuestros algoritmos asisten en la estructuración de rúbricas y detección de rezago, pero cada calificación final, retroalimentación y decisión pedagógica pertenece exclusivamente al docente.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#" class="btn btn-rk-amber px-4 fw-bold">
+                                Leer Manifiesto Ético
+                            </a>
+                            <a href="#" class="btn btn-rk-outline px-4 fw-semibold">
+                                Explorar Oferta Educativa
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 5: RESUMEN DE NAVEGACIÓN Y BANNER CTA FINAL
+    ====================================================================== -->
+    <section class="rk-about-cta-wrapper py-5 border-top border-rk position-relative" id="unete">
+        <div class="container py-lg-4">
+            
+            <!-- Sub-barra superior de enlaces rápidos (tal como muestra el wireframe) -->
+            <div class="row g-4 pb-5 mb-4 border-bottom border-rk align-items-start">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="rk-brand-icon d-inline-flex align-items-center justify-content-center rounded-2 bg-amber text-dark fw-bold" style="width: 30px; height: 30px;">
+                            <i class="bi bi-cpu-fill"></i>
+                        </span>
+                        <span class="fw-bold text-white fs-5">Rakidanel<span class="text-amber">A</span></span>
+                    </div>
+                    <p class="small text-muted-blue mb-0" style="max-width: 380px;">
+                        Plataforma educativa híbrida de nueva generación con rutas adaptativas e inteligencia artificial supervisada por docentes.
+                    </p>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
+                    <h6 class="text-white fw-bold x-small text-uppercase mb-3">Plataforma</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 x-small mb-0">
+                        <li><a href="{% url 'inicio' %}" class="rk-quick-link">Inicio</a></li>
+                        <li><a href="#pilares" class="rk-quick-link">Pilares IA</a></li>
+                        <li><a href="#etica-ia" class="rk-quick-link">Manifiesto Ético</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                    <h6 class="text-white fw-bold x-small text-uppercase mb-3">Comunidad</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 x-small mb-0">
+                        <li><a href="#" class="rk-quick-link">Para Estudiantes</a></li>
+                        <li><a href="#" class="rk-quick-link">Para Docentes</a></li>
+                        <li><a href="#" class="rk-quick-link">Instituciones B2B</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-4 col-lg-2">
+                    <h6 class="text-white fw-bold x-small text-uppercase mb-3">Legal & Ética</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 x-small mb-0">
+                        <li><a href="#" class="rk-quick-link">Privacidad de Datos</a></li>
+                        <li><a href="#" class="rk-quick-link">Validación QR</a></li>
+                        <li><a href="#" class="rk-quick-link">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Gran Tarjeta Azul Real del CTA Principal -->
+            <div class="rk-royal-cta-box p-4 p-md-5 rounded-4 text-center position-relative overflow-hidden">
+                <div class="rk-royal-glow"></div>
+
+                <div class="position-relative z-1 mx-auto" style="max-width: 720px;">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-amber text-dark fw-bold x-small mb-3 shadow-sm">
+                        <i class="bi bi-stars"></i>
+                        <span>Transforma tu experiencia hoy</span>
+                    </div>
+
+                    <h2 class="display-5 fw-extrabold text-white mb-3">
+                        ¿Listo para transformar tu experiencia educativa?
+                    </h2>
+
+                    <p class="text-blue-soft mb-4 mx-auto" style="max-width: 580px;">
+                        Únete a miles de estudiantes, docentes e instituciones que ya construyen un aprendizaje más humano, transparente y medible.
+                    </p>
+
+                    <!-- Formulario Interactivo -->
+                    <form class="mx-auto mb-3" id="aboutCtaForm" style="max-width: 540px;" novalidate>
+                        {% csrf_token %}
+                        <div class="rk-about-input-group d-flex flex-column flex-sm-row align-items-stretch gap-2 p-2 rounded-3">
+                            <div class="d-flex align-items-center flex-grow-1 px-3 py-2 py-sm-0">
+                                <i class="bi bi-envelope text-muted-blue me-2"></i>
+                                <input 
+                                    type="email" 
+                                    class="form-control border-0 bg-transparent text-white shadow-none p-0" 
+                                    id="aboutEmailInput" 
+                                    placeholder="Ingresa tu correo electrónico..." 
+                                    required
+                                    aria-label="Correo electrónico">
+                            </div>
+                            <button type="submit" class="btn btn-rk-amber px-4 py-2 fw-bold text-nowrap" id="aboutSubmitBtn">
+                                Comenzar Ahora <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Mensaje de validación JS -->
+                    <div id="aboutFeedbackMsg" class="small fw-medium mb-2 d-none"></div>
+
+                    <div class="x-small text-blue-soft opacity-75">
+                        Acceso gratuito para estudiantes y docentes • Sin compromisos
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/nosotros.js' %}"></script>
+{% endblock %}

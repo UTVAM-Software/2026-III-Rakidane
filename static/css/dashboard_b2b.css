@@ -1,0 +1,134 @@
+/* ==========================================================================
+   ESTILOS: 08 | DASHBOARD INSTITUCIONAL B2B (Rakidane Workspace)
+   ========================================================================== */
+
+.rk-kpi-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 1199px) {
+    .rk-kpi-grid-5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .rk-kpi-grid-5 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}
+
+.rk-kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.rk-kpi-blue { background: #EEF2FF; color: #113285; }
+.rk-kpi-amber { background: #FEF3C7; color: #D97706; }
+.rk-kpi-green { background: #DCFCE7; color: #15803D; }
+.rk-kpi-red { background: #FEE2E2; color: #DC2626; }
+
+/* Gráfica de barras Uso de IA */
+.rk-bar-fill {
+    background: #1B3B96;
+    min-height: 18px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.rk-bar-fill:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+}
+
+.rk-bar-gold {
+    background: #E2A93B !important;
+}
+
+.rk-growth-pill {
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+/* Ranking de cursos */
+.divide-y > *:not(:first-child) {
+    border-top: 1px solid #F1F5F9;
+}
+
+.rk-rank-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-rank-gold {
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+.rk-delta-pill {
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+/* Riesgos prioritarios */
+.rk-risk-row {
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+    transition: background-color 0.15s ease;
+}
+
+.rk-risk-row:hover {
+    background: #F1F5F9;
+}
+
+.rk-risk-count {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rk-risk-high { background: #FEE2E2; color: #DC2626; }
+.rk-risk-mid { background: #FEF3C7; color: #D97706; }
+.rk-risk-low { background: #EEF2FF; color: #113285; }
+
+/* Actividad reciente */
+.rk-activity-tile {
+    background: #F8FAFC;
+    border: 1px solid #F1F5F9;
+}
+
+.rk-tile-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
