@@ -31,6 +31,9 @@ class CuentaAccesoCreateForm(forms.ModelForm):
         email = self.cleaned_data["email"].strip().lower()
         if CuentaAcceso.objects.filter(email__iexact=email).exists():
             raise ValidationError("Ya existe una cuenta de acceso con este correo.")
+        User = get_user_model()
+        if User.objects.filter(username__iexact=email).exclude(email__iexact=email).exists():
+            raise ValidationError("El correo ya está ocupado como nombre de usuario por otra cuenta.")
         return email
 
     def clean_password(self):
@@ -83,9 +86,13 @@ class CuentaAccesoUpdateForm(forms.ModelForm):
 
         User = get_user_model()
         old_email = self.instance.email
-        user_exists = User.objects.filter(email__iexact=email).exists()
+        user_exists = (
+            User.objects.filter(email__iexact=email).exists()
+            or User.objects.filter(username__iexact=email).exists()
+        )
         if not user_exists and old_email:
             user_exists = User.objects.filter(email__iexact=old_email).exists()
+                or User.objects.filter(username__iexact=old_email).exists()
         if not user_exists and not password:
             self.add_error(
                 "password",
