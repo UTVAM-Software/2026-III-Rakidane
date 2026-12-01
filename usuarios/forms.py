@@ -91,8 +91,10 @@ class CuentaAccesoUpdateForm(forms.ModelForm):
             or User.objects.filter(username__iexact=email).exists()
         )
         if not user_exists and old_email:
-            user_exists = User.objects.filter(email__iexact=old_email).exists()
+            user_exists = (
+                User.objects.filter(email__iexact=old_email).exists()
                 or User.objects.filter(username__iexact=old_email).exists()
+            )
         if not user_exists and not password:
             self.add_error(
                 "password",
