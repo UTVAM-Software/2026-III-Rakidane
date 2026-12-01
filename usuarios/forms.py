@@ -86,15 +86,20 @@ class CuentaAccesoUpdateForm(forms.ModelForm):
 
         User = get_user_model()
         old_email = self.instance.email
-        user_exists = (
-            User.objects.filter(email__iexact=email).exists()
-            or User.objects.filter(username__iexact=email).exists()
+        old_user = (
+            User.objects.filter(email__iexact=old_email).first()
+            or User.objects.filter(username__iexact=old_email).first()
         )
-        if not user_exists and old_email:
-            user_exists = (
-                User.objects.filter(email__iexact=old_email).exists()
-                or User.objects.filter(username__iexact=old_email).exists()
-            )
+        new_user = (
+            User.objects.filter(email__iexact=email).first()
+            or User.objects.filter(username__iexact=email).first()
+        )
+
+        if old_user and new_user and old_user.pk != new_user.pk:
+            self.add_error("email", "El nuevo correo ya pertenece a otro usuario.")
+            return cleaned_data
+
+        user_exists = old_user is not None or new_user is not None
         if not user_exists and not password:
             self.add_error(
                 "password",
