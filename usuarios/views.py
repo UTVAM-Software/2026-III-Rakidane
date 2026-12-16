@@ -11,12 +11,14 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views import View
 from django.contrib.auth import get_user_model, logout, authenticate, login
 from django.contrib import messages
+from django.core.exceptions import ValidationError
+from django.db import transaction
 
 from .models import (
     RolCuenta, EstadoMatricula, ParentescoTutor, CuentaAcceso,
     Docente, Alumno, TutorPadre, SupervisionTutor
 )
-from .forms import RegistroPublicoForm
+from .forms import RegistroPublicoForm, CuentaAccesoCreateForm, CuentaAccesoUpdateForm
 
 class LoginPublicoView(View):
     template_name = 'usuarios/login_publico.html'
@@ -188,6 +190,78 @@ class ParentescoTutorDeleteView(DeleteView):
 
 
 # --- CUENTA ACCESO ---
+def _sincronizar_usuario_cuenta(cuenta, password=None, correo_anterior=None):
+    """
+    Garantiza que cada cuenta de acceso tenga un usuario autenticable en Django.
+    La contraseña nunca se almacena en cuenta_acceso; Django la procesa con set_password.
+    """
+    User = get_user_model()
+    email = cuenta.email.strip().lower()
+
+    user_obj = User.objects.filter(email__iexact=email).first()
+    if not user_obj:
+        user_obj = User.objects.filter(username__iexact=email).first()
+
+    if not user_obj and correo_anterior:
+        user_obj = User.objects.filter(email__iexact=correo_anterior).first()
+
+    if user_obj is None:
+        if not password:
+            raise ValidationError({
+                "password": "Debes establecer una contraseña para crear el usuario de acceso."
+            })
+        user_obj = User.objects.create_user(
+            username=email,
+            email=email,
+            password=password,
+        )
+    else:
+        # Si se cambió el correo, conservar el usuario existente y actualizar su identificador.
+        if correo_anterior and user_obj.email and user_obj.email.lower() == correo_anterior.lower():
+            user_obj.email = email
+            if user_obj.username.lower() == correo_anterior.lower():
+                user_obj.username = email
+        elif not user_obj.email:
+            user_obj.email = email
+
+        # Solo se modifica la contraseña cuando el administrador escribió una nueva.
+        if password:
+            user_obj.set_password(password)
+
+    user_obj.is_active = cuenta.esta_activo
+
+    nombre_rol = cuenta.id_rol.nombre_rol.strip().lower() if cuenta.id_rol else ""
+    mapa_roles = {
+        "superadmin": "Administrador_Institucion",
+        "super admin": "Administrador_Institucion",
+        "admin institucion": "Administrador_Institucion",
+        "administrador institucion": "Administrador_Institucion",
+        "admin": "Administrador_Institucion",
+        "docente": "Docente",
+        "alumno": "Alumno",
+        "tutor": "Tutor",
+    }
+
+    nombre_grupo = mapa_roles.get(nombre_rol)
+    user_obj.groups.clear()
+    if nombre_grupo:
+        grupo, _ = Group.objects.get_or_create(name=nombre_grupo)
+        user_obj.groups.add(grupo)
+
+    if nombre_rol in ("superadmin", "super admin"):
+        user_obj.is_staff = True
+        user_obj.is_superuser = True
+    elif nombre_grupo == "Administrador_Institucion":
+        user_obj.is_staff = True
+        user_obj.is_superuser = False
+    else:
+        user_obj.is_staff = False
+        user_obj.is_superuser = False
+
+    user_obj.save()
+    return user_obj
+
+
 @method_decorator(never_cache, name='dispatch')
 class CuentaAccesoListView(ListView):
     model = CuentaAcceso
@@ -207,153 +281,69 @@ class CuentaAccesoDetailView(DetailView):
 @method_decorator(never_cache, name='dispatch')
 class CuentaAccesoCreateView(CreateView):
     model = CuentaAcceso
-    fields = ['email', 'id_rol', 'proveedor_sso', 'esta_activo']
+    form_class = CuentaAccesoCreateForm
     template_name = 'usuarios/Cuenta_acceso/nuevo_cuentaacceso.html'
 
     def get_success_url(self):
         return f'/usuarios/cuentas/?t={int(time.time())}'
 
     def form_valid(self, form):
-        response = super().form_valid(form)
-        cuenta = form.instance
-        self._sincronizar_estado_y_rol(cuenta)
-        return response
-
-    def _sincronizar_estado_y_rol(self, cuenta):
-        User = get_user_model()
-        email_clean = cuenta.email.strip().lower()
-
-        user_obj = getattr(cuenta, 'usuario', None)
-        if not user_obj:
-            user_obj = User.objects.filter(email__iexact=email_clean).first() or \
-                       User.objects.filter(username__iexact=email_clean).first()
-
-        if user_obj:
-            user_obj.is_active = cuenta.esta_activo
-            
-            nombre_rol = ""
-            if hasattr(cuenta.id_rol, 'nombre_rol'):
-                nombre_rol = cuenta.id_rol.nombre_rol
-            elif cuenta.id_rol:
-                nombre_rol = str(cuenta.id_rol)
-
-            nombre_rol_clean = nombre_rol.lower().strip()
-
-            mapa_roles = {
-                'superadmin': 'Administrador_Institucion',
-                'super admin': 'Administrador_Institucion',
-                'admin institucion': 'Administrador_Institucion',
-                'administrador institucion': 'Administrador_Institucion',
-                'admin': 'Administrador_Institucion',
-                'docente': 'Docente',
-                'alumno': 'Alumno',
-                'tutor': 'Tutor',
-            }
-
-            nombre_grupo = mapa_roles.get(nombre_rol_clean)
-            user_obj.groups.clear()
-            
-            if nombre_grupo:
-                grupo, _ = Group.objects.get_or_create(name=nombre_grupo)
-                user_obj.groups.add(grupo)
-
-            # Lógica para Superadmin y Staff
-            if 'superadmin' in nombre_rol_clean or 'super admin' in nombre_rol_clean:
-                user_obj.is_staff = True
-                user_obj.is_superuser = True
-            elif nombre_grupo == 'Administrador_Institucion':
-                user_obj.is_staff = True
-                user_obj.is_superuser = False
-            else:
-                user_obj.is_staff = False
-                user_obj.is_superuser = False
-
-            user_obj.save()
+        with transaction.atomic():
+            cuenta = form.save(commit=False)
+            cuenta.email = cuenta.email.strip().lower()
+            cuenta.proveedor_sso = "email"
+            cuenta.save()
+            _sincronizar_usuario_cuenta(
+                cuenta,
+                password=form.cleaned_data["password"],
+            )
+            self.object = cuenta
+        messages.success(self.request, "La cuenta y el usuario de acceso se crearon correctamente.")
+        return redirect(self.get_success_url())
 
 
 @method_decorator(never_cache, name='dispatch')
 class CuentaAccesoUpdateView(UpdateView):
     model = CuentaAcceso
-    fields = ['email', 'id_rol', 'proveedor_sso', 'esta_activo']
+    form_class = CuentaAccesoUpdateForm
     template_name = 'usuarios/Cuenta_acceso/editar_cuentaacceso.html'
 
     def get_success_url(self):
         return f'/usuarios/cuentas/?t={int(time.time())}'
 
     def form_valid(self, form):
-        response = super().form_valid(form)
-        cuenta = form.instance
-        self._sincronizar_estado_y_rol(cuenta)
-        return response
-
-    def _sincronizar_estado_y_rol(self, cuenta):
-        User = get_user_model()
-        email_clean = cuenta.email.strip().lower()
-
-        user_obj = getattr(cuenta, 'usuario', None)
-        if not user_obj:
-            user_obj = User.objects.filter(email__iexact=email_clean).first() or \
-                       User.objects.filter(username__iexact=email_clean).first()
-
-        if user_obj:
-            user_obj.is_active = cuenta.esta_activo
-            
-            nombre_rol = ""
-            if hasattr(cuenta.id_rol, 'nombre_rol'):
-                nombre_rol = cuenta.id_rol.nombre_rol
-            elif cuenta.id_rol:
-                nombre_rol = str(cuenta.id_rol)
-
-            nombre_rol_clean = nombre_rol.lower().strip()
-
-            mapa_roles = {
-                'superadmin': 'Administrador_Institucion',
-                'super admin': 'Administrador_Institucion',
-                'admin institucion': 'Administrador_Institucion',
-                'administrador institucion': 'Administrador_Institucion',
-                'admin': 'Administrador_Institucion',
-                'docente': 'Docente',
-                'tutor': 'Tutor',
-            }
-
-            nombre_grupo = mapa_roles.get(nombre_rol_clean)
-            user_obj.groups.clear()
-            
-            if nombre_grupo:
-                grupo, _ = Group.objects.get_or_create(name=nombre_grupo)
-                user_obj.groups.add(grupo)
-
-            # Lógica para Superadmin y Staff
-            if 'superadmin' in nombre_rol_clean or 'super admin' in nombre_rol_clean:
-                user_obj.is_staff = True
-                user_obj.is_superuser = True
-            elif nombre_grupo == 'Administrador_Institucion':
-                user_obj.is_staff = True
-                user_obj.is_superuser = False
-            else:
-                user_obj.is_staff = False
-                user_obj.is_superuser = False
-
-            user_obj.save()
+        correo_anterior = self.get_object().email
+        with transaction.atomic():
+            cuenta = form.save(commit=False)
+            cuenta.email = cuenta.email.strip().lower()
+            cuenta.proveedor_sso = "email"
+            cuenta.save()
+            _sincronizar_usuario_cuenta(
+                cuenta,
+                password=form.cleaned_data.get("password") or None,
+                correo_anterior=correo_anterior,
+            )
+            self.object = cuenta
+        messages.success(self.request, "La cuenta se actualizó correctamente.")
+        return redirect(self.get_success_url())
 
 
 class CuentaAccesoDeleteView(DeleteView):
     model = CuentaAcceso
     template_name = 'usuarios/Cuenta_acceso/cuentaacceso_confirm_delete.html'
-    
+
     def get_success_url(self):
         return f'/usuarios/cuentas/?t={int(time.time())}'
 
     def form_valid(self, form):
         cuenta = self.get_object()
-        # Buscar y eliminar el usuario de auth_user asociado antes de eliminar la cuenta
+        # Se conserva el comportamiento existente: eliminar también el usuario asociado.
         User = get_user_model()
         email_clean = cuenta.email.strip().lower()
-        
-        user_obj = getattr(cuenta, 'usuario', None) or \
-                   User.objects.filter(email__iexact=email_clean).first() or \
+
+        user_obj = User.objects.filter(email__iexact=email_clean).first() or \
                    User.objects.filter(username__iexact=email_clean).first()
-        
+
         if user_obj:
             user_obj.delete()
 
